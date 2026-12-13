@@ -1,0 +1,55 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.soop-recording",
+    "name": "SOOP录播",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "video",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "sooplive.co.kr",
+        "*.sooplive.co.kr",
+        "sooplive.com",
+        "*.sooplive.com"
+      ],
+      "media": [
+        "sooplive.co.kr",
+        "*.sooplive.co.kr",
+        "sooplive.com",
+        "*.sooplive.com"
+      ],
+      "cloudflare": false,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/soop_recording.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-C1ZXv3xmyYMzSYc7gcs0TwGP4zdF7R8HH8LSBHs+w/Q="
+      }
+    }
+  },
+  "files": {
+    "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nasync function httpReq(url,opts){\n  opts=opts||{};\n  const res=await host.http.request({url,method:opts.method||'GET',timeout:opts.timeout||25000,cloudflare:'auto',\n    headers:Object.assign({'User-Agent':UA},opts.headers||{}),body:opts.body,bodyType:opts.bodyType});\n  return {status:res.status,body:res.body||'',url:res.url||url};\n}\nfunction httpErr(name,status){return host.error('E_HTTP',status===403?name+' HTTP 403（可能被拦截/需验证，请重试或切换网络）':name+' HTTP '+status);}\nasync function getText(name,url,headers){\n  const r=await httpReq(url,{headers});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  return r;\n}\nasync function getJson(name,url,headers){\n  const r=await getText(name,url,Object.assign({Accept:'application/json'},headers||{}));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postJson(name,url,obj,headers){\n  const r=await httpReq(url,{method:'POST',body:JSON.stringify(obj),bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/json',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postForm(name,url,obj,headers){\n  const body=Object.keys(obj).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(obj[k])).join('&');\n  const r=await httpReq(url,{method:'POST',body,bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nfunction metaContent(h,prop){\n  const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'));\n  return m?unescapeHtml(m[1]):'';\n}\nfunction absUrl(v,base){try{return new URL(String(v||'').trim(),base).href;}catch(e){return '';}}\nfunction fmtDur(sec){sec=Math.round(Number(sec)||0);if(!sec)return '';const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}\n\nconst SITE='https://vod.sooplive.co.kr';\nconst FILE_TYPE='REVIEW';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nconst QUERIES=[['sexyDance','性感舞蹈','섹시댄스'],['bikini','比基尼','비키니'],['lingerie','内衣','란제리']];\nconst CATS=QUERIES.map(q=>({id:q[0],name:q[1],group:'推荐'}));\nfunction matchesFocus(row){\n  if(!row||row.file_type!==FILE_TYPE||String(row.vod_category)!=='00130000')return false;\n  const tags=(Array.isArray(row.hash_tags)?row.hash_tags:[]).filter(x=>typeof x==='string').map(x=>x.trim());\n  const has=re=>tags.some(t=>re.test(t));\n  return has(/^(?:섹시댄스|섹시여캠|섹시남캠|비키니|란제리)$/)||(has(/^(?:여캠|남캠|신입여캠|신입남캠)$/)&&has(/^섹시$/)&&has(/^댄스$/));\n}\nfunction coverUrl(v){\n  let u=absUrl(v,SITE);if(!u)return '';\n  return u.replace(/^http:\\/\\//i,'https://');\n}\nfunction item(row){\n  if(!matchesFocus(row))return null;\n  const id=String(row.title_no||''),title=cleanText(row.title||'');\n  if(!/^[1-9]\\d{0,11}$/.test(id)||!title||!safeTitle(title))return null;\n  if(Number(row.grade)>=19||row.ppv||row.ppv_yn==='Y'||Number(row.fan_flag)>0||Number(row.subs_flag)>0||(row.auth&&row.auth!=='OPEN_ALL'))return null;\n  const vertical=row.v_thumb||(row.use_vertical_thumbnail?row.vertical_thumbnail_path:'');\n  const remarks=[row.user_nick||'',Number(row.view_cnt)?Number(row.view_cnt)+' 观看':'',row.reg_date||''].filter(Boolean).join(' · ');\n  return {id,title,cover:coverUrl(vertical||row.thumbnail_path||row.thumbnail||''),coverHeaders:COVER_HDR,remarks};\n}\nasync function searchPage(keyword,page){\n  const qs=new URLSearchParams({l:'DF',m:'vodSearch',w:'webk',isMobile:'0',szType:'json',c:'UTF-8',v:'5.0',tab:'vod',\n    isHashSearch:'0',szKeyword:keyword,szFileType:FILE_TYPE,szTerm:'1year',nPageNo:String(page),nListCnt:'30',\n    location:'total_search',szOrder:'view_cnt'});\n  const data=await getJson('SOOP录播','https://sch.sooplive.co.kr/api.php?'+qs.toString(),{Referer:SITE+'/'});\n  if(Number(data&&data.RESULT)!==1||!Array.isArray(data.DATA))throw host.error('E_PARSE','SOOP录播 搜索数据无效');\n  return {rows:data.DATA,hasMore:data.HAS_MORE_LIST===true};\n}\nasync function filled(keyword,page){\n  // 原站搜索结果需按类型/标签过滤，单页可能所剩无几，向后多取几页凑满\n  const items=[],seen={};let hasMore=false;\n  for(let i=0;i<8;i++){\n    const r=await searchPage(keyword,(page-1)*8+i+1);\n    hasMore=r.hasMore;\n    for(const row of r.rows){const it=item(row);if(it&&!seen[it.id]){seen[it.id]=1;items.push(it);}}\n    if(items.length>=20||!hasMore)break;\n  }\n  return {items,page,hasMore};\n}\nasync function metadata(id){\n  if(!/^[1-9]\\d{0,11}$/.test(String(id||'')))throw host.error('E_PARSE','SOOP录播 视频编号无效');\n  const resp=await postForm('SOOP录播','https://api.m.sooplive.co.kr/station/video/a/view',\n    {nTitleNo:String(id),nApiLevel:'10'},{Referer:SITE+'/player/'+id});\n  const data=resp&&resp.data;\n  if(Number(data&&data.code)===-6221)throw host.error('E_PARSE','SOOP录播 视频不存在');\n  if(Number(resp&&resp.result)!==1||!data||typeof data!=='object')throw host.error('E_PARSE','SOOP录播 视频数据无效');\n  if(Number(data.code)<0)throw host.error('E_PARSE','SOOP录播 视频暂不可播放');\n  if(String(data.title_no)!==String(id))throw host.error('E_PARSE','SOOP录播 视频不存在');\n  if(!matchesFocus(data))throw host.error('E_PARSE','SOOP录播 视频内容不符合本站点范围');\n  if(data.adult_status==='notLogin'||data.sub_upload_type||data.is_paid||data.is_ppv)\n    throw host.error('E_AUTH','SOOP录播 视频需要原站认证或订阅');\n  if(data.flag!=='SUCCEED'||Number(data.is_public)!==1)throw host.error('E_PARSE','SOOP录播 视频暂不可播放');\n  if(!data.title||!Array.isArray(data.files)||!data.files.length)throw host.error('E_PARSE','SOOP录播 视频数据无效');\n  return data;\n}\nfunction parts(data){\n  return data.files.filter(f=>f&&f.hide==='N').map(f=>({\n    id:String(f.file_info_key||f.idx||''),order:Number(f.file_order)||1,file:f\n  })).filter(p=>/^[A-Za-z0-9_-]{1,128}$/.test(p.id)).sort((a,b)=>a.order-b.order);\n}\nexport default {\n  async home(){\n    const p=await filled(QUERIES[0][2],1);\n    if(!p.items.length)throw host.error('E_PARSE','SOOP录播 列表为空');\n    return {categories:CATS,items:p.items,hasMore:p.hasMore};\n  },\n  async category({id,page}){\n    const q=QUERIES.find(x=>x[0]===id)||QUERIES[0];\n    return filled(q[2],pageNum(page));\n  },\n  async search({keyword,page}){\n    const q=String(keyword||'').trim(),p=pageNum(page);\n    if(!q)return {items:[],page:p,hasMore:false};\n    return filled(q,p);\n  },\n  async detail({id}){\n    const data=await metadata(id),ps=parts(data);\n    if(!ps.length)throw host.error('E_PARSE','SOOP录播 视频暂不可播放');\n    const title=cleanText(data.title);\n    const tags=(Array.isArray(data.hash_tags)?data.hash_tags:[]).filter(t=>typeof t==='string'&&t.trim()&&safeTitle(t)).map(t=>t.trim());\n    return {title,cover:coverUrl(data.thumb||''),coverHeaders:COVER_HDR,\n      description:title,desc:title,actors:data.writer_nick?[String(data.writer_nick)]:[],tags,\n      lines:[{name:'SOOP录播',episodes:ps.map(p=>({id:String(id)+':'+p.id,name:ps.length>1?'第'+p.order+'部分':title}))}]};\n  },\n  async play({episodeId,id}){\n    const raw=String(episodeId||id||'');\n    const vid=raw.split(':')[0],partId=raw.split(':')[1]||'';\n    const data=await metadata(vid),ps=parts(data);\n    const part=ps.find(p=>p.id===partId)||ps[0];\n    if(!part)throw host.error('E_PARSE','SOOP录播 视频暂不可播放');\n    const u=absUrl(part.file.file||'',SITE+'/player/');\n    if(!/^https:\\/\\//i.test(u)||!/\\.m3u8(\\?|$)/i.test(u))throw host.error('E_PARSE','SOOP录播 视频暂不可播放');\n    return {streams:[{name:'原画 · HLS',url:u,format:'hls',headers:{Referer:SITE+'/player/'+vid,'User-Agent':UA}}]};\n  }\n};\n"
+  }
+}

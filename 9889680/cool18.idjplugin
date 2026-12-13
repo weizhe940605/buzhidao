@@ -1,0 +1,49 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.cool18",
+  "name": "禁忌书屋",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "novel",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "cool18.com",
+    "*.cool18.com"
+   ],
+   "media": [],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "chapters",
+   "content"
+  ],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/cool18.idjplugin"
+  },
+  "integrity": {
+   "algorithm": "sha256",
+   "files": {
+    "main.js": "sha256-eGjD3iNZCY4RiLCWp4v11Jcpf9ItZqFGDQt8LGpA5JI="
+   }
+  }
+ },
+ "files": {
+  "main.js": "// 禁忌书屋 (cool18.com/bbs4) · i短剧小说插件\nconst BASE='https://www.cool18.com/bbs4';\nconst UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';\nconst TYPES=['都市','校园','乡野','古风','异国','玄幻','红绿','伦理','独爱','暴虐','摄心','其他'];\nconst CATEGORIES=[{id:'latest',name:'最新帖子',group:'书目',isRank:true},{id:'gold',name:'精华热帖',group:'排行',isRank:true},{id:'hot',name:'人气热贴',group:'排行',isRank:true},\n ...TYPES.map(t=>({id:'t:'+t,name:t,group:'分类'}))];\nfunction clean(t){return String(t==null?'':t).replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,' ')\n .replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;|&apos;/g,\"'\")\n .replace(/&#(\\d+);/g,(m,n)=>String.fromCharCode(+n)).replace(/\\s+/g,' ').trim();}\nfunction authorOf(title,fallback){const m=title.match(/作\\s*者\\s*[:：]\\s*([^\\s\\]】]+)/);return (m?m[1]:fallback||'').slice(0,40);}\nasync function fetchPage(path){\n const res=await host.http.request({url:BASE+path,method:'GET',timeout:20000,cloudflare:'auto',headers:{Referer:BASE+'/index.php','User-Agent':UA,Accept:'text/html,application/json'}});\n if(res.status===403)throw host.error('E_CF_REQUIRED',BASE+'/index.php');\n if(res.status!==200)throw host.error('E_NETWORK','禁忌书屋 HTTP '+res.status);\n return String(res.body||'');\n}\nfunction item(tid,subject,username,type){\n const title=clean(subject).replace(/^[•.]\\s*/,'').replace(/『[^』]*』\\s*$/,'').slice(0,120);\n if(!title||/点.“赞”|点“赞”/.test(title))return null;\n const it={id:String(tid),title,author:authorOf(title,username)};\n if(type&&type!=='未知'&&type!=='original')it.tags=[type];\n return it;\n}\nasync function latest(page){\n let mtid=0,data=[];\n for(let i=0;i<page;i++){\n  const body=await fetchPage('/index.php?app=forum&act=ajax&mtid='+mtid+'&aifilter=0');\n  try{data=JSON.parse(body);}catch(e){throw host.error('E_PARSE','禁忌书屋列表解析失败');}\n  const roots=data.filter(x=>String(x.uptid)==='0');\n  if(!roots.length)break;\n  mtid=Math.min.apply(null,roots.map(x=>+x.tid));\n }\n const items=[],seen={};\n for(const x of data){if(String(x.uptid)!=='0'||seen[x.tid])continue;seen[x.tid]=1;const it=item(x.tid,x.subject,x.username,x.type);if(it)items.push(it);}\n return {items:items.slice(0,60),page,hasMore:items.length>=20};\n}\nfunction parseLinks(html){\n const items=[],seen={};let m;\n const re=/href=\"index\\.php\\?app=forum&act=threadview&tid=(\\d+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\n while((m=re.exec(html))!==null){\n  if(seen[m[1]])continue;\n  let title=clean(m[2]).replace(/\\s*-\\s*[^-]+\\(\\d+ bytes\\)[\\s\\S]*$/,'');\n  const it=item(m[1],title,'','');\n  if(it){seen[m[1]]=1;items.push(it);}\n }\n return items;\n}\nfunction paged(items,page){const s=(page-1)*50;return {items:items.slice(s,s+50),page,hasMore:s+50<items.length};}\nasync function threadHtml(id){\n const tid=String(id).replace(/\\D/g,'');\n if(!tid)throw host.error('E_NOT_FOUND','帖子不存在');\n return {tid,html:await fetchPage('/index.php?app=forum&act=threadview&tid='+tid)};\n}\nfunction threadTitle(html){\n return clean((html.match(/<h1[^>]*class=\"main-title\"[^>]*>([\\s\\S]*?)<\\/h1>/i)||html.match(/<title>([\\s\\S]*?)\\s*-\\s*禁忌书屋/i)||[])[1]||'');\n}\nexport default {\n async home(){const p=await latest(1);if(!p.items.length)throw host.error('E_PARSE','禁忌书屋列表没有解析到书');return {categories:CATEGORIES,items:p.items,hasMore:p.hasMore};},\n async category({id,page=1}){\n  page=Math.max(1,page||1);\n  if(id==='latest')return latest(Math.min(page,10));\n  if(id==='gold')return paged(parseLinks(await fetchPage('/index.php?app=forum&act=gold')).slice(6),page);\n  if(id==='hot'){const html=await fetchPage('/index.php?app=forum&act=hot');const items=[];let m;const re=/title-col\"><a href=\"index\\.php\\?app=forum&act=threadview&tid=(\\d+)\"[^>]*>([\\s\\S]*?)<\\/td>/gi;\n   while((m=re.exec(html))!==null){const it=item(m[1],clean(m[2]).replace(/\\s*-\\s*[^-]+\\(\\d+ bytes\\)[\\s\\S]*$/,''),'','');if(it)items.push(it);}\n   return paged(items,page);}\n  if(String(id).startsWith('t:')){\n   const t=encodeURIComponent(id.slice(2));\n   return paged(parseLinks(await fetchPage('/index.php?action=search&act=threadsearch&app=forum&type='+t+'&submit='+encodeURIComponent('查询'))).slice(6),page);\n  }\n  throw host.error('E_NOT_FOUND','分类不存在');\n },\n async search({keyword,page=1}){\n  const kw=String(keyword||'').trim();if(!kw)return {items:[],page,hasMore:false};\n  const html=await fetchPage('/index.php?action=search&bbsdr=bbs4&act=threadsearch&app=forum&keywords='+encodeURIComponent(kw)+'&submit='+encodeURIComponent('查询'));\n  return paged(parseLinks(html).slice(6),Math.max(1,page||1));\n },\n async detail({id}){\n  const {tid,html}=await threadHtml(id);\n  const title=threadTitle(html);\n  if(!title)throw host.error('E_PARSE','禁忌书屋详情没有解析到标题');\n  const sender=clean((html.match(/class=\"sender\"[^>]*>([\\s\\S]*?)<\\//i)||[])[1]||'');\n  return {id:tid,title,author:authorOf(title,sender),desc:'',tags:[],chapterCount:1,status:'连载中'};\n },\n async chapters({id}){\n  const tid=String(id).replace(/\\D/g,'');\n  return {chapters:[{id:tid,title:'全文',index:0}],hasMore:false};\n },\n async content({chapterId}){\n  const {html}=await threadHtml(chapterId);\n  const title=threadTitle(html)||'全文';\n  const m=html.match(/<div class=\"content-section\"[^>]*>([\\s\\S]*?)<\\/div>\\s*<div class=\"view_ad_incontent\"/i)\n        ||html.match(/<div class=\"post-content\">([\\s\\S]*?)<div class=\"ai-detection/i);\n  if(!m)throw host.error('E_PARSE','这一帖没有解析到正文');\n  let paras=m[1].replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ')\n    .replace(/<\\/?pre[^>]*>/gi,'\\n').split(/<p[^>]*>\\s*<\\/p>|<br\\s*\\/?>|\\r?\\n/i).map(clean).filter(t=>t.length>1).slice(0,3000);\n  if(!paras.length||paras.join('').length<20)throw host.error('E_PARSE','这一帖没有解析到正文');\n  return {title,paragraphs:paras.map((text,index)=>({index,text}))};\n }\n};\n"
+ }
+}

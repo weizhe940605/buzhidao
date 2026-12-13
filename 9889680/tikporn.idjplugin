@@ -1,0 +1,51 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.tikporn",
+    "name": "Tik.porn",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "video",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "tik.porn",
+        "*.tik.porn"
+      ],
+      "media": [
+        "tik.porn",
+        "*.tik.porn"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/tikporn.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-YasfYYgKCQ9Fq8wSzYA6BZPUKi3tRllA5GhPzDWF1lc="
+      }
+    }
+  },
+  "files": {
+    "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nasync function httpReq(url,opts){\n  opts=opts||{};\n  const res=await host.http.request({url,method:opts.method||'GET',timeout:opts.timeout||25000,cloudflare:'auto',\n    headers:Object.assign({'User-Agent':UA},opts.headers||{}),body:opts.body,bodyType:opts.bodyType});\n  return {status:res.status,body:res.body||'',url:res.url||url};\n}\nfunction httpErr(name,status){return host.error('E_HTTP',status===403?name+' HTTP 403（可能被拦截/需验证，请重试或切换网络）':name+' HTTP '+status);}\nasync function getText(name,url,headers){\n  const r=await httpReq(url,{headers});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  return r;\n}\nasync function getJson(name,url,headers){\n  const r=await getText(name,url,Object.assign({Accept:'application/json'},headers||{}));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postJson(name,url,obj,headers){\n  const r=await httpReq(url,{method:'POST',body:JSON.stringify(obj),bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/json',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postForm(name,url,obj,headers){\n  const body=Object.keys(obj).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(obj[k])).join('&');\n  const r=await httpReq(url,{method:'POST',body,bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nfunction metaContent(h,prop){\n  const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'));\n  return m?unescapeHtml(m[1]):'';\n}\nfunction absUrl(v,base){try{return new URL(String(v||'').trim(),base).href;}catch(e){return '';}}\nfunction fmtDur(sec){sec=Math.round(Number(sec)||0);if(!sec)return '';const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}\n\nconst SITE='https://tik.porn';\nconst COVER_HDR={'Referer':'https://image-cdn.tik.porn/','User-Agent':UA};\nconst CATS=[{id:'recommend',name:'推荐',group:'推荐'}];\nasync function pageProps(path){\n  const r=await getText('Tik.porn',SITE+path,{Referer:SITE+'/'});\n  const m=r.body.match(/<script[^>]*id=\"__NEXT_DATA__\"[^>]*>([\\s\\S]*?)<\\/script>/i);\n  if(!m)throw host.error('E_PARSE','Tik.porn 页面数据解析失败（可能被 Cloudflare 拦截）');\n  let p;try{p=JSON.parse(m[1]).props.pageProps;}catch(e){throw host.error('E_PARSE','Tik.porn 页面数据解析失败');}\n  if(!p||typeof p!=='object')throw host.error('E_PARSE','Tik.porn 页面数据解析失败');\n  return p;\n}\nfunction item(v){\n  const id=String((v&&(v.id!=null?v.id:v.video_id))||'');\n  if(!/^[1-9]\\d{0,11}$/.test(id))return null;\n  const title=cleanText((v.metadata&&v.metadata.title)||v.action_name||(v.texts&&v.texts.title)||'');\n  if(!title||!safeTitle(title))return null;\n  const cover=absUrl(v.poster||v.poster_url||'',SITE);\n  const remarks=[v.duration?fmtDur(v.duration):'',Number(v.views||v.view_count)?Number(v.views||v.view_count)+' 观看':''].filter(Boolean).join(' · ');\n  return {id,title,cover,coverHeaders:COVER_HDR,remarks};\n}\nfunction dedupe(rows,exclude){\n  const seen={},out=[];\n  for(const v of rows||[]){const it=item(v);if(!it||seen[it.id]||(exclude&&exclude[it.id]))continue;seen[it.id]=1;out.push(it);}\n  return out;\n}\nasync function recommend(page){\n  const p=await pageProps('/');\n  let rows=[].concat((p.videos&&p.videos.data)||[],(p.initialRelatedVideos&&p.initialRelatedVideos.data)||[]);\n  let items=dedupe(rows);\n  if(!items.length)throw host.error('E_PARSE','Tik.porn 列表为空（可能被 Cloudflare 拦截）');\n  const seen={};items.forEach(i=>seen[i.id]=1);\n  for(let pg=2;pg<=page;pg++){\n    const last=items[items.length-1];\n    const pp=await pageProps('/video/'+last.id);\n    const next=dedupe((pp.initialRelatedVideos&&pp.initialRelatedVideos.data)||[],seen);\n    if(!next.length)return {items:[],page,hasMore:false};\n    next.forEach(i=>seen[i.id]=1);items=next;\n  }\n  return {items,page,hasMore:true};\n}\nasync function video(id){\n  if(!/^[1-9]\\d{0,11}$/.test(String(id||'')))throw host.error('E_PARSE','Tik.porn 影片编号无效');\n  const p=await pageProps('/video/'+id);\n  const v=p.firstVideo;\n  if(!v||String(v.id)!==String(id))throw host.error('E_PARSE','Tik.porn 影片不存在');\n  return v;\n}\nexport default {\n  async home(){const p=await recommend(1);return {categories:CATS,items:p.items,hasMore:p.hasMore};},\n  async category({page}){return recommend(pageNum(page));},\n  async search({keyword,page}){\n    const q=String(keyword||'').trim(),p=pageNum(page);\n    if(!q)return {items:[],page:p,hasMore:false};\n    const props=await pageProps('/?s='+encodeURIComponent(q)+'&page='+p);\n    const data=props.initialVideoResults;\n    if(!data||!Array.isArray(data.data))throw host.error('E_PARSE','Tik.porn 搜索数据解析失败');\n    return {items:dedupe(data.data),page:p,hasMore:!!(data.pagination&&data.pagination.hasMore)};\n  },\n  async detail({id}){\n    const v=await video(id),it=item(v);\n    if(!it)throw host.error('E_PARSE','Tik.porn 影片不存在');\n    const tags=[],seen={};\n    for(const t of [v.action].concat(Array.isArray(v.tags)?v.tags:[])){\n      const n=t&&typeof t.name==='string'?t.name.trim():'';\n      if(n&&!seen[n.toLowerCase()]&&safeTitle(n)){seen[n.toLowerCase()]=1;tags.push(n);}\n    }\n    return {title:it.title,cover:it.cover,coverHeaders:COVER_HDR,description:it.title,desc:it.title,actors:[],tags,\n      lines:[{name:'Tik.porn',episodes:[{id:it.id,name:it.title}]}]};\n  },\n  async play({episodeId,id}){\n    const v=await video(episodeId||id),streams=[],seen={};\n    for(const s of [v.source].concat(Array.isArray(v.sources)?v.sources:[])){\n      const u=absUrl(s&&s.src,SITE);\n      if(!/^https:\\/\\//i.test(u)||!/\\.(mp4|m3u8)(\\?|$)/i.test(u)||seen[u])continue;\n      seen[u]=1;\n      const format=/\\.m3u8(\\?|$)/i.test(u)?'hls':'mp4';\n      streams.push({name:'原画'+(format==='hls'?' · HLS':' MP4'),url:u,format,headers:{Referer:SITE+'/','User-Agent':UA}});\n    }\n    if(!streams.length)throw host.error('E_PARSE','Tik.porn 此影片暂无可用播放地址');\n    return {streams};\n  }\n};\n"
+  }
+}

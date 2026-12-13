@@ -1,0 +1,66 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.xhamster",
+  "name": "xHamster",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "xhamster.com",
+    "*.xhamster.com",
+    "xhamster19.com",
+    "*.xhamster19.com",
+    "xhamster.desi",
+    "*.xhamster.desi",
+    "xhamster2.com",
+    "*.xhamster2.com"
+   ],
+   "media": [
+    "xhamster.com",
+    "*.xhamster.com",
+    "xhamster19.com",
+    "*.xhamster19.com",
+    "xhamster.desi",
+    "*.xhamster.desi",
+    "xhamster2.com",
+    "*.xhamster2.com",
+    "xhcdn.com",
+    "*.xhcdn.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play",
+   "filterPanel"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/xhamster.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-W8fsT61i/2ZShVpJjDsnvUXsQSMykNWxgKtLJU5c/b4="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED = [\n  'underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota',\n  'schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent',\n  'drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt',\n  '未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'\n];\nfunction safeTitle(t) {\n  const s = ' ' + String(t || '').toLowerCase() + ' ';\n  for (let i = 0; i < BLOCKED.length; i++) if (s.indexOf(BLOCKED[i]) >= 0) return false;\n  return true;\n}\nfunction unescapeHtml(s) {\n  return String(s || '')\n    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')\n    .replace(/&quot;/g, '\"').replace(/&#0?39;/g, \"'\").replace(/&#x27;/gi, \"'\")\n    .replace(/&nbsp;/g, ' ').replace(/\\\\\\//g, '/');\n}\nfunction cleanText(s) {\n  return unescapeHtml(String(s || '').replace(/<[^>]*>/g, ' ')).replace(/\\s+/g, ' ').trim();\n}\nfunction pageNum(p) { const n = Number(p); return Number.isFinite(n) && n > 0 ? Math.floor(n) : 1; }\nfunction fmtSec(sec) {\n  const n = Number(sec);\n  if (!Number.isFinite(n) || n <= 0) return '';\n  const s = Math.floor(n), hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), rr = s % 60;\n  const p = x => String(x).padStart(2, '0');\n  return hh > 0 ? hh + ':' + p(mm) + ':' + p(rr) : mm + ':' + p(rr);\n}\nfunction fmtViews(v) {\n  const n = Number(v);\n  if (!Number.isFinite(n) || n <= 0) return '';\n  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\\.0$/, '') + 'M';\n  if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\\.0$/, '') + 'K';\n  return String(Math.floor(n));\n}\n// xhamster.com 在部分地区（美国部分州等）会返回年龄验证空壳页，\n// 官方镜像域名同后端、同路径，逐个尝试直到解析出内容。\nconst BASES = ['https://xhamster.com', 'https://xhamster19.com', 'https://xhamster.desi', 'https://xhamster2.com'];\nconst UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nconst COVER_HDR = { 'Referer': 'https://xhamster.com/', 'User-Agent': UA };\nconst GENRES = [\n  ['asian', '亚洲'], ['japanese', '日本'], ['korean', '韩国'], ['amateur', '素人'],\n  ['mature', '熟女'], ['milf', 'MILF'], ['lesbian', '女同'], ['anal', '肛交'],\n  ['big-tits', '巨乳'], ['big-ass', '大屁股'], ['blowjob', '口交'], ['pov', 'POV'],\n  ['massage', '按摩'], ['threesome', '三人'], ['masturbation', '自慰'], ['blonde', '金发'],\n  ['redhead', '红发'], ['latina', '拉丁'], ['ebony', '黑人'], ['interracial', '跨种族'],\n  ['cosplay', '角色扮演'], ['creampie', '中出'], ['hardcore', '重口'], ['babe', '美女'],\n];\nconst SORTS = [\n  ['trending', '热门趋势', '/'], ['newest', '最新', '/newest'],\n  ['best', '本周最佳', '/best/weekly'], ['viewed', '最多观看', '/most-viewed'],\n];\nconst CATS = [\n  { id: 'trending', name: '热门趋势', group: '推荐', path: '/' },\n  { id: 'newest', name: '最新', group: '推荐', path: '/newest' },\n  { id: 'best-weekly', name: '本周最佳', group: '排行', path: '/best/weekly', isRank: true },\n  { id: 'best-daily', name: '今日最佳', group: '排行', path: '/best/daily', isRank: true },\n  { id: 'most-viewed', name: '最多观看', group: '排行', path: '/most-viewed', isRank: true },\n  { id: 'hd', name: 'HD 高清', group: '画质', path: '/hd' },\n  { id: '4k', name: '4K 超清', group: '画质', path: '/4k' },\n  { id: 'vr', name: 'VR', group: '画质', path: '/vr' },\n].concat(GENRES.map(g => ({ id: 'g:' + g[0], name: g[1], group: '分类', path: '/categories/' + g[0] })));\n\nfunction initials(h) {\n  const i = h.indexOf('window.initials=');\n  if (i < 0) return null;\n  const start = h.indexOf('{', i);\n  if (start < 0) return null;\n  let depth = 0, inStr = false, esc = false;\n  for (let j = start; j < h.length; j++) {\n    const c = h[j];\n    if (inStr) {\n      if (esc) esc = false;\n      else if (c === '\\\\') esc = true;\n      else if (c === '\"') inStr = false;\n    } else if (c === '\"') inStr = true;\n    else if (c === '{') depth++;\n    else if (c === '}') {\n      depth--;\n      if (depth === 0) {\n        try { return JSON.parse(h.slice(start, j + 1)); } catch (e) { return null; }\n      }\n    }\n  }\n  return null;\n}\nasync function fetchBase(base, path) {\n  const url = base + path;\n  const res = await host.http.request({ url, headers: { 'User-Agent': UA, 'Referer': base + '/' }, timeout: 20000 });\n  if (res.status < 200 || res.status >= 300) throw host.error('E_HTTP', 'HTTP ' + res.status);\n  return { body: res.body || '', url: res.url || url, base };\n}\n// 依次尝试各域名，pick(页面) 返回真值即采用；全部失败抛最后一个错误。\nasync function fetchAny(path, pick) {\n  let lastErr = null;\n  for (const base of BASES) {\n    try {\n      const r = await fetchBase(base, path);\n      const v = pick(r);\n      if (v) return v;\n      lastErr = host.error('E_PARSE', 'xHamster 页面无内容（可能被地区年龄验证拦截）');\n    } catch (e) { lastErr = e; }\n  }\n  throw lastErr || host.error('E_PARSE', 'xHamster 页面解析失败');\n}\nfunction pathOf(u) {\n  const m = String(u || '').match(/^https?:\\/\\/[^/]+(\\/.*)$/i);\n  return m ? m[1] : String(u || '');\n}\nfunction mapThumb(v) {\n  const title = cleanText(v && v.title);\n  const path = pathOf(v && v.pageURL);\n  if (!title || !path || path.indexOf('/videos/') !== 0 || !safeTitle(title)) return null;\n  const remarks = [fmtSec(v.duration), v.isUHD ? '4K' : '', fmtViews(v.views) ? fmtViews(v.views) + ' 观看' : '']\n    .filter(Boolean).join(' · ');\n  return { id: path, title, cover: v.thumbURL || v.imageURL || v.previewThumbURL || '', coverHeaders: COVER_HDR, remarks };\n}\nfunction findThumbs(o, depth, best) {\n  if (!o || typeof o !== 'object' || depth > 8) return best;\n  if (Array.isArray(o)) {\n    for (const v of o) best = findThumbs(v, depth + 1, best);\n    return best;\n  }\n  for (const k of Object.keys(o)) {\n    const v = o[k];\n    if (k === 'videoThumbProps' && Array.isArray(v) && v.length && (!best || v.length > best.length)) best = v;\n    else best = findThumbs(v, depth + 1, best);\n  }\n  return best;\n}\nfunction listFromPage(r) {\n  const d = initials(r.body);\n  if (!d) return null;\n  // 首页在 layoutPage、分类/搜索页在各自组件下，统一找最长的 videoThumbProps\n  const thumbs = findThumbs(d, 0, null);\n  if (!thumbs) return null;\n  const items = thumbs.map(mapThumb).filter(Boolean);\n  return items.length ? items : null;\n}\nasync function listPage(path, page) {\n  const p = pageNum(page);\n  const sep = path.indexOf('?') >= 0 ? '&' : '?';\n  const full = p > 1 ? path + sep + 'page=' + p : path;\n  const items = await fetchAny(full, listFromPage);\n  return { items, page: p, hasMore: items.length >= 30 };\n}\nfunction metaContent(h, prop) {\n  const m = h.match(new RegExp('property=\"' + prop + '\"[^>]*content=\"([^\"]+)\"', 'i'))\n    || h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"' + prop + '\"', 'i'));\n  return m ? cleanText(m[1]) : '';\n}\nasync function detailPage(id) {\n  let path = pathOf(id);\n  if (path.charAt(0) !== '/') path = '/' + path;\n  return fetchAny(path, r => {\n    const d = initials(r.body);\n    if (!d || !d.videoModel || !d.videoModel.title) return null;\n    return { d, body: r.body, url: r.base + path };\n  });\n}\nexport default {\n  async home() {\n    const p = await listPage('/', 1);\n    return {\n      categories: CATS.map(c => ({ id: c.id, name: c.name, group: c.group, isRank: !!c.isRank })),\n      items: p.items, hasMore: p.hasMore\n    };\n  },\n  async filterPanel() {\n    return { rows: [\n      { type: 'category', name: '分类', selectType: 'single',\n        items: [{ id: 'g:', name: '全部' }].concat(GENRES.map(g => ({ id: 'g:' + g[0], name: g[1] }))) },\n      { type: 'sort', name: '排序', selectType: 'single',\n        items: SORTS.map(s => ({ id: 'sort:' + s[0], name: s[1] })) },\n    ] };\n  },\n  async category({ id, page, filters }) {\n    if (id === '__filter') {\n      const f = Array.isArray(filters) ? filters : [];\n      const genre = (f.find(x => String(x).startsWith('g:')) || 'g:').slice(2);\n      const sort = (f.find(x => String(x).startsWith('sort:')) || 'sort:trending').slice(5);\n      if (GENRES.some(g => g[0] === genre)) return listPage('/categories/' + genre, page);\n      const s = SORTS.find(x => x[0] === sort) || SORTS[0];\n      return listPage(s[2], page);\n    }\n    const cat = CATS.find(c => c.id === id) || CATS[0];\n    return listPage(cat.path, page);\n  },\n  async search({ keyword, page }) {\n    const q = String(keyword || '').trim();\n    if (!q) return { items: [], page: pageNum(page), hasMore: false };\n    return listPage('/search/' + encodeURIComponent(q), page);\n  },\n  async detail({ id }) {\n    const { d, body, url } = await detailPage(id);\n    const vm = d.videoModel;\n    const title = cleanText(vm.title);\n    const tagsRaw = (d.videoTagsComponent && d.videoTagsComponent.tags) || [];\n    const actors = [], tags = [], seen = {};\n    for (const t of tagsRaw) {\n      const name = cleanText(t && t.name);\n      if (!name || seen[name] || !safeTitle(name)) continue;\n      seen[name] = 1;\n      if (t.isPornstar || t.isChannel || t.isCreator) { if (actors.length < 12) actors.push(name); }\n      else if (tags.length < 16) tags.push(name);\n    }\n    if (!actors.length && vm.channelModel && vm.channelModel.channelName) actors.push(cleanText(vm.channelModel.channelName));\n    let desc = cleanText(vm.description || (d.videoEntity && d.videoEntity.description) || '');\n    if (!safeTitle(desc)) desc = '';\n    const meta = [fmtSec(vm.duration) ? '时长 ' + fmtSec(vm.duration) : '',\n      fmtViews(vm.views) ? '观看 ' + fmtViews(vm.views) : '',\n      vm.rating && vm.rating.value ? '好评率 ' + vm.rating.value + '%' : ''].filter(Boolean).join('\\n');\n    const description = [meta, desc.slice(0, 500)].filter(Boolean).join('\\n');\n    return {\n      title,\n      cover: vm.thumbURL || metaContent(body, 'og:image'),\n      coverHeaders: COVER_HDR,\n      description, desc: description,\n      actors, tags,\n      lines: [{ name: 'xHamster', episodes: [{ id: pathOf(url), name: title }] }]\n    };\n  },\n  async play({ episodeId, id }) {\n    const { d, body, url } = await detailPage(episodeId || id);\n    const hdr = { 'Referer': url, 'User-Agent': UA };\n    const streams = [], seen = {};\n    const push = (name, u, format) => {\n      u = unescapeHtml(u || '').trim();\n      if (u.startsWith('https://') && !seen[u]) { seen[u] = 1; streams.push({ name, url: u, format, headers: hdr }); }\n    };\n    // 页面预加载的 HLS 主清单（多码率，最高可达 4K）\n    const hm = body.match(/https:\\/\\/[^\"'\\s]+\\.m3u8[^\"'\\s]*/);\n    if (hm) push('自动 · HLS', hm[0], 'hls');\n    const mp4 = d.downloadDropdownComponent && d.downloadDropdownComponent.sources\n      && d.downloadDropdownComponent.sources.mp4;\n    if (mp4) {\n      Object.keys(mp4)\n        .sort((a, b) => (parseInt(b) || 0) - (parseInt(a) || 0))\n        .forEach(q => push(q + ' MP4', mp4[q], 'mp4'));\n    }\n    if (!streams.length) throw host.error('E_PARSE', 'xHamster 页面里没有播放地址');\n    return { streams };\n  }\n};\n"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.hentaihaven",
+  "name": "HentaiHaven",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "hentaihaven.xxx",
+    "*.hentaihaven.xxx"
+   ],
+   "media": [
+    "hentaihaven.xxx",
+    "*.hentaihaven.xxx"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play",
+   "filterPanel"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hentaihaven.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-A6+bRX+3AxWfWDYeVzcnt6Gd8DGZWAMMYGSHbCOD6WY="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/').replace(/&#(\\d+);/g,function(m,n){return String.fromCharCode(Number(n));});}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nfunction abs(u,base){try{return new URL(unesc(u),base).href;}catch(e){return '';}}\nfunction meta(h,prop){const m=h.match(new RegExp('property=[\"\\']'+prop+'[\"\\'][^>]*content=[\"\\']([^\"\\']+)','i'))||h.match(new RegExp('content=[\"\\']([^\"\\']+)[\"\\'][^>]*property=[\"\\']'+prop+'[\"\\']','i'));return m?clean(m[1]):'';}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\n\nconst SITE='https://hentaihaven.xxx';\nconst HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[{id:'monthly',name:'月热门',group:'排行',isRank:true},{id:'weekly',name:'周热门',group:'排行',isRank:true},{id:'daily',name:'日热门',group:'排行',isRank:true}];\nasync function get(url){\n  const res=await host.http.request({url:url,method:'GET',timeout:20000,cloudflare:'auto',headers:{'User-Agent':UA,'Referer':SITE+'/','Accept':'application/json,text/html'}});\n  if(res.status<200||res.status>=300)throw host.error('E_HTTP',res.status===403?'HTTP 403（Cloudflare 验证未通过，请重试或切换网络/代理）':'HTTP '+res.status);\n  return res.body||'';\n}\nfunction item(v){\n  if(!v||!v.slug)return null;\n  const title=clean(String((v.title&&v.title.rendered)||v.title||''));\n  if(!title||!safeTitle(title))return null;\n  const path=String((v.meta&&v.meta.vraven_remote_thumbnail)||'');\n  const cover=path?'https://img.hentaihaven.xxx/'+path.replace(/^\\/+/,''):'';\n  return{id:String(v.slug),title:title,cover:cover,coverHeaders:HDR,remarks:''};\n}\nasync function listing(params,page){\n  const qs=Object.keys(params).map(function(k){return k+'='+encodeURIComponent(params[k]);}).join('&');\n  const body=await get(SITE+'/api/manga/?'+qs);\n  let d;try{d=JSON.parse(body);}catch(e){throw host.error('E_PARSE','HentaiHaven 数据解析失败（可能被拦截）');}\n  const rows=Array.isArray(d&&d.data)?d.data:[];\n  const items=rows.map(item).filter(Boolean);\n  if(!items.length&&page===1)throw host.error('E_PARSE','HentaiHaven 列表为空（可能被拦截）');\n  return{items:items,page:page,hasMore:rows.length>=24};\n}\nasync function detailPage(id){\n  const url=SITE+'/watch/'+id+'/';\n  const h=await get(url);\n  let title='';const hm=h.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);title=hm?clean(hm[1]):meta(h,'og:title');\n  const cover=meta(h,'og:image');\n  const eps=[],seen={};let m;\n  const re=new RegExp('href=[\"\\']([^\"\\']*/watch/'+id.replace(/-/g,'\\\\-')+'/episode-(\\\\d+)[^\"\\']*)[\"\\']','gi');\n  while((m=re.exec(h))!==null){if(seen[m[2]])continue;seen[m[2]]=1;eps.push({id:id+':'+m[2],name:'第 '+m[2]+' 集',_n:Number(m[2]),_url:abs(m[1],SITE)});}\n  eps.sort(function(a,b){return a._n-b._n;});\n  let desc=meta(h,'og:description');if(!safeTitle(desc))desc='';\n  return{title:title||id,cover:cover,desc:desc,eps:eps,url:url};\n}\nexport default{\n  async home(){const p=await listing({trending_period:'monthly',per_page:24,page:1},1);return{categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group,isRank:true};}),items:p.items,hasMore:p.hasMore};},\n  async filterPanel(){return{rows:[{type:'category',name:'排行',selectType:'single',items:CATS.map(function(c){return{id:c.id,name:c.name};})}]};},\n  async category(o){let id=o.id;if(id==='__filter'){const f=Array.isArray(o.filters)?o.filters:[];id=f[0]||'monthly';}const p=pageNum(o.page);const period=['monthly','weekly','daily'].indexOf(id)>=0?id:'monthly';return listing({trending_period:period,per_page:24,page:p},p);},\n  async search(o){const q=String(o.keyword||'').trim();const p=pageNum(o.page);if(!q)return{items:[],page:p,hasMore:false};return listing({search:q.slice(0,100),per_page:24,page:p},p);},\n  async detail(o){\n    const id=String(o.id||'');if(!/^[a-z0-9-]{1,240}$/.test(id))throw host.error('E_PARSE','作品编号无效');\n    const d=await detailPage(id);\n    const eps=d.eps.length?d.eps.map(function(e){return{id:e.id,name:e.name};}):[{id:id+':1',name:d.title}];\n    return{title:d.title,cover:d.cover?abs(d.cover,SITE):'',coverHeaders:HDR,description:d.desc.slice(0,500),desc:d.desc.slice(0,500),actors:[],tags:[],lines:[{name:'HentaiHaven',episodes:eps}]};\n  },\n  async play(o){\n    const raw=String(o.episodeId||o.id||'');\n    const parts=raw.split(':');const id=parts[0],ep=parts[1]||'1';\n    if(!/^[a-z0-9-]{1,240}$/.test(id))throw host.error('E_PARSE','作品编号无效');\n    const d=await detailPage(id);\n    const target=d.eps.filter(function(e){return String(e._n)===String(ep);})[0]||d.eps[0];\n    const pageUrl=target?target._url:(SITE+'/watch/'+id+'/episode-'+ep+'/');\n    const h=await get(pageUrl);\n    const candidates=[];let m;\n    const re=/<script[^>]*type=[\"']application\\/ld\\+json[\"'][^>]*>([\\s\\S]*?)<\\/script>/gi;\n    const visit=function(v){\n      if(!v||typeof v!=='object')return;\n      if(v['@type']==='VideoObject'&&typeof v.contentUrl==='string')candidates.push(v.contentUrl);\n      if(Array.isArray(v))v.forEach(visit);\n      if(Array.isArray(v['@graph']))v['@graph'].forEach(visit);\n    };\n    while((m=re.exec(h))!==null){try{visit(JSON.parse(m[1]));}catch(e){}}\n    if(!candidates.length){const mm=h.match(/https?:\\/\\/[^\"'\\s]+\\.m3u8[^\"'\\s]*/g);if(mm)candidates.push.apply(candidates,mm);}\n    const url=candidates.map(function(c){return abs(c,pageUrl);}).filter(function(u){return u&&/\\.m3u8(\\?|$)/i.test(u);})[0];\n    if(!url)throw host.error('E_PARSE','此分集没有可用 HLS');\n    return{streams:[{name:'第 '+ep+' 集 HLS',url:url,format:'hls',headers:{'Referer':pageUrl,'User-Agent':UA}}]};\n  }\n};\n"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.xlovecam",
+  "name": "XloveCam",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "live",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "xlovecam.com",
+    "*.xlovecam.com"
+   ],
+   "media": [
+    "xlovecam.com",
+    "*.xlovecam.com",
+    "*.wlresources.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/xlovecam.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-ibIY5yNwAbWUDdlLRXaY9yHitABzPMmXQ90NjPXIojY="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','強暴','迷奸','迷姦','偷拍','下药','下藥','未滿18','未满18'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nfunction absUrl(v,base){let s=unesc(String(v||'')).trim();if(!s||s.indexOf('data:')===0)return'';if(s.indexOf('//')===0)s='https:'+s;else if(s.indexOf('http://')===0)s='https://'+s.slice(7);else if(s.indexOf('https://')!==0)s=String(base||'').replace(/\\/+$/,'')+'/'+s.replace(/^\\/+/,'');return s;}\nasync function req(url,opt){\n  opt=opt||{};\n  const headers=Object.assign({'User-Agent':UA,'Accept-Language':'zh-CN,zh;q=0.9,en;q=0.8'},opt.headers||{});\n  if(opt.referer)headers['Referer']=opt.referer;\n  const o={url:url,method:opt.method||'GET',timeout:opt.timeout||25000,cloudflare:'auto',headers:headers};\n  if(opt.body!==undefined){o.body=opt.body;o.bodyType=opt.bodyType||'text';}\n  const r=await host.http.request(o);\n  return {status:r.status,url:r.url||url,body:r.body==null?'':String(r.body)};\n}\nasync function reqJson(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE','接口返回非 JSON');}\n}\nasync function reqText(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  return r;\n}\nfunction attr(tag,name){const m=String(tag||'').match(new RegExp('\\\\b'+name+'=\"([^\"]*)\"','i'))||String(tag||'').match(new RegExp(\"\\\\b\"+name+\"='([^']*)'\",'i'));return m?unesc(m[1]):'';}\nfunction metaProp(h,prop){const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'))||h.match(new RegExp('name=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*name=\"'+prop+'\"','i'));return m?clean(m[1]):'';}\n// XloveCam — 公开直播间（页面 app-data JSON），HLS 直播流\nconst SITE='https://www.xlovecam.com';\nconst COVER_HDR={'Referer':SITE+'/en/','User-Agent':UA};\nconst CATS=[\n  {id:'popular',name:'热门',group:'直播',path:'/en/'},\n  {id:'girls',name:'女主播',group:'分类',path:'/en/models/girls/'},\n  {id:'ladies',name:'女士',group:'分类',path:'/en/models/ladies/'},\n  {id:'matures',name:'熟女',group:'分类',path:'/en/models/matures/'},\n  {id:'couples',name:'情侣',group:'分类',path:'/en/models/couples/'},\n  {id:'lesbians',name:'女同',group:'分类',path:'/en/models/lesbians/'},\n  {id:'asian',name:'亚洲',group:'分类',path:'/en/models/asian/'},\n  {id:'latin',name:'拉丁',group:'分类',path:'/en/models/latin/'},\n  {id:'black',name:'黑人',group:'分类',path:'/en/models/black/'},\n  {id:'blond',name:'金发',group:'分类',path:'/en/models/blond/'},\n];\nfunction parseAppData(html){\n  const m=String(html).match(/<script[^>]+id=[\"']app-data[\"'][^>]*>([\\s\\S]*?)<\\/script>/i);\n  if(!m)throw host.error('E_PARSE','XloveCam 页面数据无效（可能被拦截）');\n  try{return JSON.parse(m[1]);}catch(e){throw host.error('E_PARSE','XloveCam 页面数据无效');}\n}\nasync function pageData(path){\n  const r=await reqText(SITE+path,{referer:SITE+'/en/',timeout:30000});\n  return parseAppData(r.body);\n}\nfunction toItem(x){\n  const id=String((x&&x.nickname)||'');\n  const cover=absUrl(x&&x.profileImg,SITE);\n  if(!/^[A-Za-z0-9_-]{2,80}$/.test(id)||!cover||!x.hlsPlaylist||x.showType!==1||!safeTitle(id))return null;\n  const rating=Number(x.rating)||0;\n  return {id:id,title:id,cover:cover,coverHeaders:COVER_HDR,\n    remarks:(rating?'★'+rating+' · ':'')+'直播中',orientation:'landscape'};\n}\nasync function listPath(path,page){\n  // 原站分页需游标 POST；此处第 1 页用页面数据，后续页用 onlineList 接口（offset 推算）\n  const data=await pageData(path);\n  let result=data&&data.online&&data.online.performerList;\n  if(page>1){\n    const token=data&&data.Config&&data.Config.csrfProtectionToken;\n    const next=result&&result.nextQuery;\n    if(typeof token!=='string'||!token||!next)throw host.error('E_PARSE','XloveCam 分页数据无效');\n    const from=(Number(next.from)||75)+(page-2)*25;\n    const input={config:{filter:(data.online.filter&&data.online.filter.selected)||{},nickname:'',favorite:0,recent:0,vip:0,\n      sort:{id:(data.online.sort&&data.online.sort.selected)||35}},\n      offset:{from:from,length:25},origin:'btn-more',stat:0,\n      data:{from:from,time:next.time,off:next.off!=null?next.off:null},csrfProtectionToken:token};\n    const pairs=[];\n    (function add(p,v){\n      if(v&&typeof v==='object'){Object.keys(v).forEach(function(k){add(p?p+'['+k+']':k,v[k]);});}\n      else if(v!==undefined)pairs.push(encodeURIComponent(p)+'='+encodeURIComponent(v==null?'':String(v)));\n    })('',input);\n    const r=await reqJson(SITE+'/performerAction/onlineList/?x-req='+page+'&x-off-s='+from,\n      {method:'POST',referer:SITE+'/en/',timeout:30000,\n       headers:{'Content-Type':'application/x-www-form-urlencoded','X-Requested-With':'XMLHttpRequest'},\n       body:pairs.join('&')});\n    result=r&&r.content;\n  }\n  if(!result||!Array.isArray(result.performerList))throw host.error('E_PARSE','XloveCam 直播数据无效');\n  const items=[];\n  result.performerList.forEach(function(x){const it=toItem(x);if(it)items.push(it);});\n  return {items:items,page:page,hasMore:result.moreItemAvailable===true};\n}\nfunction validId(raw){\n  const id=String(raw||'');\n  if(!/^[A-Za-z0-9_-]{2,80}$/.test(id))throw host.error('E_NOT_FOUND','直播间不存在');\n  return id;\n}\nasync function performer(id){\n  const data=await pageData('/en/model/'+encodeURIComponent(id.toLowerCase())+'/');\n  const p=(data&&data.chat&&data.chat.performerInfo&&data.chat.performerInfo.performer)\n    ||(data&&data.bioPageData&&data.bioPageData.performer);\n  if(!p||String(p.nickname||'').toLowerCase()!==id.toLowerCase())throw host.error('E_NOT_FOUND','直播间不存在或已下线');\n  const stream=p.liveStreamInfo||p.streamInfo||{};\n  const x={nickname:p.nickname,profileImg:p.profileImg||stream.profileImg,\n    hlsPlaylist:stream.hlsPlaylist||p.hlsPlaylistFree,rating:stream.rating,\n    showType:stream.showType!=null?stream.showType:p.showType,online:p.online!=null?p.online:p.isOnline};\n  if(x.showType!==1||!(x.online===1||x.online===true))throw host.error('E_NOT_FOUND','直播间不存在或已下线');\n  return x;\n}\nexport default {\n  async home(){\n    const r=await listPath('/en/',1);\n    return {categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group};}),items:r.items,hasMore:r.hasMore};\n  },\n  async category(arg){\n    const cat=CATS.find(function(c){return c.id===String((arg&&arg.id)||'popular');})||CATS[0];\n    try{return await listPath(cat.path,pageNum(arg&&arg.page));}\n    catch(e){if(cat.path!=='/en/')return listPath('/en/',pageNum(arg&&arg.page));throw e;}\n  },\n  async search(arg){\n    const q=String((arg&&arg.keyword)||'').trim().toLowerCase();\n    const page=pageNum(arg&&arg.page);\n    if(!q)return{items:[],page:page,hasMore:false};\n    const r=await listPath('/en/',page);\n    return {items:r.items.filter(function(it){return it.title.toLowerCase().indexOf(q)>=0;}),page:page,hasMore:r.hasMore};\n  },\n  async detail(arg){\n    const id=validId(arg&&arg.id);\n    const x=await performer(id);\n    const it=toItem(x);\n    return {title:String(x.nickname||id),cover:it?it.cover:absUrl(x.profileImg,SITE),coverHeaders:COVER_HDR,\n      description:'',desc:'',actors:[String(x.nickname||id)],tags:[],\n      lines:[{name:'直播',episodes:[{id:id,name:'直播'}]}]};\n  },\n  async play(arg){\n    const id=validId((arg&&arg.episodeId)||(arg&&arg.id));\n    const x=await performer(id);\n    const url=absUrl(x.hlsPlaylist,SITE);\n    if(!url||url.indexOf('https://')!==0)throw host.error('E_NOT_FOUND','直播间暂无可用播放地址');\n    return {streams:[{name:'直播',url:url,format:'hls',headers:{'Referer':SITE+'/en/','User-Agent':UA}}]};\n  }\n};\n"
+ }
+}

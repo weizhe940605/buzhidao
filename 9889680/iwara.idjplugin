@@ -1,0 +1,52 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.iwara",
+  "name": "Iwara",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "iwara.tv",
+    "*.iwara.tv"
+   ],
+   "media": [
+    "iwara.tv",
+    "*.iwara.tv"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play",
+   "filterPanel"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/iwara.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-l99lrLzmrsXvo+xrU6rtQyzR7EWdpUxKV/t93eZCk+Y="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/').replace(/&#(\\d+);/g,function(m,n){return String.fromCharCode(Number(n));});}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nfunction abs(u,base){try{return new URL(unesc(u),base).href;}catch(e){return '';}}\nfunction meta(h,prop){const m=h.match(new RegExp('property=[\"\\']'+prop+'[\"\\'][^>]*content=[\"\\']([^\"\\']+)','i'))||h.match(new RegExp('content=[\"\\']([^\"\\']+)[\"\\'][^>]*property=[\"\\']'+prop+'[\"\\']','i'));return m?clean(m[1]):'';}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\n\nconst SITE='https://www.iwara.tv';\nconst API='https://api.iwara.tv';\nconst HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[{id:'views',name:'热门',group:'排行',isRank:true},{id:'date',name:'最新',group:'推荐'},{id:'likes',name:'最多点赞',group:'排行',isRank:true}];\nasync function api(path){\n  const res=await host.http.request({url:API+path,method:'GET',timeout:20000,cloudflare:'auto',headers:{'User-Agent':UA,'Referer':SITE+'/','Accept':'application/json','x-site':'www.iwara.tv'}});\n  if(res.status<200||res.status>=300)throw host.error('E_HTTP',res.status===403?'HTTP 403（Cloudflare 验证未通过，请重试或切换网络/代理）':'HTTP '+res.status);\n  try{return JSON.parse(res.body||'');}catch(e){throw host.error('E_PARSE','Iwara 数据解析失败');}\n}\nfunction dur(s){s=Math.floor(Number(s)||0);if(!s)return'';const m=Math.floor(s/60),x=s%60;return m+':'+String(x).padStart(2,'0');}\nfunction item(v){\n  if(!v||!v.id||!v.title||!safeTitle(v.title))return null;\n  const f=v.file||{};\n  const cover=f.id?'https://files.iwara.tv/image/thumbnail/'+encodeURIComponent(String(f.id))+'/thumbnail-00.jpg':'';\n  const remarks=[dur(f.duration),v.numViews?Number(v.numViews).toLocaleString()+' 观看':'',v.user?(v.user.name||v.user.username||''):''].filter(Boolean).join(' · ');\n  return{id:String(v.id),title:String(v.title),cover:cover,coverHeaders:HDR,remarks:remarks};\n}\nasync function listing(path,page){\n  const d=await api(path);\n  const rows=Array.isArray(d&&d.results)?d.results:[];\n  const items=rows.map(item).filter(Boolean);\n  if(!items.length&&page===1)throw host.error('E_PARSE','Iwara 列表为空（可能被拦截）');\n  return{items:items,page:page,hasMore:rows.length>=24};\n}\nexport default{\n  async home(){const p=await listing('/videos?sort=views&page=0&limit=24',1);return{categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group,isRank:!!c.isRank};}),items:p.items,hasMore:p.hasMore};},\n  async filterPanel(){return{rows:[{type:'category',name:'排序',selectType:'single',items:CATS.map(function(c){return{id:c.id,name:c.name};})}]};},\n  async category(o){let id=o.id;if(id==='__filter'){const f=Array.isArray(o.filters)?o.filters:[];id=f[0]||'views';}const p=pageNum(o.page);const sort=['views','date','likes'].indexOf(id)>=0?id:'views';return listing('/videos?sort='+sort+'&page='+(p-1)+'&limit=24',p);},\n  async search(o){const q=String(o.keyword||'').trim();const p=pageNum(o.page);if(!q)return{items:[],page:p,hasMore:false};return listing('/search?type=videos&query='+encodeURIComponent(q)+'&page='+(p-1)+'&limit=24',p);},\n  async detail(o){\n    const id=String(o.id||'');if(!/^[A-Za-z0-9]{8,32}$/.test(id))throw host.error('E_PARSE','视频编号无效');\n    const v=await api('/video/'+id);const it=item(v);\n    if(!it)throw host.error('E_PARSE','视频不存在');\n    let desc=clean(String(v.body||''));if(!safeTitle(desc))desc='';\n    const tags=(Array.isArray(v.tags)?v.tags:[]).map(function(t){return String(t&&t.id||'');}).filter(function(t){return t&&safeTitle(t);}).slice(0,16);\n    return{title:it.title,cover:it.cover,coverHeaders:HDR,description:desc.slice(0,500),desc:desc.slice(0,500),actors:v.user?[v.user.name||v.user.username].filter(Boolean):[],tags:tags,lines:[{name:'Iwara',episodes:[{id:id,name:it.title}]}]};\n  },\n  async play(o){\n    const id=String(o.episodeId||o.id||'');if(!/^[A-Za-z0-9]{8,32}$/.test(id))throw host.error('E_PARSE','视频编号无效');\n    const v=await api('/video/'+id);\n    const fileUrl=String(v&&v.fileUrl||'');\n    if(!fileUrl)throw host.error('E_PARSE','没有找到播放源');\n    const u=new URL(fileUrl);\n    const expires=u.searchParams.get('expires')||'';\n    const segment=u.pathname.split('/').filter(Boolean).pop()||'';\n    const version=sha1hex(segment+'_'+expires+'_mSvL05GfEmeEmsEYfGCnVpEjYgTJraJN');\n    const res=await host.http.request({url:fileUrl,method:'GET',timeout:20000,cloudflare:'auto',headers:{'User-Agent':UA,'Referer':SITE+'/video/'+id,'X-Version':version}});\n    if(res.status<200||res.status>=300)throw host.error('E_HTTP','HTTP '+res.status);\n    let rows;try{rows=JSON.parse(res.body||'');}catch(e){throw host.error('E_PARSE','播放数据解析失败');}\n    const streams=[],seen={};\n    for(const row of(Array.isArray(rows)?rows:[])){\n      const src=row&&row.src&&(row.src.view||row.src.download)||row&&row.url;\n      const url=src?abs(src,SITE):'';if(!url||seen[url])continue;seen[url]=1;\n      const label=String(row.name||row.quality||'MP4');\n      const q=parseInt((label.match(/\\d+/)||['0'])[0],10)||0;\n      streams.push({name:label,url:url,format:/\\.m3u8/i.test(url)?'hls':'mp4',headers:{'Referer':SITE+'/','User-Agent':UA},_q:q});\n    }\n    streams.sort(function(a,b){return b._q-a._q;});streams.forEach(function(s){delete s._q;});\n    if(!streams.length)throw host.error('E_PARSE','没有可用播放地址');\n    return{streams:streams};\n  }\n};\n// 纯 JS SHA-1（hex 输出），不依赖宿主 crypto 细节\nfunction sha1hex(str){\n  const bytes=[];const s=unescape(encodeURIComponent(str));\n  for(let i=0;i<s.length;i++)bytes.push(s.charCodeAt(i)&255);\n  const bitLen=bytes.length*8;\n  bytes.push(0x80);while(bytes.length%64!==56)bytes.push(0);\n  for(let i=7;i>=0;i--)bytes.push(Math.floor(bitLen/Math.pow(2,i*8))&255);\n  let h0=0x67452301,h1=0xEFCDAB89,h2=0x98BADCFE,h3=0x10325476,h4=0xC3D2E1F0;\n  const w=new Array(80);\n  const rol=function(x,n){return(x<<n)|(x>>>(32-n));};\n  for(let off=0;off<bytes.length;off+=64){\n    for(let i=0;i<16;i++)w[i]=(bytes[off+i*4]<<24)|(bytes[off+i*4+1]<<16)|(bytes[off+i*4+2]<<8)|bytes[off+i*4+3];\n    for(let i=16;i<80;i++)w[i]=rol(w[i-3]^w[i-8]^w[i-14]^w[i-16],1);\n    let a=h0,b=h1,c=h2,d=h3,e=h4;\n    for(let i=0;i<80;i++){\n      let f,k;\n      if(i<20){f=(b&c)|((~b)&d);k=0x5A827999;}\n      else if(i<40){f=b^c^d;k=0x6ED9EBA1;}\n      else if(i<60){f=(b&c)|(b&d)|(c&d);k=0x8F1BBCDC;}\n      else{f=b^c^d;k=0xCA62C1D6;}\n      const t=(rol(a,5)+f+e+k+w[i])|0;\n      e=d;d=c;c=rol(b,30);b=a;a=t;\n    }\n    h0=(h0+a)|0;h1=(h1+b)|0;h2=(h2+c)|0;h3=(h3+d)|0;h4=(h4+e)|0;\n  }\n  return[h0,h1,h2,h3,h4].map(function(h){return('0000000'+(h>>>0).toString(16)).slice(-8);}).join('');\n}\n"
+ }
+}

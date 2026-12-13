@@ -1,0 +1,33 @@
+{
+  "name": "吃瓜源合集",
+  "plugins": [
+    {
+      "id": "com.idj.mrds",
+      "name": "每日大赛",
+      "manifest": "mrds.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.heiliao",
+      "name": "黑料网",
+      "manifest": "heiliao.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.51cg",
+      "name": "51吃瓜网",
+      "manifest": "51cg.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    }
+  ],
+  "cms": []
+}

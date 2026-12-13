@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.shorties",
+    "name": "Pornhub Shorties",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "video",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "pornhub.com",
+        "*.pornhub.com"
+      ],
+      "media": [
+        "pornhub.com",
+        "*.pornhub.com",
+        "phncdn.com",
+        "*.phncdn.com"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/shorties.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-5etXnrldYaFAQqpnz725FflulPsmpuBKie0cYc5UqGc="
+      }
+    }
+  },
+  "files": {
+    "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nasync function httpReq(url,opts){\n  opts=opts||{};\n  const res=await host.http.request({url,method:opts.method||'GET',timeout:opts.timeout||25000,cloudflare:'auto',\n    headers:Object.assign({'User-Agent':UA},opts.headers||{}),body:opts.body,bodyType:opts.bodyType});\n  return {status:res.status,body:res.body||'',url:res.url||url};\n}\nfunction httpErr(name,status){return host.error('E_HTTP',status===403?name+' HTTP 403（可能被拦截/需验证，请重试或切换网络）':name+' HTTP '+status);}\nasync function getText(name,url,headers){\n  const r=await httpReq(url,{headers});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  return r;\n}\nasync function getJson(name,url,headers){\n  const r=await getText(name,url,Object.assign({Accept:'application/json'},headers||{}));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postJson(name,url,obj,headers){\n  const r=await httpReq(url,{method:'POST',body:JSON.stringify(obj),bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/json',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postForm(name,url,obj,headers){\n  const body=Object.keys(obj).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(obj[k])).join('&');\n  const r=await httpReq(url,{method:'POST',body,bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nfunction metaContent(h,prop){\n  const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'));\n  return m?unescapeHtml(m[1]):'';\n}\nfunction absUrl(v,base){try{return new URL(String(v||'').trim(),base).href;}catch(e){return '';}}\nfunction fmtDur(sec){sec=Math.round(Number(sec)||0);if(!sec)return '';const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}\n\nconst SITE='https://www.pornhub.com';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[{id:'recommend',name:'推荐',group:'推荐'}];\nasync function page(path,headers){\n  const r=await getText('Shorties',SITE+path,Object.assign({Referer:SITE+'/shorties'},headers||{}));\n  return r.body;\n}\nfunction shortiesData(html){\n  const m=/JSON_SHORTIES\\s*=\\s*(?:insertAfterNthPosition\\()?\\s*(\\[)/.exec(html);\n  if(!m)throw host.error('E_PARSE','Shorties 数据解析失败（可能被拦截）');\n  const start=m.index+m[0].length-1;\n  let depth=0,quoted=false,escaped=false;\n  for(let i=start;i<html.length;i++){\n    const c=html[i];\n    if(quoted){if(escaped)escaped=false;else if(c==='\\\\')escaped=true;else if(c==='\"')quoted=false;}\n    else if(c==='\"')quoted=true;\n    else if(c==='[')depth++;\n    else if(c===']'&&--depth===0){\n      try{return JSON.parse(html.slice(start,i+1));}catch(e){break;}\n    }\n  }\n  throw host.error('E_PARSE','Shorties 数据解析失败');\n}\nfunction item(v){\n  if(!v||!/^[a-z0-9]{5,64}$/.test(v.vkey||'')||!v.videoTitle)return null;\n  const title=cleanText(v.videoTitle);\n  if(!title||!safeTitle(title))return null;\n  const cover=[v.largePreviewUrl,v.imageUrl].find(u=>typeof u==='string'&&/^https:\\/\\//.test(u)&&!/blank\\.gif/.test(u))||'';\n  const remarks=[v.name||'',Number(v.likeNumber)?Number(v.likeNumber)+' 赞':''].filter(Boolean).join(' · ');\n  return {id:v.vkey,title,cover,coverHeaders:COVER_HDR,remarks};\n}\nasync function batch(pageWanted){\n  const html=await page('/shorties');\n  const token=(html.match(/id=\"shorties\"[^>]*data-token=\"([^\"]+)\"/)||html.match(/data-token=\"([^\"]+)\"/)||[])[1];\n  let seed=Number((html.match(/ddSeed\\s*=\\s*(\\d+)/)||[])[1]);\n  let offset=Number((html.match(/ddOffset\\s*=\\s*(\\d+)/)||[])[1]);\n  let videos=shortiesData(html);\n  if(pageWanted>1){\n    if(!token)throw host.error('E_PARSE','Shorties 分页数据无效');\n    for(let pg=2;pg<=pageWanted;pg++){\n      const qs=new URLSearchParams({seed:String(seed||0),offset:String(offset||0),token,orientation:'straight'});\n      const body=await page('/shorties/get?'+qs.toString(),{'X-Request-Token':token,Accept:'application/json'});\n      let data;try{data=JSON.parse(body);}catch(e){throw host.error('E_PARSE','Shorties 分页数据无效');}\n      if(!Array.isArray(data.videos)||!data.videos.length)return {videos:[],hasMore:false};\n      videos=data.videos;seed=Number(data.seed);offset=Number(data.offset);\n      if(data.isEmpty)return {videos,hasMore:false};\n    }\n  }\n  return {videos,hasMore:true};\n}\nasync function video(id){\n  if(!/^[a-z0-9]{5,64}$/.test(String(id||'')))throw host.error('E_PARSE','Shorties 影片编号无效');\n  const entries=shortiesData(await page('/shorties/'+id));\n  const v=entries.find(x=>x&&x.vkey===id);\n  if(!v)throw host.error('E_PARSE','Shorties 影片不存在');\n  return v;\n}\nexport default {\n  async home(){\n    const b=await batch(1);\n    const items=b.videos.map(item).filter(Boolean);\n    if(!items.length)throw host.error('E_PARSE','Shorties 列表为空');\n    return {categories:CATS,items,hasMore:b.hasMore};\n  },\n  async category({page}){\n    const p=pageNum(page),b=await batch(p);\n    return {items:b.videos.map(item).filter(Boolean),page:p,hasMore:b.hasMore};\n  },\n  async search({keyword,page}){\n    const q=String(keyword||'').trim().toLowerCase(),p=pageNum(page);\n    if(!q)return {items:[],page:p,hasMore:false};\n    // Shorties 无公开搜索接口，在推荐流中按标题/作者过滤\n    const items=[],seen={};\n    for(let pg=1;pg<=3&&items.length<20;pg++){\n      const b=await batch(pg);\n      for(const v of b.videos){\n        const it=item(v);\n        if(it&&!seen[it.id]&&(it.title.toLowerCase().indexOf(q)>=0||it.remarks.toLowerCase().indexOf(q)>=0)){seen[it.id]=1;items.push(it);}\n      }\n      if(!b.hasMore)break;\n    }\n    return {items,page:p,hasMore:false};\n  },\n  async detail({id}){\n    const v=await video(id),it=item(v);\n    if(!it)throw host.error('E_PARSE','Shorties 影片不存在');\n    return {title:it.title,cover:it.cover,coverHeaders:COVER_HDR,description:it.title,desc:it.title,\n      actors:v.name?[String(v.name)]:[],tags:[],lines:[{name:'Shorties',episodes:[{id:it.id,name:it.title}]}]};\n  },\n  async play({episodeId,id}){\n    const v=await video(episodeId||id),streams=[],seen={};\n    for(const m of v.mediaDefinitions||[]){\n      const u=typeof m.videoUrl==='string'?m.videoUrl:'';\n      const quality=Number(m.quality);\n      if(m.format!=='hls'||!/^https:\\/\\//.test(u)||seen[u])continue;\n      seen[u]=1;\n      streams.push({name:(quality?quality+'P':'原画')+' · HLS',url:u,format:'hls',quality:quality||0,\n        headers:{Referer:SITE+'/shorties','User-Agent':UA}});\n    }\n    streams.sort((a,b)=>b.quality-a.quality);\n    streams.forEach(s=>delete s.quality);\n    if(!streams.length)throw host.error('E_PARSE','Shorties 此影片暂无可用播放地址');\n    return {streams};\n  }\n};\n"
+  }
+}

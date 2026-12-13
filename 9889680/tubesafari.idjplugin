@@ -1,0 +1,76 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.tubesafari",
+  "name": "TubeSafari",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "tubesafari.com",
+    "*.tubesafari.com",
+    "txxx.me",
+    "*.txxx.me",
+    "pornl.com",
+    "*.pornl.com",
+    "xhamster.com",
+    "*.xhamster.com",
+    "xh.partners",
+    "xh.video",
+    "xvideos.com",
+    "*.xvideos.com",
+    "pornhub.com",
+    "*.pornhub.com"
+   ],
+   "media": [
+    "tubesafari.com",
+    "*.tubesafari.com",
+    "xhcdn.com",
+    "*.xhcdn.com",
+    "nv7s.com",
+    "*.nv7s.com",
+    "others-cdn.com",
+    "*.others-cdn.com",
+    "txxx.tube",
+    "*.txxx.tube",
+    "phncdn.com",
+    "*.phncdn.com",
+    "xvideos-cdn.com",
+    "*.xvideos-cdn.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play",
+   "filterPanel"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/tubesafari.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-KErmmMpVi90YL031vjFSLywe3ntah7vo7mUZc2geoLU="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/').replace(/&#(\\d+);/g,function(m,n){return String.fromCharCode(Number(n));});}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nfunction abs(u,base){try{return new URL(unesc(u),base).href;}catch(e){return '';}}\nfunction meta(h,prop){const m=h.match(new RegExp('property=[\"\\']'+prop+'[\"\\'][^>]*content=[\"\\']([^\"\\']+)','i'))||h.match(new RegExp('content=[\"\\']([^\"\\']+)[\"\\'][^>]*property=[\"\\']'+prop+'[\"\\']','i'));return m?clean(m[1]):'';}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\n// 聚合站上游通用解析：KVS flashvars / videofile.php / xvideos / pornhub / 通用 mp4·m3u8\nasync function fetchPage(url,referer){\n  const res=await host.http.request({url:url,method:'GET',timeout:20000,cloudflare:'auto',headers:{'User-Agent':UA,'Referer':referer||url}});\n  if(res.status<200||res.status>=300)throw host.error('E_HTTP','上游 HTTP '+res.status);\n  return{body:res.body||'',url:res.url||url};\n}\nfunction b64decode(s){\n  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';\n  let out='',buf=0,bits=0;\n  for(let i=0;i<s.length;i++){\n    const c=s.charAt(i);if(c==='=')break;\n    const v=chars.indexOf(c);if(v<0)continue;\n    buf=(buf<<6)|v;bits+=6;\n    if(bits>=8){bits-=8;out+=String.fromCharCode((buf>>bits)&255);}\n  }\n  return out;\n}\nfunction decodeVideoFile(value){\n  if(typeof value!=='string'||!value)return'';\n  const map={'Ѕ':'S','І':'I','Ј':'J','А':'A','В':'B','Е':'E','К':'K','М':'M','Н':'H','О':'O','Р':'P','С':'C','Х':'X',',':'/','.':'+','~':'='};\n  return b64decode(value.replace(/[ЅІЈАВЕКМНОРСХ,.~]/g,function(c){return map[c];}));\n}\nasync function videoFileStreams(base,videoId,referer){\n  const r=await fetchPage(base+'/api/videofile.php?video_id='+encodeURIComponent(videoId)+'&lifetime=8640000',referer||base+'/');\n  let data;try{data=JSON.parse(r.body);}catch(e){return[];}\n  const out=[],seen={};\n  for(const entry of(Array.isArray(data)?data:[])){\n    const u=abs(decodeVideoFile(entry&&entry.video_url),base);\n    if(!u||seen[u]||!/\\.mp4(\\?|$)/i.test(u))continue;seen[u]=1;\n    const name=/_hq\\.mp4/i.test(u)?'高清 MP4':/_lq\\.mp4|_sd\\.mp4/i.test(u)?'标清 MP4':'MP4';\n    out.push({name:name,url:u,format:'mp4',headers:{'Referer':referer||base+'/','User-Agent':UA}});\n  }\n  return out;\n}\nfunction extractStreams(h,pageUrl){\n  const out=[],seen={};\n  const push=function(u,name){\n    u=abs(unesc(u||''),pageUrl);\n    if(!u||seen[u]||!/^https:\\/\\//i.test(u))return;\n    if(/preview|trailer|sample|\\.jpg|\\.png|\\.webp/i.test(u))return;\n    if(!/\\.(mp4|m3u8)(\\?|$)/i.test(u)&&u.indexOf('/get_file/')<0)return;\n    seen[u]=1;\n    const qm=u.match(/(2160|1440|1080|720|480|360|240)p?\\b/i);\n    out.push({name:name||(qm?qm[1]+'p':(/\\.m3u8/i.test(u)?'HLS':'MP4')),url:u,format:/\\.m3u8/i.test(u)?'hls':'mp4',headers:{'Referer':pageUrl,'User-Agent':UA},_q:qm?Number(qm[1]):0});\n  };\n  let m;\n  // KVS flashvars video_url / video_alt_urlN (+_text 清晰度)\n  const vals={};const re1=/\\b(video_(?:alt_)?url\\d*(?:_text)?)\\s*:\\s*['\"]([^'\"]+)['\"]/g;\n  while((m=re1.exec(h))!==null)vals[m[1]]=unesc(m[2]);\n  Object.keys(vals).forEach(function(k){\n    if(/_text$/.test(k)||vals[k+'_redirect']==='1')return;\n    const q=parseInt(vals[k+'_text']||'',10);\n    push(vals[k],q?q+'p':'MP4');\n  });\n  // xvideos\n  const re2=/html5player\\.setVideoUrl(High|Low)\\(['\"]([^'\"]+)['\"]\\)/g;\n  while((m=re2.exec(h))!==null)push(m[2],m[1]==='High'?'高清 MP4':'标清 MP4');\n  // pornhub mediaDefinitions\n  const re3=/mediaDefinitions?\"?\\s*:\\s*(\\[[\\s\\S]*?\\])/g;\n  while((m=re3.exec(h))!==null){\n    try{const arr=JSON.parse(m[1]);for(const e of arr){if(e&&e.videoUrl)push(e.videoUrl,(e.quality?e.quality+'p ':'')+(e.format==='hls'?'HLS':'MP4'));}}catch(e){}\n  }\n  // <source src> / 通用直链\n  const re4=/<source[^>]*\\bsrc=[\"']([^\"']+)[\"']/gi;\n  while((m=re4.exec(h))!==null)push(m[1]);\n  if(!out.length){\n    const re5=/https?:\\/\\/[^\"'\\s\\\\]+\\.(?:mp4|m3u8)(?:\\?[^\"'\\s\\\\]*)?/gi;\n    while((m=re5.exec(h))!==null)push(m[0]);\n  }\n  out.sort(function(a,b){return b._q-a._q;});\n  out.forEach(function(s){delete s._q;});\n  return out;\n}\nasync function upstreamStreams(targetUrl,referer){\n  let hostName='';try{hostName=new URL(targetUrl).hostname;}catch(e){}\n  // txxx / pornl 家族 videofile.php\n  const fam=/pornl\\.com$/.test(hostName)?'https://pornl.com':/txxx\\.(me|tube)$/.test(hostName)?'https://txxx.me':null;\n  if(fam){\n    const idm=targetUrl.match(/\\/(?:embed|videos?)\\/(\\d+)(?:\\/|$|\\?)/);\n    if(idm){const s=await videoFileStreams(fam,idm[1],referer);if(s.length)return s;}\n  }\n  const page=await fetchPage(targetUrl,referer);\n  let streams=extractStreams(page.body,page.url);\n  if(!streams.length){\n    // 跟随一层 iframe 播放器\n    const im=page.body.match(/<iframe[^>]*\\bsrc=[\"']([^\"']+)[\"']/i);\n    if(im){\n      const inner=abs(im[1],page.url);\n      if(inner&&inner!==page.url){\n        const p2=await fetchPage(inner,page.url);\n        streams=extractStreams(p2.body,p2.url);\n      }\n    }\n  }\n  return streams;\n}\n\nconst SITE='https://tubesafari.com';\nconst HDR={'Referer':SITE+'/','User-Agent':UA};\nconst GENRES=[['asian','亚洲'],['japanese','日本'],['amateur','素人'],['milf','MILF'],['mature','熟女'],['lesbian','女同'],['anal','肛交'],['big-tits','巨乳'],['big-ass','大屁股'],['blowjob','口交'],['pov','POV'],['massage','按摩'],['threesome','三人'],['masturbation','自慰'],['blonde','金发'],['latina','拉丁'],['ebony','黑人'],['interracial','跨种族'],['cosplay','角色扮演'],['creampie','中出'],['hentai','Hentai'],['4k','4K']];\nconst CATS=[{id:'popular',name:'热门',group:'推荐'},{id:'new',name:'最新',group:'推荐'}].concat(GENRES.map(function(g){return{id:'cat:'+g[0],name:g[1],group:'分类'};}));\nasync function get(url){\n  let res=await host.http.request({url:url,method:'GET',timeout:20000,cloudflare:'auto',headers:{'User-Agent':UA,'Referer':SITE+'/'}});\n  const hdrs0=res.headers||{};const loc0=hdrs0.location||hdrs0.Location;\n  if(loc0&&res.status>=300&&res.status<400)res=await host.http.request({url:abs(loc0,SITE),method:'GET',timeout:20000,cloudflare:'auto',headers:{'User-Agent':UA,'Referer':SITE+'/'}});\n  if(res.status<200||res.status>=300)throw host.error('E_HTTP',res.status===403?'HTTP 403（Cloudflare 验证未通过，请重试或切换网络/代理）':'HTTP '+res.status);\n  return{body:res.body||'',url:res.url||url,headers:res.headers||{}};\n}\nfunction parseCards(h){\n  const items=[],seen={};\n  const chunks=h.split('vid_li').slice(1);\n  for(const c0 of chunks){\n    const card=c0.slice(0,3500);\n    const lm=card.match(/\\/video\\?id=([A-Za-z0-9_-]+)/);if(!lm||seen[lm[1]])continue;\n    const tm=card.match(/video_title[^>]*>\\s*<a[^>]*>([\\s\\S]*?)<\\/a>/i)||card.match(/<img[^>]*\\balt=[\"']([^\"']+)[\"']/i)||card.match(/\\btitle=[\"']([^\"']+)[\"']/i);\n    const title=tm?clean(tm[1]):'';if(!title||!safeTitle(title))continue;\n    seen[lm[1]]=1;\n    const cm=card.match(/<img[^>]*\\bdata-src=[\"']([^\"']+)[\"']/i)||card.match(/<img[^>]*\\bsrc=[\"']([^\"']+)[\"']/i);\n    const dm=card.match(/video_length[^>]*>([^<]+)</i);\n    items.push({id:lm[1],title:title,cover:cm?abs(cm[1],SITE):'',coverHeaders:HDR,remarks:dm?clean(dm[1]):''});\n  }\n  return items;\n}\nasync function listing(query,sort,page,category){\n  const p=pageNum(page);\n  if(p===1&&category!==undefined){\n    const r=await get(SITE+(category?'/search/'+category:'/search?query='+encodeURIComponent(query)+'&sort='+sort));\n    const items=parseCards(r.body);\n    if(!items.length)throw host.error('E_PARSE','TubeSafari 列表为空（可能被拦截）');\n    return{items:items,page:p,hasMore:r.body.indexOf('more_videos')>=0};\n  }\n  const r=await get(SITE+'/api?method=search&query='+encodeURIComponent(query)+'&sort='+sort+'&page='+(p-1));\n  let data;try{data=JSON.parse(r.body);}catch(e){throw host.error('E_PARSE','TubeSafari 数据解析失败');}\n  const items=parseCards(String(data.html||''));\n  if(!items.length&&p===1)throw host.error('E_PARSE','TubeSafari 列表为空（可能被拦截）');\n  return{items:items,page:p,hasMore:Number(data.results_remaining)>0&&items.length>0};\n}\nasync function targetUrl(id){\n  const pageUrl=SITE+'/video?id='+encodeURIComponent(id);\n  const res=await host.http.request({url:pageUrl,method:'GET',timeout:20000,cloudflare:'auto',headers:{'User-Agent':UA,'Referer':SITE+'/'}});\n  const hdrs=res.headers||{};\n  const loc=hdrs.location||hdrs.Location;\n  if(loc&&res.status>=300&&res.status<400)return abs(loc,SITE);\n  if(res.status<200||res.status>=300)throw host.error('E_HTTP','HTTP '+res.status);\n  const h=res.body||'';\n  const im=h.match(/<iframe[^>]*id=[\"']video2[\"'][^>]*\\bsrc=[\"']([^\"']+)[\"']/i)||h.match(/<iframe[^>]*\\bsrc=[\"']([^\"']+)[\"'][^>]*allowfullscreen/i);\n  if(im)return abs(im[1],SITE);\n  return pageUrl;\n}\nexport default{\n  async home(){const p=await listing('','best',1);return{categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group};}),items:p.items,hasMore:p.hasMore};},\n  async filterPanel(){return{rows:[{type:'category',name:'分类',selectType:'single',items:CATS.map(function(c){return{id:c.id,name:c.name};})}]};},\n  async category(o){\n    let id=o.id;if(id==='__filter'){const f=Array.isArray(o.filters)?o.filters:[];id=f[0]||'popular';}\n    const p=pageNum(o.page);\n    if(id&&id.indexOf('cat:')===0){const cat=id.slice(4);return p===1?listing(cat.replace(/-/g,' '),'best',p,cat):listing(cat.replace(/-/g,' '),'best',p);}\n    return listing('',id==='new'?'new':'best',p);\n  },\n  async search(o){const q=String(o.keyword||'').trim();const p=pageNum(o.page);if(!q)return{items:[],page:p,hasMore:false};return p===1?listing(q,'best',p,''):listing(q,'best',p);},\n  async detail(o){\n    const id=String(o.id||'');if(!/^[A-Za-z0-9_-]{1,128}$/.test(id))throw host.error('E_PARSE','影片编号无效');\n    let title=id,cover='';\n    try{\n      const target=await targetUrl(id);\n      const r=await get(target);\n      title=meta(r.body,'og:title')||title;cover=meta(r.body,'og:image');\n      if(title===id){const hm=r.body.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i)||r.body.match(/<title[^>]*>([\\s\\S]*?)<\\/title>/i);if(hm)title=clean(hm[1])||id;}\n    }catch(e){}\n    title=title.replace(/\\s*[-|].*TubeSafari.*$/i,'').trim()||id;\n    return{title:title,cover:cover?abs(cover,SITE):'',coverHeaders:HDR,description:'',desc:'',actors:[],tags:[],lines:[{name:'TubeSafari',episodes:[{id:id,name:title}]}]};\n  },\n  async play(o){\n    const id=String(o.episodeId||o.id||'');if(!/^[A-Za-z0-9_-]{1,128}$/.test(id))throw host.error('E_PARSE','影片编号无效');\n    const target=await targetUrl(id);\n    const streams=await upstreamStreams(target,SITE+'/video?id='+encodeURIComponent(id));\n    if(!streams.length)throw host.error('E_PARSE','此影片暂无可用播放地址（上游来源不支持）');\n    return{streams:streams};\n  }\n};\n"
+ }
+}

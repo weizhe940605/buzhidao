@@ -1,0 +1,55 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.wnacg",
+    "name": "绅士漫画",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "comic",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.wnacg.com",
+        "wnacg.com",
+        "www.wnacg.ru",
+        "wnacg.ru"
+      ],
+      "media": [
+        "*.qy0.ru",
+        "qy0.ru",
+        "www.wnacg.com",
+        "www.wnacg.ru"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "pages"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/wnacg.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-H2rfre2Vj4MPfzGA9WXOD/Ypmgt0wo34Tm7iiF0NPf0="
+      }
+    }
+  },
+  "files": {
+    "main.js": "// 绅士漫画 WNACG · i短剧漫画插件（SSR 解析，www.wnacg.com / www.wnacg.ru 镜像）\nconst BASES = ['https://www.wnacg.com', 'https://www.wnacg.ru'];\nconst UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';\nconst COVER_HEADERS = { Referer: BASES[0] + '/', 'User-Agent': UA };\n\nfunction clean(t) {\n  return String(t || '').replace(/<!--[\\s\\S]*?-->/g, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&quot;/g, '\"').replace(/&#39;|&apos;/g, \"'\").replace(/&lt;/g, '<').replace(/&gt;/g, '>')\n    .replace(/&nbsp;/g, ' ').replace(/&#124;/g, '|').replace(/&amp;/g, '&').replace(/\\s+/g, ' ').trim();\n}\nfunction abs(u) {\n  if (!u) return '';\n  u = String(u).trim().replace(/&amp;/g, '&');\n  u = u.replace(/^\\/+/, '//');\n  if (u.startsWith('//')) return 'https:' + u;\n  if (u.startsWith('/')) return BASES[0] + u;\n  return u.replace(/^http:\\/\\//, 'https://');\n}\nasync function fetchHtml(path) {\n  let lastErr = null;\n  for (const base of BASES) {\n    try {\n      const res = await host.http.request({\n        url: base + path,\n        headers: { Referer: base + '/', 'User-Agent': UA, Accept: 'text/html' },\n        timeout: 20000\n      });\n      if (res.status >= 200 && res.status < 300 && String(res.body || '').length > 500) return String(res.body);\n      lastErr = res.status;\n    } catch (e) { lastErr = e; }\n  }\n  if (lastErr === 403 || lastErr === 503) throw host.error('E_CF_REQUIRED', '站点需要人机验证 ' + BASES[0] + '/');\n  throw host.error('E_HTTP', '站点请求失败' + (typeof lastErr === 'number' ? ' HTTP ' + lastErr : ''));\n}\nfunction parseCards(html) {\n  const items = []; const seen = {};\n  const push = (id, title, cover, desc) => {\n    if (!id || seen[id] || !title) return;\n    seen[id] = 1;\n    items.push({ id, title, cover: abs(cover), coverHeaders: COVER_HEADERS, desc: desc || '', tags: [] });\n  };\n  // 列表/搜索：<li> 卡片\n  let m;\n  const liRe = /<li[^>]*>([\\s\\S]*?)<\\/li>/g;\n  while ((m = liRe.exec(html)) !== null) {\n    const body = m[1];\n    const aid = body.match(/photos-index-aid-(\\d+)\\.html/);\n    if (!aid) continue;\n    const img = body.match(/<img[^>]+src=\"([^\"]+)\"/);\n    const txt = body.match(/class=\"txtA\"[^>]*>([\\s\\S]*?)<\\/a>/);\n    const alt = body.match(/<img[^>]+alt=\"([^\"]*)\"/);\n    const overlay = body.match(/<span style=\"position: absolute[^>]*>([\\s\\S]*?)<\\/span>/);\n    const info = body.match(/class=\"info\"[^>]*>([\\s\\S]*?)<\\/span>/);\n    push(aid[1], clean(txt && txt[1]) || clean(alt && alt[1]) || clean(overlay && overlay[1]),\n      img && img[1], clean(info && info[1]));\n  }\n  // 排行：itemBox 卡片\n  const rankRe = /<a href=\"\\/photos-index-aid-(\\d+)\\.html\" title=\"([^\"]*)\">\\s*<img src=\"([^\"]+)\"/g;\n  while ((m = rankRe.exec(html)) !== null) push(m[1], clean(m[2]), m[3], '');\n  return items;\n}\nfunction paged(html, page) {\n  const items = parseCards(html);\n  return { items, page, hasMore: items.length >= 20 };\n}\n\nconst CATEGORIES = [\n  { id: 'update', name: '最新更新', group: '推荐' },\n  { id: 'rank', name: '周排行', group: '排行', isRank: true },\n  { id: 'cate-5', name: '同人志·全部', group: '同人志' },\n  { id: 'cate-1', name: '同人志·汉化', group: '同人志' },\n  { id: 'cate-12', name: '同人志·日语', group: '同人志' },\n  { id: 'cate-16', name: '同人志·English', group: '同人志' },\n  { id: 'cate-6', name: '单行本·全部', group: '单行本' },\n  { id: 'cate-9', name: '单行本·汉化', group: '单行本' },\n  { id: 'cate-13', name: '单行本·日语', group: '单行本' },\n  { id: 'cate-17', name: '单行本·English', group: '单行本' },\n  { id: 'cate-7', name: '杂志&短篇·全部', group: '杂志&短篇' },\n  { id: 'cate-10', name: '杂志&短篇·汉化', group: '杂志&短篇' },\n  { id: 'cate-14', name: '杂志&短篇·日语', group: '杂志&短篇' },\n  { id: 'cate-18', name: '杂志&短篇·English', group: '杂志&短篇' },\n  { id: 'cate-2', name: 'CG画集', group: '其他' },\n  { id: 'cate-3', name: 'Cosplay', group: '其他' },\n  { id: 'cate-22', name: '3D漫画', group: '其他' },\n  { id: 'cate-37', name: 'AI图集', group: '其他' }\n];\nfunction listPath(id, page) {\n  if (id === 'rank') return page > 1 ? '/albums-favorite_ranking-page-' + page + '-type-week.html' : '/albums-favorite_ranking-type-week.html';\n  const cate = String(id).match(/^cate-(\\d+)$/);\n  if (cate) return '/albums-index-cate-' + cate[1] + (page > 1 ? '-page-' + page : '') + '.html';\n  return page > 1 ? '/albums-index-page-' + page + '.html' : '/albums.html';\n}\n\nexport default {\n  async home() {\n    const r = paged(await fetchHtml(listPath('update', 1)), 1);\n    return { categories: CATEGORIES, items: r.items, hasMore: r.hasMore };\n  },\n  async category({ id, page = 1 }) {\n    return paged(await fetchHtml(listPath(id, page)), page);\n  },\n  async search({ keyword, page = 1 }) {\n    const kw = String(keyword || '').trim();\n    if (!kw) return { items: [], page, hasMore: false };\n    const html = await fetchHtml('/search/index.php?q=' + encodeURIComponent(kw) + '&m=&syn=yes&f=_all&s=create_time_DESC&p=' + page);\n    return paged(html, page);\n  },\n  async detail({ id }) {\n    if (!/^\\d+$/.test(String(id))) throw host.error('E_NOT_FOUND', '无效的漫画 id');\n    const html = await fetchHtml('/photos-index-aid-' + id + '.html');\n    const title = html.match(/id=\"comicName\"[^>]*>([\\s\\S]*?)<\\/div>/);\n    if (!title || !clean(title[1])) throw host.error('E_NOT_FOUND', '漫画不存在：' + id);\n    const cover = html.match(/id=\"Cover\"[\\s\\S]*?<img src=\"([^\"]+)\"/);\n    const cate = html.match(/albums-index-cate-\\d+\\.html\"[^>]*>([^<]+)<\\/a>/);\n    const tags = [...new Set([...html.matchAll(/class=\"dv-tag\" href=\"\\/albums-index-tag-[^\"]+\">([^<]+)<\\/a>/g)].map(x => clean(x[1])).filter(Boolean))];\n    if (cate && clean(cate[1])) tags.unshift(clean(cate[1]));\n    const descM = html.match(/class=\"dv-desc-text\"[^>]*>([\\s\\S]*?)<\\/div>/);\n    let desc = clean(descM && descM[1]);\n    if (desc === '暫無簡介' || desc === '暂无简介') desc = '';\n    const pageCount = html.match(/class=\"date\"[^>]*>\\s*(\\d+)P/);\n    return {\n      title: clean(title[1]),\n      cover: abs(cover && cover[1]),\n      coverHeaders: COVER_HEADERS,\n      desc: desc.slice(0, 600),\n      author: '',\n      tags,\n      status: 'completed',\n      chapters: [{ id: String(id), name: pageCount ? '全' + pageCount[1] + '页' : '开始阅读' }]\n    };\n  },\n  async pages({ chapterId }) {\n    if (!/^\\d+$/.test(String(chapterId))) throw host.error('E_NOT_FOUND', '无效的章节 id');\n    const html = await fetchHtml('/photos-item-aid-' + chapterId + '.html');\n    let urls = [];\n    const init = html.match(/initData\\((\\{[\\s\\S]*?\\})\\)/);\n    if (init) {\n      try {\n        const data = JSON.parse(init[1]);\n        if (Array.isArray(data.page_url)) urls = data.page_url;\n      } catch (e) { /* fall through to regex */ }\n    }\n    if (!urls.length) urls = [...html.matchAll(/https?:\\/\\/[a-z0-9.-]+\\/data\\/[^\"'\\s<>]+/g)].map(x => x[0]);\n    const seen = {};\n    urls = urls.map(abs).filter(u => /^https:\\/\\//.test(u) && !seen[u] && (seen[u] = 1));\n    if (!urls.length) throw host.error('E_PARSE', '章节里没有找到图片：' + chapterId);\n    return { images: urls.map(url => ({ url })), headers: COVER_HEADERS };\n  }\n};\n"
+  }
+}

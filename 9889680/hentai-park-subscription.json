@@ -1,0 +1,672 @@
+{
+  "name": "HentaiPark源合集",
+  "plugins": [
+    {
+      "id": "com.idj.hentaiasmr",
+      "name": "Hentai ASMR",
+      "manifest": "hentaiasmr.idjplugin",
+      "type": "music",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.asmrhoney",
+      "name": "ASMRHoney",
+      "manifest": "asmrhoney.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.literotica-audio",
+      "name": "Literotica Audio",
+      "manifest": "literotica_audio.idjplugin",
+      "type": "music",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.jasmr",
+      "name": "JASMR",
+      "manifest": "jasmr.idjplugin",
+      "type": "music",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.asmrgay",
+      "name": "ASMR Gay",
+      "manifest": "asmrgay.idjplugin",
+      "type": "music",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.asmrmoon",
+      "name": "ASMR Moon",
+      "manifest": "asmrmoon.idjplugin",
+      "type": "music",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.eroasmr",
+      "name": "EroASMR",
+      "manifest": "eroasmr.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.heiliao",
+      "name": "黑料网",
+      "manifest": "heiliao.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.mrds",
+      "name": "每日大赛",
+      "manifest": "mrds.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.51cg",
+      "name": "51吃瓜网",
+      "manifest": "51cg.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.jm18comic",
+      "name": "18comic 禁漫",
+      "manifest": "jm18comic.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.1.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.nhentai",
+      "name": "nhentai",
+      "manifest": "nhentai.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.wnacg",
+      "name": "绅士漫画",
+      "manifest": "wnacg.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.hanime1",
+      "name": "Hanime1",
+      "manifest": "hanime1.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.5",
+      "description": ""
+    },
+    {
+      "id": "com.idj.hanime",
+      "name": "Hanime.tv",
+      "manifest": "hanime.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.rule34video",
+      "name": "Rule34Video",
+      "manifest": "rule34video.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.iwara",
+      "name": "Iwara",
+      "manifest": "iwara.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.hentaihaven",
+      "name": "HentaiHaven",
+      "manifest": "hentaihaven.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.missav",
+      "name": "MissAV",
+      "manifest": "missav.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.jable",
+      "name": "Jable",
+      "manifest": "jable.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.123av",
+      "name": "123AV",
+      "manifest": "123av.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.supjav",
+      "name": "SupJav",
+      "manifest": "supjav.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.pornhub",
+      "name": "Pornhub",
+      "manifest": "pornhub.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.9",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.xvideos",
+      "name": "XVideos",
+      "manifest": "xvideos.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.3",
+      "description": ""
+    },
+    {
+      "id": "com.idj.xhamster",
+      "name": "xHamster",
+      "manifest": "xhamster.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.91porn",
+      "name": "91Porn",
+      "manifest": "91porn.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.2.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.spankbang",
+      "name": "SpankBang",
+      "manifest": "spankbang.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.eporner",
+      "name": "Eporner",
+      "manifest": "eporner.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.thumbzilla",
+      "name": "Thumbzilla",
+      "manifest": "thumbzilla.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ixxx",
+      "name": "iXXX",
+      "manifest": "ixxx.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.tubesafari",
+      "name": "TubeSafari",
+      "manifest": "tubesafari.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.rouvideo",
+      "name": "肉视频",
+      "manifest": "rouvideo.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.tikporn",
+      "name": "Tik.porn",
+      "manifest": "tikporn.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.fyptt",
+      "name": "Fyptt",
+      "manifest": "fyptt.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.soop-shortvideo",
+      "name": "SOOP短视频",
+      "manifest": "soop_shortvideo.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.shorties",
+      "name": "Pornhub Shorties",
+      "manifest": "shorties.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.swag-shortvideo",
+      "name": "SWAG短视频",
+      "manifest": "swag_shortvideo.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.popkontv-shortvideo",
+      "name": "PopkonTV短视频",
+      "manifest": "popkontv_shortvideo.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.redgifs",
+      "name": "RedGifs",
+      "manifest": "redgifs.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.fansly",
+      "name": "Fansly",
+      "manifest": "fansly.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.huangdou",
+      "name": "黄豆短剧",
+      "manifest": "huangdou.idjplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.drama91",
+      "name": "91短剧",
+      "manifest": "drama91.idjplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.huangguo",
+      "name": "黄果短剧",
+      "manifest": "huangguo.idjplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.1.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.rouvideo-drama",
+      "name": "肉视频短剧",
+      "manifest": "rouvideo-drama.idjplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.koreanbj-recording",
+      "name": "KoreanBJ录播",
+      "manifest": "koreanbj_recording.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.soop-recording",
+      "name": "SOOP录播",
+      "manifest": "soop_recording.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.popkontv-recording",
+      "name": "PopkonTV录播",
+      "manifest": "popkontv_recording.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.camwhoresbay-recording",
+      "name": "CamwhoresBay录播",
+      "manifest": "camwhoresbay_recording.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.stripchat_asia",
+      "name": "Stripchat亚洲直播",
+      "manifest": "stripchat_asia.idjplugin",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.cam4",
+      "name": "CAM4",
+      "manifest": "cam4.idjplugin",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.soop",
+      "name": "SOOP",
+      "manifest": "soop.idjplugin",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.xlovecam",
+      "name": "XloveCam",
+      "manifest": "xlovecam.idjplugin",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.sinparty",
+      "name": "SinParty",
+      "manifest": "sinparty.idjplugin",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.pixiv",
+      "name": "Pixiv",
+      "manifest": "pixiv.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.reddit",
+      "name": "红迪",
+      "manifest": "reddit.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.x",
+      "name": "推特X",
+      "manifest": "x.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.myfans",
+      "name": "myfans.jp",
+      "manifest": "myfans.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.fanbox",
+      "name": "pixivFANBOX",
+      "manifest": "fanbox.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.telegram",
+      "name": "电报",
+      "manifest": "telegram.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.cool18",
+      "name": "禁忌书屋",
+      "manifest": "cool18.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.book18",
+      "name": "色文网",
+      "manifest": "book18.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.canovel",
+      "name": "CA情色小说",
+      "manifest": "canovel.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.literotica",
+      "name": "Literotica",
+      "manifest": "literotica.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.lushstories",
+      "name": "Lush Stories",
+      "manifest": "lushstories.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.storiesonline",
+      "name": "StoriesOnline",
+      "manifest": "storiesonline.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.catalog-dlsite",
+      "name": "DLsite",
+      "manifest": "catalog-dlsite.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.catalog-toranoana",
+      "name": "虎之穴",
+      "manifest": "catalog-toranoana.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.catalog-fanza",
+      "name": "FANZA",
+      "manifest": "catalog-fanza.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.catalog-mgs",
+      "name": "MGStage",
+      "manifest": "catalog-mgs.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.catalog-fc2",
+      "name": "FC2",
+      "manifest": "catalog-fc2.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.catalog-studios",
+      "name": "无码厂商",
+      "manifest": "catalog-studios.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.catalog-javmenu",
+      "name": "JavMenu",
+      "manifest": "catalog-javmenu.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.metadata-javbus",
+      "name": "JavBus",
+      "manifest": "metadata-javbus.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.metadata-javdb",
+      "name": "JavDB",
+      "manifest": "metadata-javdb.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    }
+  ],
+  "cms": []
+}

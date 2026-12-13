@@ -1,0 +1,51 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.fyptt",
+    "name": "Fyptt",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "video",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "fyptt.to",
+        "*.fyptt.to"
+      ],
+      "media": [
+        "fyptt.to",
+        "*.fyptt.to"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/fyptt.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-vmnEcH9MPpqdTgqGf/Si3gXOUFwkLybmmhqYUif67AQ="
+      }
+    }
+  },
+  "files": {
+    "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nasync function httpReq(url,opts){\n  opts=opts||{};\n  const res=await host.http.request({url,method:opts.method||'GET',timeout:opts.timeout||25000,cloudflare:'auto',\n    headers:Object.assign({'User-Agent':UA},opts.headers||{}),body:opts.body,bodyType:opts.bodyType});\n  return {status:res.status,body:res.body||'',url:res.url||url};\n}\nfunction httpErr(name,status){return host.error('E_HTTP',status===403?name+' HTTP 403（可能被拦截/需验证，请重试或切换网络）':name+' HTTP '+status);}\nasync function getText(name,url,headers){\n  const r=await httpReq(url,{headers});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  return r;\n}\nasync function getJson(name,url,headers){\n  const r=await getText(name,url,Object.assign({Accept:'application/json'},headers||{}));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postJson(name,url,obj,headers){\n  const r=await httpReq(url,{method:'POST',body:JSON.stringify(obj),bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/json',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postForm(name,url,obj,headers){\n  const body=Object.keys(obj).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(obj[k])).join('&');\n  const r=await httpReq(url,{method:'POST',body,bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nfunction metaContent(h,prop){\n  const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'));\n  return m?unescapeHtml(m[1]):'';\n}\nfunction absUrl(v,base){try{return new URL(String(v||'').trim(),base).href;}catch(e){return '';}}\nfunction fmtDur(sec){sec=Math.round(Number(sec)||0);if(!sec)return '';const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}\n\nconst SITE='https://fyptt.to';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nasync function doc(url){return getText('Fyptt',url,{Referer:SITE+'/'});}\nfunction cards(h){\n  const items=[],seen={};\n  const chunks=h.split('fl-post-grid-post').slice(1);\n  for(const chunk of chunks){\n    const card=chunk.slice(0,4000);\n    const lm=card.match(/href=\"(?:https:\\/\\/fyptt\\.to)?\\/([1-9]\\d{0,11})\\/[^\"]*\"/i);\n    if(!lm||seen[lm[1]])continue;\n    const tm=card.match(/fl-post-grid-title[\\s\\S]{0,300}?<a[^>]*>([\\s\\S]*?)<\\/a>/i)||card.match(/<a[^>]*\\btitle=\"([^\"]+)\"/i)||card.match(/<img[^>]*\\balt=\"([^\"]+)\"/i);\n    const title=tm?cleanText(tm[1]):'';\n    if(!title||!safeTitle(title))continue;\n    const cm=card.match(/<img[^>]*\\bdata-src=\"(https:\\/\\/[^\"]+)\"/i)||card.match(/<img[^>]*\\bsrc=\"(https:\\/\\/[^\"]+)\"/i);\n    const dm=card.match(/fl-post-grid-date[^>]*>([^<]+)</i);\n    seen[lm[1]]=1;\n    items.push({id:lm[1],title,cover:cm?unescapeHtml(cm[1]):'',coverHeaders:COVER_HDR,remarks:dm?cleanText(dm[1]):''});\n  }\n  return items;\n}\nasync function listing(path,page){\n  const r=await doc(SITE+path);\n  const items=cards(r.body);\n  if(!items.length&&r.body.indexOf('fl-post-grid')<0)throw host.error('E_PARSE','Fyptt 列表解析失败');\n  return {items,page,hasMore:/page-numbers next|class=\"next page-numbers\"/.test(r.body)&&items.length>0};\n}\nfunction listPath(cat,page,keyword){\n  let path=(cat||'/')+(page>1?'page/'+page+'/':'');\n  if(keyword)path+='?s='+encodeURIComponent(keyword);\n  return path;\n}\nasync function categories(h){\n  const cats=[{id:'/',name:'全部',group:'推荐'}],seen={'/':1};\n  const re=/<a[^>]*href=\"(?:https:\\/\\/fyptt\\.to)?(\\/(?:tiktok-[a-z-]+|instagram-porn|nsfw-tiktok|sexy-tiktok)\\/)\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\n  let m;while((m=re.exec(h))!==null){\n    const name=cleanText(m[2]);\n    if(!name||seen[m[1]])continue;seen[m[1]]=1;\n    cats.push({id:m[1],name,group:'分类'});\n  }\n  return cats;\n}\nasync function detailDoc(id){\n  if(!/^[1-9]\\d{0,11}$/.test(String(id||'')))throw host.error('E_PARSE','Fyptt 影片编号无效');\n  return doc(SITE+'/?p='+id);\n}\nexport default {\n  async home(){\n    const r=await doc(SITE+'/');\n    const items=cards(r.body);\n    if(!items.length)throw host.error('E_PARSE','Fyptt 列表为空');\n    return {categories:await categories(r.body),items,hasMore:true};\n  },\n  async category({id,page}){\n    const p=pageNum(page);\n    const cat=/^\\/(?:tiktok-[a-z-]+|instagram-porn|nsfw-tiktok|sexy-tiktok)\\/$/.test(String(id||''))?id:'/';\n    return listing(listPath(cat,p,''),p);\n  },\n  async search({keyword,page}){\n    const q=String(keyword||'').trim(),p=pageNum(page);\n    if(!q)return {items:[],page:p,hasMore:false};\n    return listing(listPath('/',p,q),p);\n  },\n  async detail({id}){\n    const r=await detailDoc(id),h=r.body;\n    let title=cleanText((h.match(/<h1[^>]*class=\"[^\"]*fl-post-title[^\"]*\"[^>]*>([\\s\\S]*?)<\\/h1>/i)||h.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i)||[])[1]||'');\n    if(!title)title=cleanText(metaContent(h,'og:title'));\n    if(!title)throw host.error('E_PARSE','Fyptt 影片不存在');\n    return {title,cover:metaContent(h,'og:image'),coverHeaders:COVER_HDR,description:title,desc:title,actors:[],tags:[],\n      lines:[{name:'Fyptt',episodes:[{id:String(id),name:title}]}]};\n  },\n  async play({episodeId,id}){\n    const r=await detailDoc(episodeId||id),h=r.body;\n    const em=h.match(/<iframe[^>]*\\bsrc=\"([^\"]*\\/(?:fypttstr|fypttjwstrhls)\\.php[^\"]*)\"/i);\n    if(!em)throw host.error('E_PARSE','Fyptt 此影片暂无可用播放地址');\n    const embed=absUrl(unescapeHtml(em[1]),SITE);\n    const pr=await doc(embed);\n    const streams=[],seen={};\n    const re=/(?:src|file)\\s*[:=]\\s*[\"'](https:\\/\\/[^\"']+\\.(?:mp4|m3u8)(?:\\?[^\"']*)?)[\"']/gi;\n    let m;while((m=re.exec(pr.body))!==null){\n      const u=unescapeHtml(m[1]);if(seen[u])continue;seen[u]=1;\n      const format=/\\.m3u8(\\?|$)/i.test(u)?'hls':'mp4';\n      streams.push({name:'原画'+(format==='hls'?' · HLS':' MP4'),url:u,format,headers:{Referer:embed,'User-Agent':UA}});\n    }\n    if(!streams.length)throw host.error('E_PARSE','Fyptt 播放器里没有播放地址');\n    return {streams};\n  }\n};\n"
+  }
+}

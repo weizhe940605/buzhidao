@@ -1,0 +1,58 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.rouvideo",
+  "name": "肉视频",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "rou.video",
+    "*.rou.video",
+    "rn252.xyz",
+    "*.rn252.xyz"
+   ],
+   "media": [
+    "rou.video",
+    "*.rou.video",
+    "rn252.xyz",
+    "*.rn252.xyz",
+    "vijr57.xyz",
+    "*.vijr57.xyz"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play",
+   "filterPanel"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/rouvideo.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-LepL/SNA70DHMDRdmwG8g4OLXah1KmCjuH7RzAwaYUo="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/').replace(/&#(\\d+);/g,function(m,n){return String.fromCharCode(Number(n));});}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nfunction abs(u,base){try{return new URL(unesc(u),base).href;}catch(e){return '';}}\nfunction meta(h,prop){const m=h.match(new RegExp('property=[\"\\']'+prop+'[\"\\'][^>]*content=[\"\\']([^\"\\']+)','i'))||h.match(new RegExp('content=[\"\\']([^\"\\']+)[\"\\'][^>]*property=[\"\\']'+prop+'[\"\\']','i'));return m?clean(m[1]):'';}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\n\nconst SITE='https://rou.video';\nconst HDR={'Referer':SITE+'/','User-Agent':UA};\nconst TAGS=['自拍流出','國產AV','探花','日本','麻豆傳媒','OnlyFans','熟女','人妻','學生','OL','網紅','直播'];\nconst CATS=[{id:'recommend',name:'推荐',group:'推荐'},{id:'latest',name:'最新',group:'推荐'},{id:'all',name:'全部',group:'分类'}].concat(TAGS.map(function(t){return{id:'tag:'+t,name:t.replace(/國/g,'国').replace(/傳/g,'传').replace(/學/g,'学').replace(/網/g,'网').replace(/紅/g,'红'),group:'分类'};}));\nasync function get(path){\n  const res=await host.http.request({url:SITE+path,method:'GET',timeout:20000,cloudflare:'auto',headers:{'User-Agent':UA,'Referer':SITE+'/'}});\n  if(res.status<200||res.status>=300)throw host.error('E_HTTP',res.status===403?'HTTP 403（Cloudflare 验证未通过，请重试或切换网络/代理）':'HTTP '+res.status);\n  return res.body||'';\n}\nfunction parseList(h,page){\n  const items=[],seen={};let m;\n  const re=/<a[^>]*href=[\"']\\/v\\/([a-z0-9]+)[\"'][^>]*>([\\s\\S]*?)<\\/a>/gi;\n  while((m=re.exec(h))!==null){\n    const id=m[1],chunk=m[2];if(seen[id])continue;\n    if(chunk.indexOf('AI短')>=0)continue;\n    const tm=chunk.match(/<h3[^>]*>([\\s\\S]*?)<\\/h3>/i)||chunk.match(/<img[^>]*\\balt=[\"']([^\"']+)[\"']/i);\n    const title=tm?clean(tm[1]):'';if(!title||!safeTitle(title))continue;\n    const cm=chunk.match(/<img[^>]*\\bsrc=[\"']([^\"']+)[\"']/i)||chunk.match(/<img[^>]*\\bdata-src=[\"']([^\"']+)[\"']/i);\n    if(!cm)continue;\n    seen[id]=1;\n    const dm=chunk.match(/(\\d+小時)?(\\d+分)?(\\d+秒)/);\n    items.push({id:id,title:title,cover:abs(cm[1],SITE),coverHeaders:HDR,remarks:dm?dm[0]:''});\n  }\n  let total=page;const pre=/[?&]page=(\\d+)/g;let pm;\n  while((pm=pre.exec(h))!==null)total=Math.max(total,Number(pm[1]));\n  return{items:items,page:page,hasMore:total>page&&items.length>0};\n}\nasync function list(path,page){\n  const h=await get(path);const out=parseList(h,page);\n  if(!out.items.length&&page===1)throw host.error('E_PARSE','肉视频列表为空（可能被拦截）');\n  return out;\n}\nfunction pathFor(id,page){\n  const p=pageNum(page);\n  if(id==='recommend')return'/home';\n  if(id==='latest')return'/v?order=createdAt&page='+p;\n  if(id&&id.indexOf('tag:')===0)return'/t/'+encodeURIComponent(id.slice(4))+'?page='+p;\n  return'/v?page='+p;\n}\nexport default{\n  async home(){const p=await list('/home',1);return{categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group};}),items:p.items,hasMore:false};},\n  async filterPanel(){return{rows:[{type:'category',name:'分类',selectType:'single',items:CATS.map(function(c){return{id:c.id,name:c.name};})}]};},\n  async category(o){let id=o.id;if(id==='__filter'){const f=Array.isArray(o.filters)?o.filters:[];id=f[0]||'recommend';}const p=pageNum(o.page);if(id==='recommend'&&p>1)return{items:[],page:p,hasMore:false};return list(pathFor(id,p),p);},\n  async search(o){const q=String(o.keyword||'').trim();const p=pageNum(o.page);if(!q)return{items:[],page:p,hasMore:false};return list('/search?q='+encodeURIComponent(q)+'&page='+p,p);},\n  async detail(o){\n    const id=String(o.id||'');if(!/^[a-z0-9]{6,40}$/.test(id))throw host.error('E_PARSE','影片编号无效');\n    const h=await get('/v/'+id);\n    let data={};let m;const re=/<script[^>]*type=[\"']application\\/ld\\+json[\"'][^>]*>([\\s\\S]*?)<\\/script>/gi;\n    while((m=re.exec(h))!==null){try{const v=JSON.parse(m[1]);if(v&&(v['@type']==='VideoObject'||v.name)){data=v;break;}}catch(e){}}\n    let title=String(data.name||'').trim();\n    if(!title){const hm=h.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);title=hm?clean(hm[1]):id;}\n    let cover=Array.isArray(data.thumbnailUrl)?data.thumbnailUrl[0]:data.thumbnailUrl;\n    if(!cover)cover=meta(h,'og:image');\n    const kw=h.match(/<meta[^>]*name=[\"']keywords[\"'][^>]*content=[\"']([^\"']+)[\"']/i);\n    const tags=kw?kw[1].split(',').map(function(t){return clean(t);}).filter(function(t){return t&&safeTitle(t);}).slice(0,16):[];\n    let desc=String(data.description||'');if(!safeTitle(desc))desc='';\n    return{title:title,cover:cover?abs(cover,SITE):'',coverHeaders:HDR,description:desc.slice(0,500),desc:desc.slice(0,500),actors:[],tags:tags,lines:[{name:'肉视频',episodes:[{id:id,name:title}]}]};\n  },\n  async play(o){\n    const id=String(o.episodeId||o.id||'');if(!/^[a-z0-9]{6,40}$/.test(id))throw host.error('E_PARSE','影片编号无效');\n    return{streams:[{name:'原画 HLS',url:SITE+'/api/hls/'+id,format:'hls',headers:{'Referer':SITE+'/v/'+id,'User-Agent':UA}}]};\n  }\n};\n"
+ }
+}

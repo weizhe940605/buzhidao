@@ -1,0 +1,52 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.canovel",
+  "name": "CA情色小说",
+  "version": "1.0.2",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "novel",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "canovel.com",
+    "*.canovel.com"
+   ],
+   "media": [
+    "canovel.com",
+    "*.canovel.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "chapters",
+   "content"
+  ],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/canovel.idjplugin"
+  },
+  "integrity": {
+   "algorithm": "sha256",
+   "files": {
+    "main.js": "sha256-4+/z67Unh1s7ItUCpNKZDz0XXTJa+G1h0THQlA8871Y="
+   }
+  }
+ },
+ "files": {
+  "main.js": "// CA情色小说 (canovel.com) · i短剧小说插件 1.0.1\n// WordPress 站，每篇为一部短篇小说：列表/搜索/详情/正文 SSR 解析，单章全文。\nconst BASE = 'https://canovel.com';\nconst UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';\n\nconst CATEGORIES = [\n  { id: 'latest', name: '最新小说', group: '书目', isRank: true },\n  { id: '都市小品', name: '都市小品', group: '分类' },\n  { id: '人妻熟女', name: '人妻熟女', group: '分类' },\n  { id: '校園師生', name: '校園師生', group: '分类' },\n  { id: '亂倫小說', name: '亂倫小說', group: '分类' },\n  { id: '強暴虐待', name: '強暴虐待', group: '分类' },\n  { id: '古典武俠', name: '古典武俠', group: '分类' },\n  { id: '名人明星', name: '名人明星', group: '分类' },\n  { id: '外國翻譯', name: '外國翻譯', group: '分类' },\n  { id: '同志小說', name: '同志小說', group: '分类' }\n];\n\nfunction clean(t) {\n  return String(t == null ? '' : t)\n    .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')\n    .replace(/&quot;/g, '\"').replace(/&#0?39;|&apos;/g, \"'\").replace(/&#(\\d+);/g, (m, n) => String.fromCharCode(+n))\n    .replace(/[​-‏﻿]/g, '').replace(/\\s+/g, ' ').trim();\n}\n\nasync function fetchPage(path) {\n  const res = await host.http.request({\n    url: BASE + path, method: 'GET', timeout: 20000, cloudflare: 'auto',\n    headers: { Referer: BASE + '/', 'User-Agent': UA, Accept: 'text/html' }\n  });\n  if (res.status === 403) throw host.error('E_CF_REQUIRED', BASE + '/');\n  if (res.status === 404) throw host.error('E_NOT_FOUND', '这一篇不存在');\n  if (res.status !== 200) throw host.error('E_NETWORK', 'CA小说 HTTP ' + res.status);\n  return String(res.body || '');\n}\n\nfunction parseList(html, page) {\n  const items = []; const seen = {};\n  const blocks = html.split(/<article\\b/i).slice(1);\n  for (const b of blocks) {\n    const tm = b.match(/<h2[^>]*class=\"post-title[^\"]*\"[^>]*>\\s*<a[^>]*href=\"https:\\/\\/canovel\\.com\\/article\\/(\\d+)\"[^>]*>([\\s\\S]*?)<\\/a>/i);\n    if (!tm || seen[tm[1]]) continue;\n    seen[tm[1]] = 1;\n    const title = clean(tm[2]).slice(0, 90);\n    if (!title) continue;\n    const author = clean((b.match(/class=\"fn\"[^>]*>([\\s\\S]*?)<\\/span>/i) || [])[1] || '').slice(0, 40);\n    const desc = clean((b.match(/entry excerpt[^>]*>([\\s\\S]*?)<\\/div>/i) || [])[1] || '').slice(0, 300);\n    const catText = clean((b.match(/class=\"post-category\"[^>]*>([\\s\\S]*?)<\\/p>/i) || [])[1] || '');\n    const item = { id: tm[1], title, author, desc };\n    if (catText) item.tags = catText.split('/').map(s => s.trim()).filter(Boolean).slice(0, 4);\n    items.push(item);\n    if (items.length >= 30) break;\n  }\n  const hasMore = new RegExp('/page/' + (page + 1) + '(?=[\"/?])').test(html);\n  return { items, page, hasMore };\n}\n\nfunction entryHtml(html) {\n  const m = html.match(/<div class=\"entry-inner\">([\\s\\S]*?)<\\/div>\\s*(?:<div class=\"clear|<p class=\"post-tags\"|<div class=\"post-nav)/i)\n    || html.match(/<div class=\"entry themeform\">([\\s\\S]*?)<p class=\"post-tags\"/i);\n  return m ? m[1] : '';\n}\n\nexport default {\n  async home() {\n    const p = parseList(await fetchPage('/'), 1);\n    if (!p.items.length) throw host.error('E_PARSE', 'CA小说列表没有解析到书');\n    return { categories: CATEGORIES, items: p.items, hasMore: p.hasMore };\n  },\n  async category({ id, page = 1 }) {\n    if (id === 'latest') return parseList(await fetchPage(page > 1 ? '/page/' + page : '/'), page);\n    const slug = encodeURIComponent(id);\n    return parseList(await fetchPage('/article/category/' + slug + (page > 1 ? '/page/' + page : '')), page);\n  },\n  async search({ keyword, page = 1 }) {\n    const kw = encodeURIComponent(String(keyword || '').trim());\n    if (!kw) return { items: [], page, hasMore: false };\n    return parseList(await fetchPage((page > 1 ? '/page/' + page + '/' : '/') + '?s=' + kw), page);\n  },\n  async detail({ id }) {\n    const pid = String(id).replace(/\\D/g, '');\n    const html = await fetchPage('/article/' + pid);\n    const title = clean((html.match(/<h1[^>]*class=\"post-title[^\"]*\"[^>]*>([\\s\\S]*?)<\\/h1>/i)\n      || html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i) || [])[1] || '');\n    if (!title) throw host.error('E_PARSE', 'CA小说详情没有解析到标题');\n    const author = clean((html.match(/class=\"fn\"[^>]*>([\\s\\S]*?)<\\/span>/i) || [])[1] || '').slice(0, 40);\n    const tags = [];\n    const head = html.slice(html.indexOf('<article'), html.indexOf('entry-inner'));\n    const foot = (html.match(/<p class=\"post-tags\"[^>]*>([\\s\\S]*?)<\\/p>/i) || [])[1] || '';\n    const tagRe = /href=\"https:\\/\\/canovel\\.com\\/article\\/(?:tag|category)\\/[^\"]*\"[^>]*>([^<]+)</gi;\n    let tm;\n    while ((tm = tagRe.exec(head + foot)) !== null && tags.length < 12) {\n      const t = clean(tm[1]);\n      if (t && tags.indexOf(t) < 0) tags.push(t);\n    }\n    const paras = entryHtml(html).split(/<\\/p>/i).map(clean).filter(Boolean);\n    return {\n      id: String(id), title, author, tags,\n      desc: (paras[0] || '').slice(0, 600),\n      chapterCount: 1, status: '已完结'\n    };\n  },\n  async chapters({ id }) {\n    const pid = String(id).replace(/\\D/g, '');\n    return { chapters: [{ id: pid, title: '全文', index: 0 }], hasMore: false };\n  },\n  async content({ chapterId }) {\n    const pid = String(chapterId).replace(/\\D/g, '');\n    const html = await fetchPage('/article/' + pid);\n    const title = clean((html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i) || [])[1] || '全文');\n    let paras = entryHtml(html)\n      .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n      .replace(/<ins[\\s\\S]*?<\\/ins>/gi, ' ')\n      .split(/<\\/p>|<br\\s*\\/?>/i).map(clean).filter(Boolean);\n    paras = paras.filter(t => t.length > 1).slice(0, 2000);\n    if (!paras.length || paras.join('').length < 20)\n      throw host.error('E_PARSE', '这一篇没有解析到正文');\n    return { title, paragraphs: paras.map((text, index) => ({ index, text })) };\n  }\n};\n"
+ }
+}

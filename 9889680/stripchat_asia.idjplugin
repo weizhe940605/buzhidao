@@ -1,0 +1,54 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.stripchat_asia",
+  "name": "Stripchat亚洲直播",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "live",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "stripchat.com",
+    "*.stripchat.com"
+   ],
+   "media": [
+    "stripchat.com",
+    "*.stripchat.com",
+    "*.strpst.com",
+    "*.doppiocdn.org",
+    "*.doppiocdn.media"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/stripchat_asia.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-OZ7nUGLsaT7pIzvDcI8gLouHvDTGBLUeiLBsaILrGI8="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','強暴','迷奸','迷姦','偷拍','下药','下藥','未滿18','未满18'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nfunction absUrl(v,base){let s=unesc(String(v||'')).trim();if(!s||s.indexOf('data:')===0)return'';if(s.indexOf('//')===0)s='https:'+s;else if(s.indexOf('http://')===0)s='https://'+s.slice(7);else if(s.indexOf('https://')!==0)s=String(base||'').replace(/\\/+$/,'')+'/'+s.replace(/^\\/+/,'');return s;}\nasync function req(url,opt){\n  opt=opt||{};\n  const headers=Object.assign({'User-Agent':UA,'Accept-Language':'zh-CN,zh;q=0.9,en;q=0.8'},opt.headers||{});\n  if(opt.referer)headers['Referer']=opt.referer;\n  const o={url:url,method:opt.method||'GET',timeout:opt.timeout||25000,cloudflare:'auto',headers:headers};\n  if(opt.body!==undefined){o.body=opt.body;o.bodyType=opt.bodyType||'text';}\n  const r=await host.http.request(o);\n  return {status:r.status,url:r.url||url,body:r.body==null?'':String(r.body)};\n}\nasync function reqJson(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE','接口返回非 JSON');}\n}\nasync function reqText(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  return r;\n}\nfunction attr(tag,name){const m=String(tag||'').match(new RegExp('\\\\b'+name+'=\"([^\"]*)\"','i'))||String(tag||'').match(new RegExp(\"\\\\b\"+name+\"='([^']*)'\",'i'));return m?unesc(m[1]):'';}\nfunction metaProp(h,prop){const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'))||h.match(new RegExp('name=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*name=\"'+prop+'\"','i'));return m?clean(m[1]):'';}\n// Stripchat亚洲直播 — 公开直播间列表（中文/日文/韩文标签），HLS 直播流\nconst SITE='https://zh.stripchat.com';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[\n  {id:'asia',name:'亚洲直播',group:'直播'},\n  {id:'chinese',name:'中文',group:'语言'},\n  {id:'japanese',name:'日文',group:'语言'},\n  {id:'korean',name:'韩文',group:'语言'},\n];\nconst TAG_OF={chinese:'tagLanguageChinese',japanese:'tagLanguageJapanese',korean:'tagLanguageKorean'};\nfunction isAsian(row,context){\n  const gender=String(row.broadcastGender||row.gender||'').toLowerCase();\n  if(gender!=='female'&&gender!=='females')return false;\n  const country=String(row.country||'').toLowerCase();\n  if(/^(cn|tw|jp|kr|hk|mo|sg|my)$/.test(country))return true;\n  let tags=[];\n  if(Array.isArray(row.tags))tags=tags.concat(row.tags);\n  if(Array.isArray(row.lastTagsAliases))tags=tags.concat(row.lastTagsAliases);\n  if(Array.isArray(row.tagGroups))row.tagGroups.forEach(function(g){if(g&&Array.isArray(g.tags))tags=tags.concat(g.tags);});\n  tags.push(String(context||''));\n  return /(chinese|japanese|korean|taiwan|asian|hong[ -]?kong|singapore|malaysia|中国|中文|日本|韩国|台湾|亞洲|亚洲)/i.test(tags.join(' '));\n}\nfunction toItem(row,context){\n  const id=String(row.id||'');\n  if(!/^[1-9]\\d{5,11}$/.test(id)||!row.username||row.status!=='public'||row.isLive!==true)return null;\n  if(!isAsian(row,context))return null;\n  const title=String(row.username);\n  if(!safeTitle(title)||!safeTitle(row.groupShowTopic||''))return null;\n  const stream=/^\\d{6,12}$/.test(String(row.streamName||''))?String(row.streamName):id;\n  let host='';\n  try{const u=new URL(String(row.hlsPlaylist||''));if(u.protocol==='https:')host=u.hostname;}catch(e){}\n  const cover=absUrl(row.previewUrlThumbBig||row.previewUrlThumbSmall||row.avatarUrl,'https://static-proxy.strpst.com');\n  const viewers=Number(row.viewersCount)||0;\n  return {id:id+'|'+stream+'|'+host+'|'+encodeURIComponent(title),title:title,cover:cover,coverHeaders:COVER_HDR,\n    remarks:(viewers?viewers+' 观看 · ':'')+'直播中',orientation:'landscape'};\n}\nasync function fetchTag(tag,page){\n  const filter=encodeURIComponent(JSON.stringify([[tag]]));\n  const data=await reqJson(SITE+'/api/front/models?limit=20&offset='+((page-1)*20)+'&primaryTag=girls&filterGroupTags='+filter,{referer:SITE+'/'});\n  if(!data||!Array.isArray(data.models))throw host.error('E_PARSE','Stripchat 直播数据无效');\n  return data;\n}\nasync function listCat(catId,page){\n  const tags=catId==='asia'?['tagLanguageChinese','tagLanguageJapanese','tagLanguageKorean']:[TAG_OF[catId]||TAG_OF.chinese];\n  const datas=await Promise.all(tags.map(function(t){return fetchTag(t,page);}));\n  const items=[],seen={};\n  datas.forEach(function(data,i){\n    data.models.forEach(function(row){\n      const it=toItem(row,tags[i]);\n      if(it&&!seen[it.id.split('|')[0]]){seen[it.id.split('|')[0]]=1;items.push(it);}\n    });\n  });\n  const hasMore=datas.some(function(d){return d.models.length===20;});\n  return {items:items,page:page,hasMore:hasMore};\n}\nfunction parseId(raw){\n  const p=String(raw||'').split('|');\n  return {id:p[0]||'',stream:p[1]||p[0]||'',host:p[2]||'',title:p[3]?decodeURIComponent(p[3]):''};\n}\nasync function roomInfo(id){\n  const data=await reqJson(SITE+'/api/front/v2/models/'+encodeURIComponent(id)+'/cam',{referer:SITE+'/'});\n  const user=data&&data.user&&data.user.user;\n  if(!user||String(user.id)!==id)throw host.error('E_NOT_FOUND','直播间不存在');\n  if(user.status!=='public'||user.isLive!==true)throw host.error('E_NOT_FOUND','直播间已下线或暂不可用');\n  return {user:user,cam:data.cam||{}};\n}\nexport default {\n  async home(){\n    const r=await listCat('asia',1);\n    return {categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group};}),items:r.items,hasMore:r.hasMore};\n  },\n  async category(arg){\n    const id=String((arg&&arg.id)||'asia');\n    return listCat(CATS.some(function(c){return c.id===id;})?id:'asia',pageNum(arg&&arg.page));\n  },\n  async search(arg){\n    const q=String((arg&&arg.keyword)||'').trim().toLowerCase();\n    const page=pageNum(arg&&arg.page);\n    if(!q)return{items:[],page:page,hasMore:false};\n    const r=await listCat('asia',page);\n    return {items:r.items.filter(function(it){return it.title.toLowerCase().indexOf(q)>=0;}),page:page,hasMore:r.hasMore};\n  },\n  async detail(arg){\n    const info=parseId(arg&&arg.id);\n    if(!/^[1-9]\\d{5,11}$/.test(info.id))throw host.error('E_NOT_FOUND','直播间编号无效');\n    let title=info.title,cover='',desc='';\n    try{\n      const r=await roomInfo(info.id);\n      title=String(r.user.username||title||info.id);\n      cover=absUrl(r.user.previewUrlThumbBig||r.user.previewUrlThumbSmall,'https://static-proxy.strpst.com');\n      desc=safeTitle(r.user.description||'')?clean(r.user.description||'').slice(0,500):'';\n    }catch(e){if(!title)throw e;}\n    return {title:title,cover:cover,coverHeaders:COVER_HDR,description:desc,desc:desc,actors:[title],tags:[],\n      lines:[{name:'直播',episodes:[{id:String(arg.id),name:'直播'}]}]};\n  },\n  async play(arg){\n    const info=parseId((arg&&arg.episodeId)||(arg&&arg.id));\n    if(!/^[1-9]\\d{5,11}$/.test(info.id))throw host.error('E_NOT_FOUND','直播间编号无效');\n    let stream=info.stream,hostName=info.host;\n    if(!/^\\d{6,12}$/.test(stream)){\n      const r=await roomInfo(info.id);\n      stream=String(r.cam.streamName||info.id);\n    }\n    if(!/^\\d{6,12}$/.test(stream))throw host.error('E_PARSE','直播流名称无效');\n    const hosts=[];\n    if(/^[a-z0-9.-]+$/i.test(hostName))hosts.push(hostName);\n    // 备用 HLS 域（原站配置 fallbackDomains 常见值）\n    try{\n      const cfg=await reqJson(SITE+'/api/front/v3/config/static',{referer:SITE+'/',timeout:12000});\n      const m=JSON.stringify(cfg).match(/\"fallbackDomains\":(\\[[^\\]]*\\])/);\n      if(m)JSON.parse(m[1]).forEach(function(d){if(/^[a-z0-9-]+(\\.[a-z0-9-]+)+$/i.test(d))hosts.push('edge-hls.'+d);});\n    }catch(e){}\n    hosts.push('edge-hls.doppiocdn.org');\n    const seen={},streams=[];\n    hosts.forEach(function(h){\n      if(seen[h])return;seen[h]=1;\n      streams.push({name:'直播',url:'https://'+h+'/hls/'+stream+'/master/'+stream+'_auto.m3u8?pkey=B0p93vi8Uj6AYyZb',\n        format:'hls',headers:{'Referer':SITE+'/','User-Agent':UA}});\n    });\n    return {streams:streams};\n  }\n};\n"
+ }
+}

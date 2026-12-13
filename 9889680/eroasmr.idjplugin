@@ -1,0 +1,52 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.eroasmr",
+  "name": "EroASMR",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": true,
+  "language": [
+   "en"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "eroasmr.com",
+    "*.eroasmr.com"
+   ],
+   "media": [
+    "eroasmr.com",
+    "*.eroasmr.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play",
+   "filterPanel"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/eroasmr.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-x8ElB42oelucyuw0WsaQyNiaRtI2Yh8YOJ474TIPqYg="
+   }
+  }
+ },
+ "files": {
+  "main.js": "// EroASMR · iDuanJu idj1 video plugin\nconst SITE = 'https://eroasmr.com';\nconst UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';\nconst HDR = { 'Referer': SITE + '/', 'User-Agent': UA };\nfunction pageNum(p) { const n = Number(p); return Number.isFinite(n) && n > 0 ? Math.floor(n) : 1; }\nfunction decode(s) {\n  return String(s == null ? '' : s)\n    .replace(/&amp;/g, '&').replace(/&quot;/g, '\"').replace(/&#0?39;|&apos;/g, \"'\")\n    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&nbsp;/g, ' ')\n    .replace(/&#(\\d+);/g, (m, n) => { try { return String.fromCodePoint(Number(n)); } catch (e) { return m; } });\n}\nfunction text(s) { return decode(String(s || '').replace(/<[^>]+>/g, ' ')).replace(/\\s+/g, ' ').trim(); }\nfunction attr(tag, name) {\n  const m = new RegExp(name + '\\\\s*=\\\\s*\"([^\"]*)\"', 'i').exec(tag || '') ||\n            new RegExp(name + \"\\\\s*=\\\\s*'([^']*)'\", 'i').exec(tag || '');\n  return m ? decode(m[1]) : '';\n}\nfunction validId(v) {\n  const id = String(v || '');\n  if (!/^[a-z0-9][a-z0-9-]{0,199}$/.test(id)) throw host.error('E_NOT_FOUND', '影片不存在');\n  return id;\n}\nasync function getPage(path) {\n  const res = await host.http.request({ url: SITE + path, headers: Object.assign({ 'Accept': 'text/html,application/xhtml+xml' }, HDR), timeout: 25000 });\n  if (res.status === 404) throw host.error('E_NOT_FOUND', '影片不存在');\n  if (res.status < 200 || res.status >= 300) throw host.error('E_HTTP', 'HTTP ' + res.status);\n  return String(res.body || '');\n}\nfunction cards(html) {\n  const items = [], seen = {};\n  const blocks = String(html).split(/<article[^>]*class=\"[^\"]*viem_video[^\"]*\"[^>]*>/i).slice(1);\n  for (const block of blocks) {\n    const chunk = block.slice(0, 6000);\n    const linkM = /<a[^>]+href=\"(?:https?:\\/\\/eroasmr\\.com)?\\/video\\/([a-z0-9][a-z0-9-]{0,199})\\/?\"[^>]*>/i.exec(chunk);\n    if (!linkM || seen[linkM[1]]) continue;\n    const titleM = /<h2[^>]*class=\"[^\"]*post-title[^\"]*\"[^>]*>[\\s\\S]*?<a[^>]*>([\\s\\S]*?)<\\/a>/i.exec(chunk);\n    const title = text(titleM ? titleM[1] : '') || attr(linkM[0], 'title');\n    if (!title) continue;\n    seen[linkM[1]] = 1;\n    const imgM = /<img[^>]+>/i.exec(chunk);\n    let cover = imgM ? (attr(imgM[0], 'data-src') || attr(imgM[0], 'src')) : '';\n    if (cover && cover.indexOf('//') === 0) cover = 'https:' + cover;\n    if (cover && !/^https:\\/\\/([^\\/]+\\.)?eroasmr\\.com\\//i.test(cover)) cover = '';\n    const dur = text((/<span[^>]*class=\"[^\"]*video-duration[^\"]*\"[^>]*>([\\s\\S]*?)<\\/span>/i.exec(chunk) || [])[1] || '');\n    items.push({ id: linkM[1], title, cover, coverHeaders: HDR, remarks: dur });\n  }\n  return items;\n}\nfunction hasNext(html, page) {\n  const re = /\\/page\\/(\\d+)\\//g;\n  let m;\n  while ((m = re.exec(html))) if (Number(m[1]) > page) return true;\n  return false;\n}\nfunction categories(html) {\n  const cats = [{ id: 'latest', name: '最新', group: '推荐' }], seen = { latest: 1 };\n  const re = /href=\"(?:https?:\\/\\/eroasmr\\.com)?\\/video-category\\/([a-z0-9-]{1,100})\\/?\"/gi;\n  let m;\n  while ((m = re.exec(html))) {\n    if (seen[m[1]]) continue;\n    seen[m[1]] = 1;\n    const name = m[1].split('-').map(w => w ? w.charAt(0).toUpperCase() + w.slice(1) : w).join(' ');\n    cats.push({ id: m[1], name, group: '分类' });\n    if (cats.length >= 30) break;\n  }\n  return cats;\n}\nasync function listing(path, page) {\n  const p = pageNum(page);\n  const html = await getPage(path);\n  const items = cards(html);\n  return { items, page: p, hasMore: hasNext(html, p) };\n}\nexport default {\n  async home() {\n    const html = await getPage('/?post_type=viem_video');\n    return { categories: categories(html), items: cards(html), hasMore: hasNext(html, 1) };\n  },\n  async filterPanel() {\n    const html = await getPage('/');\n    return { rows: [{ type: 'category', name: '分类', selectType: 'single', items: categories(html).map(c => ({ id: c.id, name: c.name })) }] };\n  },\n  async category({ id, page, filters }) {\n    const p = pageNum(page);\n    let cid = String(id || 'latest');\n    if (cid === '__filter') { const f = Array.isArray(filters) ? filters : []; cid = String(f[0] || 'latest'); }\n    if (cid === 'latest') {\n      return listing(p > 1 ? '/page/' + p + '/?post_type=viem_video' : '/?post_type=viem_video', p);\n    }\n    if (!/^[a-z0-9-]{1,100}$/.test(cid)) throw host.error('E_NOT_FOUND', '分类不存在');\n    return listing('/video-category/' + cid + '/' + (p > 1 ? 'page/' + p + '/' : ''), p);\n  },\n  async search({ keyword, page }) {\n    const q = String(keyword || '').trim();\n    const p = pageNum(page);\n    if (!q) return { items: [], page: p, hasMore: false };\n    return listing('/?s=' + encodeURIComponent(q) + (p > 1 ? '&paged=' + p : ''), p);\n  },\n  async detail({ id }) {\n    const vid = validId(id);\n    const html = await getPage('/video/' + vid + '/');\n    const og = name => {\n      const m = new RegExp('<meta[^>]+property=\"og:' + name + '\"[^>]+content=\"([^\"]*)\"', 'i').exec(html);\n      return m ? decode(m[1]) : '';\n    };\n    const title = og('title').replace(/\\s*\\|\\s*eroASMR\\.com\\s*$/i, '') || vid;\n    const tags = [];\n    const tagRe = /href=\"(?:https?:\\/\\/eroasmr\\.com)?\\/video-tag\\/([a-z0-9-]+)\\/?\"/gi;\n    let m;\n    while ((m = tagRe.exec(html)) && tags.length < 16) if (tags.indexOf(m[1]) < 0) tags.push(m[1]);\n    return { title, cover: og('image'), coverHeaders: HDR,\n      description: og('description').slice(0, 600), actors: [], tags,\n      lines: [{ name: 'EroASMR', episodes: [{ id: vid, name: title }] }] };\n  },\n  async play({ episodeId, id }) {\n    const vid = validId(episodeId || id);\n    const html = await getPage('/video/' + vid + '/');\n    const m = /<video[\\s\\S]*?<source[^>]+src=\"([^\"]+)\"/i.exec(html) || /<video[^>]+src=\"([^\"]+)\"/i.exec(html);\n    let url = m ? decode(m[1]) : '';\n    if (url.indexOf('//') === 0) url = 'https:' + url;\n    if (!/^https:\\/\\/([^\\/]+\\.)?eroasmr\\.com\\/[^\\s]*\\.mp4(?:\\?[^\\s]*)?$/i.test(url)) {\n      throw host.error('E_NOT_FOUND', '没有找到播放源');\n    }\n    const headers = { 'Referer': SITE + '/video/' + vid + '/', 'User-Agent': UA };\n    return { streams: [{ name: 'MP4', url, format: 'mp4', headers }] };\n  }\n};\n"
+ }
+}

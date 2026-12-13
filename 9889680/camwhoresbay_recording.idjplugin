@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.camwhoresbay-recording",
+    "name": "CamwhoresBay录播",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "video",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "camwhoresbay.com",
+        "*.camwhoresbay.com"
+      ],
+      "media": [
+        "camwhoresbay.com",
+        "*.camwhoresbay.com",
+        "cdntrex.com",
+        "*.cdntrex.com"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/camwhoresbay_recording.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-fXgKArRsrIgvKVeInXbDlbsYxkMezqs6ecqdhirBuZ8="
+      }
+    }
+  },
+  "files": {
+    "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nasync function httpReq(url,opts){\n  opts=opts||{};\n  const res=await host.http.request({url,method:opts.method||'GET',timeout:opts.timeout||25000,cloudflare:'auto',\n    headers:Object.assign({'User-Agent':UA},opts.headers||{}),body:opts.body,bodyType:opts.bodyType});\n  return {status:res.status,body:res.body||'',url:res.url||url};\n}\nfunction httpErr(name,status){return host.error('E_HTTP',status===403?name+' HTTP 403（可能被拦截/需验证，请重试或切换网络）':name+' HTTP '+status);}\nasync function getText(name,url,headers){\n  const r=await httpReq(url,{headers});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  return r;\n}\nasync function getJson(name,url,headers){\n  const r=await getText(name,url,Object.assign({Accept:'application/json'},headers||{}));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postJson(name,url,obj,headers){\n  const r=await httpReq(url,{method:'POST',body:JSON.stringify(obj),bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/json',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postForm(name,url,obj,headers){\n  const body=Object.keys(obj).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(obj[k])).join('&');\n  const r=await httpReq(url,{method:'POST',body,bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nfunction metaContent(h,prop){\n  const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'));\n  return m?unescapeHtml(m[1]):'';\n}\nfunction absUrl(v,base){try{return new URL(String(v||'').trim(),base).href;}catch(e){return '';}}\nfunction fmtDur(sec){sec=Math.round(Number(sec)||0);if(!sec)return '';const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}\n\nconst SITE='https://www.camwhoresbay.com';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[{id:'korean',name:'韩国',group:'推荐'},{id:'japanese',name:'日本',group:'推荐'},{id:'chinese',name:'中国',group:'推荐'}];\nasync function text(path){\n  const r=await getText('CamwhoresBay录播',SITE+path,{Referer:SITE+'/'});\n  return r.body;\n}\nfunction cards(h){\n  const items=[],seen={};\n  const re=/<a[^>]*href=\"(?:https:\\/\\/www\\.camwhoresbay\\.com)?\\/videos\\/([1-9]\\d{0,8})\\/([a-z0-9-]+)\\/\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\n  let m;while((m=re.exec(h))!==null){\n    const id=m[1]+'/'+m[2];\n    if(seen[id])continue;\n    const inner=m[3];\n    const tm=m[0].match(/\\btitle=\"([^\"]+)\"/i)||inner.match(/<img[^>]*\\balt=\"([^\"]+)\"/i);\n    const title=tm?cleanText(tm[1]):'';\n    if(!title||!safeTitle(title))continue;\n    const cm=inner.match(/<img[^>]*\\b(?:data-original|data-src|src)=\"([^\"]+)\"/i);\n    seen[id]=1;\n    items.push({id,title,cover:cm?absUrl(unescapeHtml(cm[1]),SITE):'',coverHeaders:COVER_HDR,remarks:''});\n  }\n  // 兜底：任意 /videos/ 链接 + 紧随的 img\n  if(!items.length){\n    const re2=/href=\"(?:https:\\/\\/www\\.camwhoresbay\\.com)?\\/videos\\/([1-9]\\d{0,8})\\/([a-z0-9-]+)\\/\"[^>]*\\btitle=\"([^\"]+)\"/gi;\n    while((m=re2.exec(h))!==null){\n      const id=m[1]+'/'+m[2],title=cleanText(m[3]);\n      if(seen[id]||!title||!safeTitle(title))continue;\n      seen[id]=1;\n      items.push({id,title,cover:'',coverHeaders:COVER_HDR,remarks:''});\n    }\n  }\n  return items;\n}\nasync function listing(keyword,page){\n  let path='/search/'+encodeURIComponent(keyword).replace(/%20/g,'+')+'/';\n  if(page>1){\n    const qs=new URLSearchParams({mode:'async',function:'get_block',\n      block_id:'list_videos_videos_list_search_result',q:keyword,category_ids:'',sort_by:'',\n      from_videos:String(page).padStart(2,'0'),from_albums:String(page).padStart(2,'0')});\n    path+='?'+qs.toString();\n  }\n  const h=await text(path);\n  const items=cards(h);\n  if(!items.length&&h.indexOf('pagination')<0)throw host.error('E_PARSE','CamwhoresBay录播 列表解析失败');\n  return {items,page,hasMore:/pagination[\\s\\S]{0,4000}?>\\s*next\\s*</i.test(h)&&items.length>0};\n}\nfunction validPath(id){\n  const s=String(id||'');\n  if(!/^[1-9]\\d{0,8}\\/[a-z0-9-]+$/.test(s))throw host.error('E_PARSE','CamwhoresBay录播 编号无效');\n  return '/videos/'+s+'/';\n}\nexport default {\n  async home(){\n    const p=await listing('korean',1);\n    if(!p.items.length)throw host.error('E_PARSE','CamwhoresBay录播 列表为空');\n    return {categories:CATS,items:p.items,hasMore:p.hasMore};\n  },\n  async category({id,page}){\n    const key=CATS.some(c=>c.id===id)?id:'korean';\n    return listing(key,pageNum(page));\n  },\n  async search({keyword,page}){\n    const q=String(keyword||'').trim().slice(0,80),p=pageNum(page);\n    if(!q)return {items:[],page:p,hasMore:false};\n    return listing(q,p);\n  },\n  async detail({id}){\n    const path=validPath(id),h=await text(path);\n    let title=cleanText((h.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i)||[])[1]||'');\n    if(!title)title=cleanText(metaContent(h,'og:title'));\n    if(!title)throw host.error('E_PARSE','CamwhoresBay录播 不存在');\n    const cover=metaContent(h,'og:image')||((h.match(/itemprop=\"thumbnailUrl\"[^>]*content=\"([^\"]+)\"/i)||[])[1]||'');\n    return {title,cover:absUrl(cover,SITE),coverHeaders:COVER_HDR,description:title,desc:title,actors:[],tags:[],\n      lines:[{name:'CamwhoresBay录播',episodes:[{id:String(id),name:title}]}]};\n  },\n  async play({episodeId,id}){\n    const path=validPath(episodeId||id),h=await text(path);\n    const m=h.match(/video_url:\\s*'([^']+)'/)||h.match(/video_url:\\s*\"([^\"]+)\"/);\n    if(!m)throw host.error('E_PARSE','CamwhoresBay录播 暂不可用');\n    const u=absUrl(unescapeHtml(m[1]),SITE);\n    if(!/^https:\\/\\//i.test(u)||!/\\.mp4\\/?(\\?|$)/i.test(u))throw host.error('E_PARSE','CamwhoresBay录播 暂不可用');\n    return {streams:[{name:'原画 MP4',url:u,format:'mp4',headers:{Referer:SITE+'/','User-Agent':UA}}]};\n  }\n};\n"
+  }
+}

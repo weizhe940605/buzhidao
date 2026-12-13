@@ -1,0 +1,78 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.supjav",
+    "name": "SupJav",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "video",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "supjav.com",
+        "*.supjav.com",
+        "lk1.supremejav.com",
+        "*.supremejav.com",
+        "voe.sx",
+        "*.voe.sx",
+        "streamtape.com",
+        "*.streamtape.com",
+        "turbovidhls.com",
+        "*.turbovidhls.com",
+        "emturbovid.com",
+        "*.emturbovid.com",
+        "fc2stream.tv",
+        "*.fc2stream.tv",
+        "doodstream.com",
+        "*.doodstream.com"
+      ],
+      "media": [
+        "img.supjav.com",
+        "*.supjav.com",
+        "voe.sx",
+        "*.voe.sx",
+        "streamtape.com",
+        "*.streamtape.com",
+        "turbovidhls.com",
+        "*.turbovidhls.com",
+        "emturbovid.com",
+        "*.emturbovid.com",
+        "fc2stream.tv",
+        "*.fc2stream.tv",
+        "doodstream.com",
+        "*.doodstream.com"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play",
+      "filterPanel"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/supjav.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-k6cP0AMahniie7+78WUckz6iCS/k0c96eZNNlparBBY="
+      }
+    }
+  },
+  "files": {
+    "main.js": "const SITE='https://supjav.com/zh';\nconst UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';\nconst HDR={'Referer':'https://supjav.com/','User-Agent':UA,'Accept-Language':'zh-CN,zh;q=0.9,en;q=0.6'};\nconst COVER_HEADERS={'Referer':'https://supjav.com/','User-Agent':UA};\nconst CATS=[\n {id:'latest',name:'最新',group:'推荐',path:''},\n {id:'popular',name:'热门',group:'排行',path:'/popular',isRank:true},\n {id:'censored',name:'有码',group:'分类',path:'/category/censored-jav'},\n {id:'uncensored',name:'无码',group:'分类',path:'/category/uncensored-jav'},\n {id:'amateur',name:'素人',group:'分类',path:'/category/amateur'},\n {id:'chinese',name:'中文字幕',group:'分类',path:'/category/chinese-subtitles'},\n {id:'reducing',name:'无码破解',group:'分类',path:'/category/reducing-mosaic'},\n {id:'english',name:'英文字幕',group:'分类',path:'/category/english-subtitles'}\n];\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nasync function get(path,headers){\n  const url=/^https?:\\/\\//i.test(path)?path:SITE+path;\n  const res=await host.http.request({url:url,headers:headers||HDR,timeout:20000});\n  if(res.status<200||res.status>=300)throw host.error('E_HTTP','HTTP '+res.status);\n  return res.body||'';\n}\nfunction parseList(h){\n  const items=[];const seen={};\n  const blocks=String(h||'').split('<div class=\"post\">');\n  for(let i=1;i<blocks.length;i++){\n    const b=blocks[i];\n    const lm=b.match(/href=\"(?:https?:\\/\\/supjav\\.com)?\\/zh\\/(\\d+)\\.html\"[^>]*title=\"([^\"]*)\"/)\n      ||b.match(/href=\"(?:https?:\\/\\/supjav\\.com)?\\/zh\\/(\\d+)\\.html\"/);\n    if(!lm)continue;\n    const id=lm[1];if(seen[id])continue;\n    let title=lm[2]?cleanText(lm[2]):'';\n    if(!title){const tm=b.match(/<h3[^>]*>[\\s\\S]*?<a[^>]*>([\\s\\S]*?)<\\/a>/);title=tm?cleanText(tm[1]):id;}\n    const im=b.match(/<img[^>]+data-original=\"([^\"]+)\"/)||b.match(/<img[^>]+data-src=\"([^\"]+)\"/)||b.match(/<img[^>]+src=\"([^\"]+)\"/);\n    let cover=im?unescapeHtml(im[1]):'';\n    if(cover.indexOf('data:')===0)cover='';\n    const mm=b.match(/<div class=\"meta\">([\\s\\S]*?)<\\/div>/);\n    seen[id]=1;\n    items.push({id:id,title:title,cover:cover,coverHeaders:COVER_HEADERS,remarks:mm?cleanText(mm[1]):''});\n  }\n  return items;\n}\nfunction hasNext(h,page){\n  return h.indexOf('/page/'+(page+1))>=0||h.indexOf('paged='+(page+1))>=0;\n}\nfunction catUrl(cat,page){\n  if(page<=1)return SITE+cat.path+(cat.path?'':'/');\n  return SITE+cat.path+'/page/'+page;\n}\nfunction parseServers(h){\n  const out=[];const seen={};\n  const re=/<a[^>]*class=\"btn-server[^\"]*\"[^>]*>([\\s\\S]*?)<\\/a>/g;let m;\n  while((m=re.exec(h))!==null){\n    const tag=m[0];\n    const dm=tag.match(/data-link=\"([^\"]+)\"/);\n    if(!dm)continue;\n    const label=cleanText(m[1])||'播放';\n    const key=label+'|'+dm[1];\n    if(seen[key])continue;seen[key]=1;\n    out.push({label:label,dataLink:dm[1]});\n  }\n  // VOE 可解析直链，排前面\n  out.sort(function(a,b){return (a.label==='VOE'?0:1)-(b.label==='VOE'?0:1);});\n  return out;\n}\nfunction b64decode(s){\n  const chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';\n  let out='';let buf=0;let bits=0;\n  const clean=String(s||'').replace(/[^A-Za-z0-9+/=]/g,'');\n  for(let i=0;i<clean.length;i++){\n    const c=clean[i];if(c==='=')break;\n    const v=chars.indexOf(c);if(v<0)continue;\n    buf=(buf<<6)|v;bits+=6;\n    if(bits>=8){bits-=8;out+=String.fromCharCode((buf>>bits)&255);}\n  }\n  return out;\n}\nfunction decodeVoe(encoded){\n  try{\n    let s=String(encoded||'').replace(/[A-Za-z]/g,function(c){\n      const base=c<='Z'?65:97;return String.fromCharCode(base+(c.charCodeAt(0)-base+13)%26);\n    });\n    s=s.replace(/@\\$|\\^\\^|~@|%\\?|\\*~|!!|#&/g,'');\n    s=b64decode(s);\n    s=s.split('').map(function(c){return String.fromCharCode(c.charCodeAt(0)-3);}).join('');\n    s=s.split('').reverse().join('');\n    s=b64decode(s);\n    return JSON.parse(s);\n  }catch(e){return null;}\n}\nfunction findStreamInText(text){\n  const t=String(text||'').replace(/\\\\\\//g,'/');\n  let m=t.match(/https?:\\/\\/[^\\s\"'<>]+\\.m3u8[^\\s\"'<>]*/);\n  if(m)return {url:m[0],format:'hls'};\n  m=t.match(/file\\s*:\\s*[\"'](https?:\\/\\/[^\"']+)[\"']/);\n  if(m)return {url:m[1],format:/\\.m3u8($|\\?)/.test(m[1])?'hls':'mp4'};\n  m=t.match(/urlPlay\\s*=\\s*[\"'](https?:\\/\\/[^\"']+)[\"']/);\n  if(m)return {url:m[1],format:/\\.m3u8($|\\?)/.test(m[1])?'hls':'mp4'};\n  m=t.match(/prompt\\(\\s*[\"']Node[\"']\\s*,\\s*[\"'](https?:\\/\\/[^\"']+)[\"']\\s*\\)/);\n  if(m)return {url:m[1],format:/\\.m3u8($|\\?)/.test(m[1])?'hls':'mp4'};\n  m=t.match(/https?:\\/\\/[^\\s\"'<>]+\\.mp4[^\\s\"'<>]*/);\n  if(m)return {url:m[0],format:'mp4'};\n  return null;\n}\nasync function resolveHoster(startUrl,referer){\n  let url=startUrl;let ref=referer;\n  for(let hop=0;hop<4;hop++){\n    const res=await host.http.request({url:url,headers:{'Referer':ref,'User-Agent':UA},timeout:20000});\n    const finalUrl=res.url||url;\n    const body=String(res.body||'');\n    if(/\\.(m3u8|mp4)($|\\?)/.test(finalUrl)){\n      return {url:finalUrl,format:/\\.m3u8($|\\?)/.test(finalUrl)?'hls':'mp4',referer:ref};\n    }\n    if(res.status<200||res.status>=300)throw host.error('E_HTTP','HTTP '+res.status);\n    // VOE 混淆配置\n    const vm=body.match(/<script type=\"application\\/json\">\\s*\\[\\s*\"([^\"]+)\"\\s*\\]\\s*<\\/script>/);\n    if(vm){\n      const cfg=decodeVoe(vm[1]);\n      if(cfg){\n        const u=cfg.source||cfg.direct_access_url||cfg.fallback||'';\n        if(u)return {url:u,format:/\\.m3u8($|\\?)/.test(u)?'hls':'mp4',referer:finalUrl};\n      }\n    }\n    const found=findStreamInText(body);\n    if(found)return {url:found.url,format:found.format,referer:finalUrl};\n    // Streamtape robotlink\n    const rm=body.match(/id=\"robotlink\"[^>]*>([\\s\\S]*?)<\\//);\n    if(rm){\n      let robot=cleanText(rm[1]);\n      const ti=robot.indexOf('&token=');\n      if(ti>=0){\n        robot=robot.slice(0,ti+7);\n        const parts=body.split('&token=');\n        for(let i=1;i<parts.length;i++){\n          if(parts[i].indexOf(\"').substring(\")<0)continue;\n          const getUrl='https:/'+robot+parts[i].split(\"'\")[0]+'&stream=1';\n          const gr=await host.http.request({url:getUrl,headers:{'Referer':finalUrl,'User-Agent':UA},timeout:20000,redirect:'manual'});\n          const loc=(gr.headers&&(gr.headers.location||gr.headers.Location))||'';\n          if(loc)return {url:loc,format:/\\.m3u8($|\\?)/.test(loc)?'hls':'mp4',referer:finalUrl};\n          if(gr.url&&/\\.(m3u8|mp4)($|\\?)/.test(gr.url))return {url:gr.url,format:/\\.m3u8($|\\?)/.test(gr.url)?'hls':'mp4',referer:finalUrl};\n          break;\n        }\n      }\n    }\n    // JS 跳转（VOE 镜像等）\n    const jm=body.match(/window\\.location(?:\\.href)?\\s*=\\s*['\"](https?:\\/\\/[^'\"]+)['\"]/);\n    if(jm&&jm[1]!==url){ref=finalUrl;url=jm[1];continue;}\n    break;\n  }\n  return null;\n}\nexport default {\n  async home(){\n    const h=await get('/');\n    const items=parseList(h);\n    return {categories:CATS.map(function(c){return {id:c.id,name:c.name,group:c.group,isRank:!!c.isRank};}),items:items,hasMore:items.length>0};\n  },\n  async filterPanel(){\n    return {rows:[{type:'category',name:'分类',selectType:'single',items:CATS.map(function(c){return {id:c.id,name:c.name};})}]};\n  },\n  async category({id,page,filters}){\n    const p=pageNum(page);let cid=id;\n    if(id==='__filter'){const f=Array.isArray(filters)?filters:[];cid=f[0]||'latest';}\n    const cat=CATS.find(function(c){return c.id===cid;})||CATS[0];\n    const h=await get(catUrl(cat,p));\n    const items=parseList(h);\n    return {items:items,page:p,hasMore:items.length>0&&(hasNext(h,p)||p<2)};\n  },\n  async search({keyword,page}){\n    const p=pageNum(page);const q=String(keyword||'').trim();\n    if(!q)return {items:[],page:p,hasMore:false};\n    const url=p<=1?SITE+'/?s='+encodeURIComponent(q):SITE+'/page/'+p+'/?s='+encodeURIComponent(q);\n    const h=await get(url);\n    const items=parseList(h);\n    return {items:items,page:p,hasMore:items.length>0&&hasNext(h,p)};\n  },\n  async detail({id}){\n    const vid=String(id||'').replace(/^.*\\/zh\\//,'').replace(/\\.html.*$/,'').replace(/[/?#].*$/,'');\n    const h=await get('/'+encodeURIComponent(vid)+'.html');\n    let title='';\n    const og=h.match(/property=\"og:title\"[^>]*content=\"([^\"]+)\"/);\n    if(og)title=cleanText(og[1]);\n    const pm=h.match(/<div class=\"post-meta\">[\\s\\S]*?<img[^>]+src=\"([^\"]+)\"[^>]*alt=\"([^\"]*)\"/)\n      ||h.match(/<div class=\"post-meta\">[\\s\\S]*?<img[^>]+alt=\"([^\"]*)\"[^>]+src=\"([^\"]+)\"/);\n    let cover='';\n    if(pm){cover=unescapeHtml(pm[1].indexOf('http')===0?pm[1]:pm[2]);if(!title)title=cleanText(pm[1].indexOf('http')===0?pm[2]:pm[1]);}\n    if(!cover){const oi=h.match(/property=\"og:image\"[^>]*content=\"([^\"]+)\"/);if(oi)cover=unescapeHtml(oi[1]);}\n    const actors=[];const tags=[];\n    const catsM=h.match(/<div class=\"cats\">([\\s\\S]*?)<\\/div>/);\n    if(catsM){\n      const rows=catsM[1].split(/<p[^>]*>/);\n      for(let i=1;i<rows.length;i++){\n        const labelM=rows[i].match(/<span[^>]*>([\\s\\S]*?)<\\/span>/);\n        const label=labelM?cleanText(labelM[1]):'';\n        const links=[];const lr=/<a[^>]*>([\\s\\S]*?)<\\/a>/g;let lm;\n        while((lm=lr.exec(rows[i]))!==null){const t=cleanText(lm[1]);if(t)links.push(t);}\n        if(/cast|女优|演員|演员/i.test(label))actors.push.apply(actors,links);\n        else tags.push.apply(tags,links);\n      }\n    }\n    const servers=parseServers(h);\n    const lines=servers.length\n      ?servers.map(function(s){return {name:s.label,episodes:[{id:s.label+'|'+s.dataLink,name:'播放'}]};})\n      :[{name:'SupJav',episodes:[{id:vid,name:'播放'}]}];\n    return {title:title||vid,cover:cover,coverHeaders:COVER_HEADERS,description:'',\n      actors:actors.slice(0,12),tags:tags.slice(0,16),lines:lines};\n  },\n  async play({episodeId,id}){\n    let label='';let dataLink='';\n    const ep=String(episodeId||'');\n    const sep=ep.indexOf('|');\n    if(sep>0){label=ep.slice(0,sep);dataLink=ep.slice(sep+1);}\n    if(!dataLink){\n      const vid=String(id||ep||'').replace(/^.*\\/zh\\//,'').replace(/\\.html.*$/,'').replace(/[/?#].*$/,'');\n      const h=await get('/'+encodeURIComponent(vid)+'.html');\n      const servers=parseServers(h);\n      if(!servers.length)throw host.error('E_PARSE','没有找到播放源');\n      label=servers[0].label;dataLink=servers[0].dataLink;\n    }\n    const reversed=dataLink.split('').reverse().join('');\n    const lk='https://lk1.supremejav.com/supjav.php?c='+encodeURIComponent(reversed);\n    const res=await host.http.request({url:lk,headers:{'Referer':'https://lk1.supremejav.com/supjav.php?l='+dataLink+'&bg=undefined','User-Agent':UA},timeout:20000,redirect:'manual'});\n    let hoster=(res.headers&&(res.headers.location||res.headers.Location))||'';\n    if(!hoster&&res.url&&res.url!==lk)hoster=res.url;\n    if(!hoster)throw host.error('E_PARSE','没有找到播放源');\n    if(hoster.indexOf('//')===0)hoster='https:'+hoster;\n    const stream=await resolveHoster(hoster,'https://lk1.supremejav.com/');\n    if(!stream)throw host.error('E_PARSE','播放源解析失败');\n    return {streams:[{name:(label?label+' · ':'')+(stream.format==='hls'?'HLS':'MP4'),\n      url:stream.url,format:stream.format,\n      headers:{'Referer':stream.referer,'User-Agent':UA}}]};\n  }\n};\n"
+  }
+}

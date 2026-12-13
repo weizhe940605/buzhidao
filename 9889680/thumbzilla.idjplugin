@@ -1,0 +1,54 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.thumbzilla",
+  "name": "Thumbzilla",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "thumbzilla.com",
+    "*.thumbzilla.com"
+   ],
+   "media": [
+    "thumbzilla.com",
+    "*.thumbzilla.com",
+    "ypncdn.com",
+    "*.ypncdn.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play",
+   "filterPanel"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/thumbzilla.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-rAbooifvtyNCEkyuSA83BMEsN8ZhhKIr6F0ccBcIag8="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/').replace(/&#(\\d+);/g,function(m,n){return String.fromCharCode(Number(n));});}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nfunction abs(u,base){try{return new URL(unesc(u),base).href;}catch(e){return '';}}\nfunction meta(h,prop){const m=h.match(new RegExp('property=[\"\\']'+prop+'[\"\\'][^>]*content=[\"\\']([^\"\\']+)','i'))||h.match(new RegExp('content=[\"\\']([^\"\\']+)[\"\\'][^>]*property=[\"\\']'+prop+'[\"\\']','i'));return m?clean(m[1]):'';}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\n\nconst SITE='https://www.thumbzilla.com';\nconst HDR={'Referer':SITE+'/','User-Agent':UA};\nconst GENRES=[['asian','亚洲'],['japanese','日本'],['amateur','素人'],['milf','MILF'],['mature','熟女'],['lesbian','女同'],['anal','肛交'],['big-tits','巨乳'],['big-ass','大屁股'],['blowjob','口交'],['pov','POV'],['massage','按摩'],['threesome','三人'],['masturbation','自慰'],['blonde','金发'],['latina','拉丁'],['ebony','黑人'],['interracial','跨种族'],['cosplay','角色扮演'],['creampie','中出'],['hentai','Hentai'],['4k','4K']];\nconst CATS=[{id:'popular',name:'热门',group:'推荐'},{id:'new',name:'最新',group:'推荐'}].concat(GENRES.map(function(g){return{id:'cat:'+g[0],name:g[1],group:'分类'};}));\nasync function get(url){\n  const res=await host.http.request({url:url,method:'GET',timeout:20000,cloudflare:'auto',headers:{'User-Agent':UA,'Referer':SITE+'/','Cookie':'age_verified=1'}});\n  if(res.status<200||res.status>=300)throw host.error('E_HTTP',res.status===403?'HTTP 403（Cloudflare 验证未通过，请重试或切换网络/代理）':'HTTP '+res.status);\n  return{body:res.body||'',url:res.url||url};\n}\nfunction parseList(h,page){\n  const items=[],seen={};\n  const chunks=h.split(/<article[^>]*video-box/).slice(1);\n  for(const c0 of chunks){\n    const card=c0.slice(0,6000);\n    const lm=card.match(/\\/watch\\/(\\d+)\\//);if(!lm||seen[lm[1]])continue;\n    const tm=card.match(/video-title-text[^>]*>([\\s\\S]*?)<\\/a>/i)||card.match(/aria-label=[\"']([^\"']+)[\"']/i)||card.match(/<img[^>]*\\balt=[\"']([^\"']+)[\"']/i);\n    const title=tm?clean(tm[1]):'';if(!title||!safeTitle(title))continue;\n    seen[lm[1]]=1;\n    const cm=card.match(/<img[^>]*\\bdata-src=[\"']([^\"']+)[\"']/i)||card.match(/\\bdata-poster=[\"']([^\"']+)[\"']/i);\n    const dm=card.match(/video-duration[^>]*>([^<]+)</i);\n    items.push({id:lm[1],title:title,cover:cm?abs(cm[1],SITE):'',coverHeaders:HDR,remarks:dm?clean(dm[1]):''});\n  }\n  return{items:items,page:page,hasMore:items.length>0};\n}\nasync function list(url,page){\n  const r=await get(url);const out=parseList(r.body,page);\n  if(!out.items.length)throw host.error('E_PARSE','Thumbzilla 列表为空（可能被拦截）');\n  return out;\n}\nfunction listUrl(id,page){\n  const p=pageNum(page),q=p>1?'?page='+p:'';\n  if(id&&id.indexOf('cat:')===0)return SITE+'/category/'+id.slice(4)+'/'+q;\n  if(id==='new')return SITE+'/search/date/'+q;\n  return SITE+'/most_viewed/'+q;\n}\nexport default{\n  async home(){const p=await list(listUrl('popular',1),1);return{categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group};}),items:p.items,hasMore:p.hasMore};},\n  async filterPanel(){return{rows:[{type:'category',name:'分类',selectType:'single',items:CATS.map(function(c){return{id:c.id,name:c.name};})}]};},\n  async category(o){let id=o.id;if(id==='__filter'){const f=Array.isArray(o.filters)?o.filters:[];id=f[0]||'popular';}return list(listUrl(id,o.page),pageNum(o.page));},\n  async search(o){const q=String(o.keyword||'').trim();if(!q)return{items:[],page:pageNum(o.page),hasMore:false};const p=pageNum(o.page);return list(SITE+'/search/?query='+encodeURIComponent(q)+(p>1?'&page='+p:''),p);},\n  async detail(o){\n    const id=String(o.id||'').replace(/\\D/g,'');if(!id)throw host.error('E_PARSE','影片编号无效');\n    const r=await get(SITE+'/watch/'+id+'/');\n    let title=meta(r.body,'og:title');if(!title){const m=r.body.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);title=m?clean(m[1]):id;}\n    title=title.replace(/\\s*[-|].*Thumbzilla.*$/i,'').trim()||id;\n    let desc=meta(r.body,'og:description');if(!safeTitle(desc))desc='';\n    const tags=[],seen={};let m;const re=/href=[\"']\\/category\\/([a-z0-9-]+)\\/?[\"'][^>]*>([\\s\\S]*?)<\\/a>/gi;\n    while((m=re.exec(r.body))!==null&&tags.length<16){const t=clean(m[2]);if(t&&!seen[t]&&safeTitle(t)){seen[t]=1;tags.push(t);}}\n    return{title:title,cover:meta(r.body,'og:image'),coverHeaders:HDR,description:desc.slice(0,500),desc:desc.slice(0,500),actors:[],tags:tags,lines:[{name:'Thumbzilla',episodes:[{id:id,name:title}]}]};\n  },\n  async play(o){\n    const id=String(o.episodeId||o.id||'').replace(/\\D/g,'');if(!id)throw host.error('E_PARSE','影片编号无效');\n    const url=SITE+'/watch/'+id+'/';const r=await get(url);const h=r.body;\n    let endpoint='';let m;const re=/mediaDefinitions?\"?\\s*:\\s*(\\[[\\s\\S]*?\\])/g;\n    while((m=re.exec(h))!==null&&!endpoint){\n      try{const arr=JSON.parse(m[1]);for(const e of arr){if(e&&e.format==='mp4'&&e.videoUrl&&String(e.videoUrl).indexOf('/media/mp4/')>=0){endpoint=abs(e.videoUrl,SITE);break;}}}catch(e){}\n    }\n    if(!endpoint){const mm=h.match(/https?:\\/\\/[^\"'\\s]+\\/media\\/mp4\\/\\?[^\"'\\s]+/);if(mm)endpoint=unesc(mm[0]);}\n    if(!endpoint)throw host.error('E_PARSE','Thumbzilla 页面里没有播放地址');\n    const res=await host.http.request({url:endpoint,method:'GET',timeout:20000,cloudflare:'auto',headers:{'User-Agent':UA,'Referer':url}});\n    if(res.status<200||res.status>=300)throw host.error('E_HTTP','HTTP '+res.status);\n    let arr;try{arr=JSON.parse(res.body||'');}catch(e){throw host.error('E_PARSE','播放数据解析失败');}\n    const streams=[],seen={};\n    for(const e of(Array.isArray(arr)?arr:[])){\n      const u=e&&e.videoUrl?abs(e.videoUrl,SITE):'';const q=Number(e&&e.quality)||0;\n      if(!u||seen[u]||(e.format&&e.format!=='mp4'))continue;seen[u]=1;\n      streams.push({name:(q?q+'p':'MP4'),url:u,format:/\\.m3u8/i.test(u)?'hls':'mp4',headers:{'Referer':url,'User-Agent':UA},_q:q});\n    }\n    streams.sort(function(a,b){return b._q-a._q;});streams.forEach(function(s){delete s._q;});\n    if(!streams.length)throw host.error('E_PARSE','没有可用 MP4 清晰度');\n    return{streams:streams};\n  }\n};\n"
+ }
+}

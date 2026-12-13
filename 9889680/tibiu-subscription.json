@@ -1,0 +1,15 @@
+{
+  "name": "TIBIU漫画在线",
+  "plugins": [
+    {
+      "id": "com.idj.tibiu",
+      "name": "TIBIU漫画在线",
+      "manifest": "tibiu.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    }
+  ],
+  "cms": []
+}

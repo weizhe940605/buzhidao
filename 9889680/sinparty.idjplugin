@@ -1,0 +1,53 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.sinparty",
+  "name": "SinParty",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "live",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "sinparty.com",
+    "*.sinparty.com"
+   ],
+   "media": [
+    "sinparty.com",
+    "*.sinparty.com",
+    "*.spmediacdn.com",
+    "*.streamparty.online"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/sinparty.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-FLwFWdmxNaJyxgwM8Ukjd2EdTlpUnixU9nUear51Dq4="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','強暴','迷奸','迷姦','偷拍','下药','下藥','未滿18','未满18'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nfunction absUrl(v,base){let s=unesc(String(v||'')).trim();if(!s||s.indexOf('data:')===0)return'';if(s.indexOf('//')===0)s='https:'+s;else if(s.indexOf('http://')===0)s='https://'+s.slice(7);else if(s.indexOf('https://')!==0)s=String(base||'').replace(/\\/+$/,'')+'/'+s.replace(/^\\/+/,'');return s;}\nasync function req(url,opt){\n  opt=opt||{};\n  const headers=Object.assign({'User-Agent':UA,'Accept-Language':'zh-CN,zh;q=0.9,en;q=0.8'},opt.headers||{});\n  if(opt.referer)headers['Referer']=opt.referer;\n  const o={url:url,method:opt.method||'GET',timeout:opt.timeout||25000,cloudflare:'auto',headers:headers};\n  if(opt.body!==undefined){o.body=opt.body;o.bodyType=opt.bodyType||'text';}\n  const r=await host.http.request(o);\n  return {status:r.status,url:r.url||url,body:r.body==null?'':String(r.body)};\n}\nasync function reqJson(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE','接口返回非 JSON');}\n}\nasync function reqText(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  return r;\n}\nfunction attr(tag,name){const m=String(tag||'').match(new RegExp('\\\\b'+name+'=\"([^\"]*)\"','i'))||String(tag||'').match(new RegExp(\"\\\\b\"+name+\"='([^']*)'\",'i'));return m?unesc(m[1]):'';}\nfunction metaProp(h,prop){const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'))||h.match(new RegExp('name=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*name=\"'+prop+'\"','i'));return m?clean(m[1]):'';}\n// SinParty — 自营公开直播间，HLS 直播流\nconst SITE='https://sinparty.com';\nconst API='https://api.sinparty.com/v2/web/live-cams/web-rtc';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[{id:'popular',name:'热门',group:'直播'}];\nasync function api(path){\n  const data=await reqJson(API+path,{referer:SITE+'/',timeout:30000});\n  return data&&data.data;\n}\nfunction toItem(x){\n  if(!x||!x.creator_user_hash||!x.model_hash||!x.slug)return null;\n  if(!(x.live_status===true||x.isLive===true)||x.type!=='public')return null;\n  const cover=absUrl(x.thumbnail_url,SITE);\n  if(!cover)return null;\n  const title=clean(x.title||x.slug);\n  if(!title||!safeTitle(title))return null;\n  const viewers=Number(x.viewers)||0;\n  return {id:String(x.creator_user_hash),title:title,cover:cover,coverHeaders:COVER_HDR,\n    remarks:[x.country?String(x.country):'',viewers?viewers+' 观看':'','直播中'].filter(Boolean).join(' · '),\n    orientation:'landscape'};\n}\nasync function listPopular(page){\n  if(page>1)return{items:[],page:page,hasMore:false};\n  // 推荐索引滞后，单页真正直播的很少，聚合前 3 页候选再逐个核对\n  const datas=await Promise.all([1,2,3].map(function(p){return api('?page='+p).catch(function(){return null;});}));\n  if(!datas[0]||!Array.isArray(datas[0].items))throw host.error('E_PARSE','SinParty 直播数据无效');\n  const candidates=[],seenCand={};\n  datas.forEach(function(data){\n    if(!data||!Array.isArray(data.items))return;\n    data.items.forEach(function(x){const it=toItem(x);if(it&&!seenCand[it.id]){seenCand[it.id]=1;candidates.push(it);}});\n  });\n  // 推荐索引可能滞后，展示前核对房间状态（限并发）\n  const items=[];\n  for(let off=0;off<candidates.length;off+=4){\n    const batch=await Promise.all(candidates.slice(off,off+4).map(async function(it){\n      try{\n        const room=await api('/'+encodeURIComponent(it.id));\n        if(!room||room.user_hash!==it.id||room.isLive!==true||room.type!=='public')return null;\n        const url=absUrl(room.playback_url,SITE);\n        if(!url||url.indexOf('https://')!==0)return null;\n        return it;\n      }catch(e){return null;}\n    }));\n    batch.forEach(function(it){if(it)items.push(it);});\n  }\n  return {items:items,page:page,hasMore:false};\n}\nfunction validId(raw){\n  const id=String(raw||'');\n  if(!/^user[0-9a-f]{8,64}$/.test(id))throw host.error('E_NOT_FOUND','直播间不存在');\n  return id;\n}\nasync function room(id){\n  const d=await api('/'+encodeURIComponent(id));\n  if(!d||d.user_hash!==id||!d.isLive||d.type!=='public')throw host.error('E_NOT_FOUND','直播间不存在或已下线');\n  return d;\n}\nexport default {\n  async home(){\n    const r=await listPopular(1);\n    return {categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group};}),items:r.items,hasMore:false};\n  },\n  async category(arg){return listPopular(pageNum(arg&&arg.page));},\n  async search(arg){\n    const q=String((arg&&arg.keyword)||'').trim().toLowerCase();\n    const page=pageNum(arg&&arg.page);\n    if(!q)return{items:[],page:page,hasMore:false};\n    const r=await listPopular(1);\n    return {items:r.items.filter(function(it){return it.title.toLowerCase().indexOf(q)>=0;}),page:1,hasMore:false};\n  },\n  async detail(arg){\n    const id=validId(arg&&arg.id);\n    const d=await room(id);\n    const path=String(d.live_url||'');\n    const title=path.split('/').filter(Boolean).pop()||id;\n    const desc=safeTitle(d.details||'')?clean(d.details||'').slice(0,500):'';\n    return {title:title,cover:absUrl(d.thumbnail_url||d.snapshot,SITE),coverHeaders:COVER_HDR,\n      description:desc,desc:desc,actors:[title],tags:[],\n      lines:[{name:'直播',episodes:[{id:id,name:'直播'}]}]};\n  },\n  async play(arg){\n    const id=validId((arg&&arg.episodeId)||(arg&&arg.id));\n    const d=await room(id);\n    const url=absUrl(d.playback_url,SITE);\n    if(!url||url.indexOf('https://')!==0)throw host.error('E_NOT_FOUND','直播间暂无可用播放地址');\n    return {streams:[{name:'直播',url:url,format:'hls',headers:{'Referer':SITE+'/','User-Agent':UA}}]};\n  }\n};\n"
+ }
+}

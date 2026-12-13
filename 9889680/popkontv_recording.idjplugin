@@ -1,0 +1,53 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.popkontv-recording",
+    "name": "PopkonTV录播",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "video",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "popkontv.com",
+        "*.popkontv.com"
+      ],
+      "media": [
+        "popkontv.com",
+        "*.popkontv.com",
+        "hscdn.com",
+        "*.hscdn.com"
+      ],
+      "cloudflare": false,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/popkontv_recording.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-YFLEoHozvBvpwkZ6fLtvHn+mVWmuDfvfidVWt0KHXrw="
+      }
+    }
+  },
+  "files": {
+    "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nasync function httpReq(url,opts){\n  opts=opts||{};\n  const res=await host.http.request({url,method:opts.method||'GET',timeout:opts.timeout||25000,cloudflare:'auto',\n    headers:Object.assign({'User-Agent':UA},opts.headers||{}),body:opts.body,bodyType:opts.bodyType});\n  return {status:res.status,body:res.body||'',url:res.url||url};\n}\nfunction httpErr(name,status){return host.error('E_HTTP',status===403?name+' HTTP 403（可能被拦截/需验证，请重试或切换网络）':name+' HTTP '+status);}\nasync function getText(name,url,headers){\n  const r=await httpReq(url,{headers});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  return r;\n}\nasync function getJson(name,url,headers){\n  const r=await getText(name,url,Object.assign({Accept:'application/json'},headers||{}));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postJson(name,url,obj,headers){\n  const r=await httpReq(url,{method:'POST',body:JSON.stringify(obj),bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/json',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postForm(name,url,obj,headers){\n  const body=Object.keys(obj).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(obj[k])).join('&');\n  const r=await httpReq(url,{method:'POST',body,bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nfunction metaContent(h,prop){\n  const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'));\n  return m?unescapeHtml(m[1]):'';\n}\nfunction absUrl(v,base){try{return new URL(String(v||'').trim(),base).href;}catch(e){return '';}}\nfunction fmtDur(sec){sec=Math.round(Number(sec)||0);if(!sec)return '';const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}\n\nconst SITE='https://www.popkontv.com';\nconst API=SITE+'/api/proxy/vod/v1';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[{id:'recommend',name:'推荐',group:'推荐'}];\nasync function api(path,body){\n  const data=await postJson('PopkonTV录播',API+path,Object.assign({},body,{partnerCode:'P-00001',signId:''}),\n    {Origin:SITE,Referer:SITE+'/'});\n  if(!data||data.statusCd!=='S2000')throw host.error('E_PARSE','PopkonTV录播 数据无效');\n  return data.data;\n}\nfunction item(v){\n  const id=String(v&&v.idx||''),title=cleanText(v&&v.vodTitle||'');\n  if(!/^[1-9]\\d{0,8}$/.test(id)||!title||!safeTitle(title))return null;\n  const remarks=[v.ago||'',v.viewCntComma?String(v.viewCntComma)+' 观看':''].filter(Boolean).join(' · ');\n  return {id,title,cover:absUrl(v.thumbnailUrl||'',SITE),coverHeaders:COVER_HDR,remarks};\n}\nasync function list(page){\n  const data=await api('/list',{category:9,groupCode:1,pageNum:page,pageSize:20,sortType:2});\n  if(!data||!Array.isArray(data.vodList))throw host.error('E_PARSE','PopkonTV录播 数据无效');\n  const items=data.vodList.map(item).filter(Boolean);\n  return {items,page,hasMore:page*20<Number(data.totalCnt||0)};\n}\nasync function detailData(id){\n  if(!/^[1-9]\\d{0,8}$/.test(String(id||'')))throw host.error('E_PARSE','PopkonTV录播 视频编号无效');\n  const data=await api('/detail',{idx:Number(id)});\n  if(!data||String(data.pk_code)!==String(id)||!data.vodTitle)throw host.error('E_PARSE','PopkonTV录播 视频不存在');\n  return data;\n}\nexport default {\n  async home(){\n    const p=await list(1);\n    if(!p.items.length)throw host.error('E_PARSE','PopkonTV录播 列表为空');\n    return {categories:CATS,items:p.items,hasMore:p.hasMore};\n  },\n  async category({page}){return list(pageNum(page));},\n  async search({keyword,page}){\n    const q=String(keyword||'').trim().toLowerCase(),p=pageNum(page);\n    if(!q)return {items:[],page:p,hasMore:false};\n    // PopkonTV 无公开搜索接口，在推荐列表中按标题过滤\n    const items=[],seen={};\n    for(let pg=1;pg<=5&&items.length<20;pg++){\n      const r=await list(pg);\n      for(const it of r.items)if(!seen[it.id]&&it.title.toLowerCase().indexOf(q)>=0){seen[it.id]=1;items.push(it);}\n      if(!r.hasMore)break;\n    }\n    return {items,page:p,hasMore:false};\n  },\n  async detail({id}){\n    const data=await detailData(id);\n    const title=cleanText(data.vodTitle);\n    const desc=cleanText(data.contentTxt||'');\n    const tags=(Array.isArray(data.hashTags)?data.hashTags:[]).filter(t=>typeof t==='string'&&t.trim()&&safeTitle(t)).map(t=>t.trim());\n    return {title,cover:absUrl(data.vodPoster||'',SITE),coverHeaders:COVER_HDR,\n      description:safeTitle(desc)?desc:title,desc:safeTitle(desc)?desc:title,\n      actors:data.nickName?[String(data.nickName)]:[],tags,\n      lines:[{name:'PopkonTV录播',episodes:[{id:String(id),name:title}]}]};\n  },\n  async play({episodeId,id}){\n    const data=await detailData(episodeId||id);\n    const u=absUrl(data.vodAddress||'',SITE);\n    if(!/^https:\\/\\//i.test(u)||!/\\.mp4(\\?|$)/i.test(u))throw host.error('E_PARSE','PopkonTV录播 暂无可用播放地址');\n    return {streams:[{name:'原画 MP4',url:u,format:'mp4',headers:{Referer:SITE+'/','User-Agent':UA}}]};\n  }\n};\n"
+  }
+}

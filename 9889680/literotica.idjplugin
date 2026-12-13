@@ -1,0 +1,49 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.literotica",
+  "name": "Literotica",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "novel",
+  "adult": true,
+  "language": [
+   "en"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "literotica.com",
+    "*.literotica.com"
+   ],
+   "media": [],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "chapters",
+   "content"
+  ],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/literotica.idjplugin"
+  },
+  "integrity": {
+   "algorithm": "sha256",
+   "files": {
+    "main.js": "sha256-Yki2gjbPNdYBTje4Op4FPg+naJvfYTc3/jZpm1kdYi0="
+   }
+  }
+ },
+ "files": {
+  "main.js": "// Literotica (literotica.com) · i短剧小说插件\n// 列表/搜索/详情走公开 API， 正文走 www 故事页（可能需要 Cloudflare 验证）。\nconst API='https://literotica.com/api/3';\nconst WWW='https://www.literotica.com';\nconst UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';\nconst BAD=/\\b(underage|under-age|minors?|child|children|kids?|pre-?teen|loli|shota|pedoph\\w*|schoolgirl|schoolboy|young (?:girl|boy)|teens?|teenage\\w*|rape|raped|raping|non-?consensual|noncon|forced sex|reluctan\\w*|coerc\\w*|blackmail\\w*|mind control|hypnosis|drugged|slavery)\\b/i;\nconst EXCLUDE_CAT={13:1,29:1,39:1,3:1,8:1,32:1};\nconst CATS=[[2,'Erotic Couplings'],[15,'Romance'],[12,'Loving Wives'],[7,'Group Sex'],[37,'Anal'],[4,'Exhibitionist & Voyeur'],[5,'Fetish'],[31,'BDSM'],[40,'First Time'],[26,'Mature'],[11,'Lesbian'],[6,'Gay Male'],[48,'Transgender'],[58,'Crossdressing'],[10,'Interracial Love'],[27,'Celebrity'],[33,'Novels & Novellas'],[38,'Sci-Fi & Fantasy'],[14,'NonHuman'],[51,'Erotic Horror'],[16,'Toys & Masturbation'],[34,'Humor & Satire'],[35,'Non-Erotic'],[9,'Taboo'],[28,'Chain Stories']];\nconst CATEGORIES=[{id:'latest',name:'最新小说',group:'书目',isRank:true}].concat(CATS.map(c=>({id:'c:'+c[0],name:c[1],group:'分类'})));\nfunction clean(t){return String(t==null?'':t).replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&quot;/g,'\"').replace(/&#0?39;|&apos;/g,\"'\").replace(/\\s+/g,' ').trim();}\nfunction badText(){for(let i=0;i<arguments.length;i++){if(BAD.test(String(arguments[i]||'')))return true;}return false;}\nasync function api(path,params){\n const url=API+path+(params?'?params='+encodeURIComponent(JSON.stringify(params)):'');\n const res=await host.http.request({url,method:'GET',timeout:20000,cloudflare:'auto',headers:{Referer:WWW+'/stories','User-Agent':UA,Accept:'application/json'}});\n if(res.status===403)throw host.error('E_CF_REQUIRED',WWW+'/stories');\n if(res.status===404)throw host.error('E_NOT_FOUND','这一篇不存在');\n if(res.status!==200)throw host.error('E_NETWORK','Literotica HTTP '+res.status);\n try{return JSON.parse(String(res.body||''));}catch(e){throw host.error('E_PARSE','Literotica 接口返回无效');}\n}\nfunction item(x){\n if(!x||x.type!=='story'||x.language!==1||EXCLUDE_CAT[x.category])return null;\n const slug=String(x.url||'');\n if(!/^[a-z0-9][a-z0-9-]{0,220}$/.test(slug))return null;\n const title=clean(x.title).slice(0,120);\n const tags=(Array.isArray(x.tags)?x.tags:[]).filter(t=>t&&typeof t.tag==='string'&&!t.is_banned).map(t=>t.tag).slice(0,8);\n if(!title||badText(title,tags.join(' ')))return null;\n const it={id:slug,title,author:String(x.authorname||'').slice(0,40),desc:clean(x.description).slice(0,300)};\n if(tags.length)it.tags=tags;\n return it;\n}\nfunction listOf(arr,page,total,pageSize){\n const items=[],seen={};\n for(const x of (arr||[])){const it=item(x);if(it&&!seen[it.id]){seen[it.id]=1;items.push(it);}}\n return {items:items.slice(0,50),page,hasMore:total!=null?page*pageSize<total:items.length>=20};\n}\nasync function newList(page,cat){\n const params={page,pageSize:35,language:1};\n if(cat)params.category=cat;\n const d=await api('/stories/new',params);\n if(!Array.isArray(d.submissions))throw host.error('E_PARSE','Literotica 列表解析失败');\n return listOf(d.submissions,page,d.meta&&d.meta.submissions_count,35);\n}\nfunction slugOf(id){\n const s=String(id||'').split('#')[0];\n if(!/^[a-z0-9][a-z0-9-]{0,220}$/.test(s))throw host.error('E_NOT_FOUND','这一篇不存在');\n return s;\n}\nasync function detailData(id){\n const slug=slugOf(id);\n const d=await api('/stories/'+encodeURIComponent(slug));\n const s=d&&d.submission;\n if(!s||!s.title)throw host.error('E_PARSE','Literotica 详情解析失败');\n if(EXCLUDE_CAT[s.category]||badText(s.title))throw host.error('E_NOT_FOUND','这一篇不存在');\n return {slug,s,pages:Math.max(1,Math.min(100,(d.meta&&d.meta.pages_count)||1))};\n}\nexport default {\n async home(){\n  const p=await newList(1,0);\n  if(!p.items.length)throw host.error('E_PARSE','Literotica 列表没有解析到书');\n  return {categories:CATEGORIES,items:p.items,hasMore:p.hasMore};\n },\n async category({id,page=1}){\n  page=Math.max(1,page||1);\n  if(id==='latest')return newList(page,0);\n  const m=String(id||'').match(/^c:(\\d+)$/);\n  const cat=m?+m[1]:0;\n  if(!cat||EXCLUDE_CAT[cat]||!CATS.some(c=>c[0]===cat))throw host.error('E_NOT_FOUND','分类不存在');\n  return newList(page,cat);\n },\n async search({keyword,page=1}){\n  const kw=String(keyword||'').trim();page=Math.max(1,page||1);\n  if(!kw)return {items:[],page,hasMore:false};\n  const d=await api('/search/stories',{q:kw,page});\n  if(!Array.isArray(d.data))throw host.error('E_PARSE','Literotica 搜索解析失败');\n  return listOf(d.data,page,d.meta&&d.meta.total,(d.meta&&d.meta.pageSize)||50);\n },\n async detail({id}){\n  const {slug,s,pages}=await detailData(id);\n  const tags=(Array.isArray(s.tags)?s.tags:[]).filter(t=>t&&typeof t.tag==='string'&&!t.is_banned).map(t=>t.tag).slice(0,12);\n  return {id:slug,title:clean(s.title).slice(0,120),author:String(s.authorname||'').slice(0,40),\n   desc:clean(s.description).slice(0,600),tags,chapterCount:pages,status:'已完结'};\n },\n async chapters({id}){\n  const {slug,pages}=await detailData(id);\n  const chapters=[];\n  for(let i=1;i<=pages;i++)chapters.push({id:slug+'#'+i,title:pages>1?'第 '+i+' 页':'全文',index:i-1});\n  return {chapters,hasMore:false};\n },\n async content({chapterId}){\n  const slug=slugOf(chapterId);\n  const pm=String(chapterId||'').match(/#(\\d+)$/);\n  const page=pm?Math.max(1,Math.min(100,+pm[1])):1;\n  const url=WWW+'/s/'+slug+(page>1?'?page='+page:'');\n  const res=await host.http.request({url,method:'GET',timeout:20000,cloudflare:'auto',headers:{Referer:WWW+'/stories','User-Agent':UA,Accept:'text/html'}});\n  if(res.status===403)throw host.error('E_CF_REQUIRED',url);\n  if(res.status===404)throw host.error('E_NOT_FOUND','这一篇不存在');\n  if(res.status!==200)throw host.error('E_NETWORK','Literotica HTTP '+res.status);\n  const html=String(res.body||'');\n  const title=clean((html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i)||[])[1]||'全文');\n  if(badText(title))throw host.error('E_NOT_FOUND','这一篇不存在');\n  const start=html.search(/_article__content_/);\n  if(start<0)throw host.error('E_PARSE','这一篇没有解析到正文（可能需要验证）');\n  let seg=html.slice(start);\n  const firstP=seg.search(/<p[ >]/i);\n  if(firstP>0)seg=seg.slice(firstP);\n  const end=seg.search(/aria-label=\"Pagination\"|<\\/article>|_article__footer_|similar-stories/i);\n  if(end>0)seg=seg.slice(0,end).replace(/<[^>]*$/,'');\n  const paras=seg.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ')\n   .split(/<\\/p>|<br\\s*\\/?>/i).map(clean).filter(t=>t.length>1&&t[0]!=='<').slice(0,3000);\n  if(!paras.length||paras.join('').length<20)throw host.error('E_PARSE','这一篇没有解析到正文');\n  return {title,paragraphs:paras.map((text,index)=>({index,text}))};\n }\n};\n"
+ }
+}

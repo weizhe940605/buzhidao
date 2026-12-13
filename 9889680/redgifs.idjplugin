@@ -1,0 +1,52 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.redgifs",
+    "name": "RedGifs",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "video",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "redgifs.com",
+        "*.redgifs.com"
+      ],
+      "media": [
+        "redgifs.com",
+        "*.redgifs.com"
+      ],
+      "cloudflare": false,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play",
+      "filterPanel"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/redgifs.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-DINnzOr7t6QPu4wKA5dYSB4vYUMow8hHZDakXTP6v00="
+      }
+    }
+  },
+  "files": {
+    "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nasync function httpReq(url,opts){\n  opts=opts||{};\n  const res=await host.http.request({url,method:opts.method||'GET',timeout:opts.timeout||25000,cloudflare:'auto',\n    headers:Object.assign({'User-Agent':UA},opts.headers||{}),body:opts.body,bodyType:opts.bodyType});\n  return {status:res.status,body:res.body||'',url:res.url||url};\n}\nfunction httpErr(name,status){return host.error('E_HTTP',status===403?name+' HTTP 403（可能被拦截/需验证，请重试或切换网络）':name+' HTTP '+status);}\nasync function getText(name,url,headers){\n  const r=await httpReq(url,{headers});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  return r;\n}\nasync function getJson(name,url,headers){\n  const r=await getText(name,url,Object.assign({Accept:'application/json'},headers||{}));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postJson(name,url,obj,headers){\n  const r=await httpReq(url,{method:'POST',body:JSON.stringify(obj),bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/json',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postForm(name,url,obj,headers){\n  const body=Object.keys(obj).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(obj[k])).join('&');\n  const r=await httpReq(url,{method:'POST',body,bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nfunction metaContent(h,prop){\n  const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'));\n  return m?unescapeHtml(m[1]):'';\n}\nfunction absUrl(v,base){try{return new URL(String(v||'').trim(),base).href;}catch(e){return '';}}\nfunction fmtDur(sec){sec=Math.round(Number(sec)||0);if(!sec)return '';const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}\n\nconst SITE='https://www.redgifs.com';\nconst API='https://api.redgifs.com';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[{id:'trending',name:'热门',group:'推荐'},{id:'latest',name:'最新',group:'推荐'}];\nlet token='';\nasync function auth(){\n  const d=await getJson('RedGifs',API+'/v2/auth/temporary');\n  if(!d||!d.token)throw host.error('E_PARSE','RedGifs 授权失败');\n  token=String(d.token);return token;\n}\nasync function api(path,params,retry){\n  if(!token)await auth();\n  const qs=new URLSearchParams(params||{});\n  const r=await httpReq(API+path+'?'+qs.toString(),{headers:{Authorization:'Bearer '+token,Accept:'application/json'}});\n  if(r.status===401&&retry!==false){token='';return api(path,params,false);}\n  if(r.status<200||r.status>=300)throw httpErr('RedGifs',r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE','RedGifs 返回数据无效');}\n}\nfunction item(g){\n  const id=String(g&&g.id||'');\n  const title=cleanText(g&&(g.title||g.name)||id);\n  const cover=String(g&&g.urls&&(g.urls.thumbnail||g.urls.sd)||'');\n  if(!/^[A-Za-z0-9]{4,32}$/.test(id)||!title||!safeTitle(title)||!/^https:\\/\\//i.test(cover))return null;\n  const remarks=[g.duration?fmtDur(g.duration):'',g.userName||''].filter(Boolean).join(' · ');\n  return {id,title,cover,coverHeaders:COVER_HDR,remarks};\n}\nasync function listing(keyword,order,page){\n  const d=await api('/v2/gifs/search',{search_text:String(keyword||'').slice(0,100),order,count:'20',page:String(page)});\n  const rows=Array.isArray(d&&d.gifs)?d.gifs:[];\n  return {items:rows.map(item).filter(Boolean),page,hasMore:Number(d&&d.pages||0)>page||!!(d&&d.cursor)};\n}\nasync function gif(id){\n  if(!/^[A-Za-z0-9]{4,32}$/.test(String(id||'')))throw host.error('E_PARSE','RedGifs 编号无效');\n  const d=await api('/v2/gifs/'+id);\n  const g=(d&&d.gif)||d;\n  if(!g||!item(g))throw host.error('E_PARSE','RedGifs 视频不存在');\n  return g;\n}\nexport default {\n  async home(){\n    const p=await listing('','trending',1);\n    if(!p.items.length)throw host.error('E_PARSE','RedGifs 列表为空');\n    return {categories:CATS,items:p.items,hasMore:p.hasMore};\n  },\n  async filterPanel(){\n    return {rows:[{type:'sort',name:'排序',selectType:'single',\n      items:[{id:'sort:trending',name:'热门'},{id:'sort:latest',name:'最新'}]}]};\n  },\n  async category({id,page,filters}){\n    const p=pageNum(page);\n    if(id==='__filter'){\n      const f=Array.isArray(filters)?filters:[];\n      const sort=(f.find(x=>String(x).startsWith('sort:'))||'sort:trending').slice(5);\n      return listing('',sort==='latest'?'latest':'trending',p);\n    }\n    return listing('',id==='latest'?'latest':'trending',p);\n  },\n  async search({keyword,page}){\n    const q=String(keyword||'').trim(),p=pageNum(page);\n    if(!q)return {items:[],page:p,hasMore:false};\n    return listing(q,'trending',p);\n  },\n  async detail({id}){\n    const g=await gif(id),it=item(g);\n    const desc=cleanText(g.description||'');\n    const tags=(Array.isArray(g.tags)?g.tags:[]).filter(t=>typeof t==='string'&&t.trim()&&safeTitle(t)).map(t=>t.trim());\n    return {title:it.title,cover:it.cover,coverHeaders:COVER_HDR,\n      description:safeTitle(desc)?desc:it.title,desc:safeTitle(desc)?desc:it.title,\n      actors:g.userName?[String(g.userName)]:[],tags,\n      lines:[{name:'RedGifs',episodes:[{id:it.id,name:it.title}]}]};\n  },\n  async play({episodeId,id}){\n    const g=await gif(episodeId||id),urls=g.urls||{},streams=[];\n    for(const pair of [['HD',urls.hd],['SD',urls.sd]]){\n      if(/^https:\\/\\//i.test(String(pair[1]||'')))\n        streams.push({name:pair[0]+' MP4',url:String(pair[1]),format:'mp4',headers:{Referer:SITE+'/','User-Agent':UA}});\n    }\n    if(!streams.length)throw host.error('E_PARSE','RedGifs 此视频没有可用 MP4');\n    return {streams};\n  }\n};\n"
+  }
+}

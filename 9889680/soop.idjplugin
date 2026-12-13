@@ -1,0 +1,55 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.soop",
+  "name": "SOOP",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "live",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "sooplive.co.kr",
+    "*.sooplive.co.kr",
+    "sooplive.com",
+    "*.sooplive.com"
+   ],
+   "media": [
+    "sooplive.co.kr",
+    "*.sooplive.co.kr",
+    "sooplive.com",
+    "*.sooplive.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/soop.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-eMc1ZEhvLkKjylr77WvsF0bTaTWWLm/GDWZfhFUsfB0="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','強暴','迷奸','迷姦','偷拍','下药','下藥','未滿18','未满18'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nfunction absUrl(v,base){let s=unesc(String(v||'')).trim();if(!s||s.indexOf('data:')===0)return'';if(s.indexOf('//')===0)s='https:'+s;else if(s.indexOf('http://')===0)s='https://'+s.slice(7);else if(s.indexOf('https://')!==0)s=String(base||'').replace(/\\/+$/,'')+'/'+s.replace(/^\\/+/,'');return s;}\nasync function req(url,opt){\n  opt=opt||{};\n  const headers=Object.assign({'User-Agent':UA,'Accept-Language':'zh-CN,zh;q=0.9,en;q=0.8'},opt.headers||{});\n  if(opt.referer)headers['Referer']=opt.referer;\n  const o={url:url,method:opt.method||'GET',timeout:opt.timeout||25000,cloudflare:'auto',headers:headers};\n  if(opt.body!==undefined){o.body=opt.body;o.bodyType=opt.bodyType||'text';}\n  const r=await host.http.request(o);\n  return {status:r.status,url:r.url||url,body:r.body==null?'':String(r.body)};\n}\nasync function reqJson(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE','接口返回非 JSON');}\n}\nasync function reqText(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  return r;\n}\nfunction attr(tag,name){const m=String(tag||'').match(new RegExp('\\\\b'+name+'=\"([^\"]*)\"','i'))||String(tag||'').match(new RegExp(\"\\\\b\"+name+\"='([^']*)'\",'i'));return m?unesc(m[1]):'';}\nfunction metaProp(h,prop){const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'))||h.match(new RegExp('name=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*name=\"'+prop+'\"','i'));return m?clean(m[1]):'';}\n// SOOP — 韩国性感舞蹈/比基尼直播（原站标签筛选），HLS 直播流\nconst PLAY='https://play.sooplive.co.kr/';\nconst LIVE='https://live.sooplive.co.kr';\nconst COVER_HDR={'Referer':PLAY,'User-Agent':UA};\nconst CATS=[\n  {id:'sexy',name:'性感直播',group:'直播',q:'섹시'},\n  {id:'sexyDance',name:'性感舞蹈',group:'直播',q:'섹시댄스'},\n  {id:'bikini',name:'比基尼',group:'直播',q:'비키니'},\n];\nfunction matchesFocus(row){\n  const category=Number(row.broad_cate_no!=null?row.broad_cate_no:row.CATE);\n  if(category!==130000&&category!==30001)return false;\n  const values=row.hash_tags!=null?row.hash_tags:row.HASH_TAGS;\n  const tags=(Array.isArray(values)?values:[]).filter(function(x){return typeof x==='string';}).map(function(x){return x.trim();});\n  const has=function(re){return tags.some(function(t){return re.test(t);});};\n  return has(/^(섹시댄스|섹시여캠|섹시남캠)$/)||\n    (has(/^(여캠|남캠|신입여캠|신입남캠)$/)&&(has(/^(비키니|란제리)$/)||(has(/^섹시$/)&&has(/^댄스$/))));\n}\nfunction anonymous(row){\n  return row.is_password!=='Y'&&!(Number(row.subscription_only)>0)&&!(Number(row.broad_grade)>0);\n}\nfunction toItem(row){\n  const id=String(row.user_id||'')+'/'+String(row.broad_no||'');\n  if(!/^[A-Za-z0-9_]{1,64}\\/[1-9]\\d{0,11}$/.test(id)||!row.broad_title)return null;\n  if(!anonymous(row)||!matchesFocus(row))return null;\n  const title=clean(row.broad_title);\n  if(!title||!safeTitle(title))return null;\n  const views=Number(row.total_view_cnt)||0;\n  const nick=row.user_nick?clean(row.user_nick):'';\n  return {id:id,title:title,cover:absUrl(row.broad_thumb||row.broad_img,PLAY),coverHeaders:COVER_HDR,\n    remarks:[nick,views?views+' 观看':'','直播中'].filter(Boolean).join(' · '),orientation:'landscape'};\n}\nasync function searchList(keyword,page){\n  const qs='m=liveSearch&v=2.0&szKeyword='+encodeURIComponent(keyword)+'&szOrder=view_cnt&nPageNo='+page+'&nListCnt=20';\n  const data=await reqJson('https://sch.sooplive.co.kr/api.php?'+qs,{referer:PLAY,timeout:20000});\n  if(!data||String(data.RESULT)!=='1'||!Array.isArray(data.REAL_BROAD))throw host.error('E_PARSE','SOOP 直播数据无效');\n  const items=[];\n  data.REAL_BROAD.forEach(function(row){const it=row&&toItem(row);if(it)items.push(it);});\n  return {items:items,page:page,hasMore:data.HAS_MORE_LIST===true};\n}\nfunction validId(raw){\n  const id=String(raw||'');\n  if(!/^[A-Za-z0-9_]{1,64}\\/[1-9]\\d{0,11}$/.test(id))throw host.error('E_NOT_FOUND','直播间不存在或已下线');\n  return id;\n}\nfunction formBody(obj){\n  return Object.keys(obj).map(function(k){return encodeURIComponent(k)+'='+encodeURIComponent(obj[k]);}).join('&');\n}\nasync function playerApi(form){\n  return reqJson(LIVE+'/afreeca/player_live_api.php',{method:'POST',referer:PLAY,timeout:20000,\n    headers:{'Content-Type':'application/x-www-form-urlencoded'},body:formBody(form)});\n}\nfunction checkChannel(ch){\n  if(!ch||typeof ch!=='object')throw host.error('E_PARSE','SOOP 直播数据无效');\n  const r=Number(ch.RESULT);\n  if(r===0)throw host.error('E_NOT_FOUND','直播间不存在或已下线');\n  if(r===-6)throw host.error('E_NOT_FOUND','直播间需要原站认证或订阅');\n  if(r<0)throw host.error('E_NOT_FOUND','直播间暂无可用播放地址');\n  if(r!==1)throw host.error('E_PARSE','SOOP 直播数据无效');\n  if(ch.BPWD==='Y')throw host.error('E_NOT_FOUND','直播间需要密码');\n  return ch;\n}\nasync function channel(id){\n  const parts=id.split('/');\n  const data=await playerApi({bid:parts[0]});\n  const ch=checkChannel(data&&data.CHANNEL);\n  if(String(ch.BNO)!==parts[1]||String(ch.BJID)!==parts[0]||ch.BSTATUS!=='BROADING')\n    throw host.error('E_NOT_FOUND','直播间不存在或已下线');\n  if(!matchesFocus(ch))throw host.error('E_NOT_FOUND','直播内容不符合本站点范围');\n  return ch;\n}\nexport default {\n  async home(){\n    // 标签筛选后单页常只剩个位数，首页聚合前几页凑满首屏\n    const items=[],seen={};let hasMore=false;\n    for(let page=1;page<=5&&items.length<16;page++){\n      const r=await searchList(CATS[0].q,page);\n      hasMore=r.hasMore;\n      r.items.forEach(function(it){if(!seen[it.id]){seen[it.id]=1;items.push(it);}});\n      if(!hasMore)break;\n    }\n    return {categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group};}),items:items,hasMore:hasMore};\n  },\n  async category(arg){\n    const cat=CATS.find(function(c){return c.id===String((arg&&arg.id)||'sexy');})||CATS[0];\n    return searchList(cat.q,pageNum(arg&&arg.page));\n  },\n  async search(arg){\n    const q=String((arg&&arg.keyword)||'').trim();\n    const page=pageNum(arg&&arg.page);\n    if(!q)return{items:[],page:page,hasMore:false};\n    return searchList(q,page);\n  },\n  async detail(arg){\n    const id=validId(arg&&arg.id);\n    const ch=await channel(id);\n    const title=clean(ch.TITLE||id);\n    const tags=(Array.isArray(ch.HASH_TAGS)?ch.HASH_TAGS:[]).filter(function(t){return typeof t==='string'&&safeTitle(t);}).slice(0,16);\n    return {title:title,cover:'https://liveimg.sooplive.com/m/'+ch.BNO,coverHeaders:COVER_HDR,\n      description:'',desc:'',actors:ch.BJNICK?[clean(ch.BJNICK)]:[],tags:tags,\n      lines:[{name:'直播',episodes:[{id:id,name:'直播'}]}]};\n  },\n  async play(arg){\n    const id=validId((arg&&arg.episodeId)||(arg&&arg.id));\n    const ch=await channel(id);\n    if(Number(ch.GRADE)>0)throw host.error('E_NOT_FOUND','直播间需要原站认证或订阅');\n    const data=await playerApi({bno:ch.BNO,stream_type:'common',type:'aid',quality:'master'});\n    const token=checkChannel(data&&data.CHANNEL);\n    if(typeof token.AID!=='string'||!token.AID||typeof ch.CDN!=='string'||!ch.CDN)\n      throw host.error('E_NOT_FOUND','直播间暂无可用播放地址');\n    const assigned=await reqJson('https://livestream-manager.sooplive.com/broad_stream_assign.html?return_type='\n      +encodeURIComponent(ch.CDN)+'&broad_key='+encodeURIComponent(ch.BNO+'-common-master-hls'),{referer:PLAY,timeout:20000});\n    let url=absUrl(assigned&&assigned.view_url,PLAY);\n    if(!url||!/\\.m3u8(\\?|$)/i.test(url))throw host.error('E_NOT_FOUND','直播间暂无可用播放地址');\n    url+=(url.indexOf('?')>=0?'&':'?')+'aid='+encodeURIComponent(token.AID);\n    return {streams:[{name:'直播',url:url,format:'hls',headers:{'Referer':PLAY,'User-Agent':UA}}]};\n  }\n};\n"
+ }
+}

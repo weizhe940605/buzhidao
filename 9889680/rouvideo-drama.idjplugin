@@ -1,0 +1,54 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.rouvideo-drama",
+  "name": "肉视频短剧",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "shortdrama",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "rou.video",
+    "*.rou.video"
+   ],
+   "media": [
+    "rou.video",
+    "*.rou.video",
+    "*.rn252.xyz",
+    "jugq71.xyz",
+    "*.jugq71.xyz"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/rouvideo-drama.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-f5EXlnA5660z4lPq76smM348yGsnZUxLTbiiRN/y9n8="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','強暴','迷奸','迷姦','偷拍','下药','下藥','未滿18','未满18'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nfunction absUrl(v,base){let s=unesc(String(v||'')).trim();if(!s||s.indexOf('data:')===0)return'';if(s.indexOf('//')===0)s='https:'+s;else if(s.indexOf('http://')===0)s='https://'+s.slice(7);else if(s.indexOf('https://')!==0)s=String(base||'').replace(/\\/+$/,'')+'/'+s.replace(/^\\/+/,'');return s;}\nasync function req(url,opt){\n  opt=opt||{};\n  const headers=Object.assign({'User-Agent':UA,'Accept-Language':'zh-CN,zh;q=0.9,en;q=0.8'},opt.headers||{});\n  if(opt.referer)headers['Referer']=opt.referer;\n  const o={url:url,method:opt.method||'GET',timeout:opt.timeout||25000,cloudflare:'auto',headers:headers};\n  if(opt.body!==undefined){o.body=opt.body;o.bodyType=opt.bodyType||'text';}\n  const r=await host.http.request(o);\n  return {status:r.status,url:r.url||url,body:r.body==null?'':String(r.body)};\n}\nasync function reqJson(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE','接口返回非 JSON');}\n}\nasync function reqText(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  return r;\n}\nfunction attr(tag,name){const m=String(tag||'').match(new RegExp('\\\\b'+name+'=\"([^\"]*)\"','i'))||String(tag||'').match(new RegExp(\"\\\\b\"+name+\"='([^']*)'\",'i'));return m?unesc(m[1]):'';}\nfunction metaProp(h,prop){const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'))||h.match(new RegExp('name=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*name=\"'+prop+'\"','i'));return m?clean(m[1]):'';}\n// 肉视频短剧 — AI短剧，推荐/最新/标签分类/搜索/分集 HLS\nconst SITE='https://rou.video';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[\n  {id:'recommend',name:'推荐',group:'推荐',tag:'AI短劇'},\n  {id:'latest',name:'最新',group:'推荐',tag:'AI短劇'},\n  {id:'tag:AI短劇',name:'AI短剧',group:'分类',tag:'AI短劇'},\n  {id:'tag:現代',name:'现代',group:'分类',tag:'現代'},\n  {id:'tag:都市',name:'都市',group:'分类',tag:'都市'},\n  {id:'tag:熟女',name:'熟女',group:'分类',tag:'熟女'},\n];\nasync function doc(path){\n  const r=await req(SITE+path,{referer:SITE+'/'});\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status);\n  return r.body;\n}\nfunction parseCards(html,requireTag){\n  const items=[],seen={};\n  const re=/<a href=\"\\/s\\/([a-z0-9]+)\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\n  let m;\n  while((m=re.exec(String(html)))!==null){\n    const id=m[1],card=m[2];\n    if(seen[id]||card.length>8000)continue;\n    if(requireTag&&card.indexOf('AI短劇')<0)continue;\n    const tm=card.match(/<h3[^>]*>([\\s\\S]*?)<\\/h3>/i);\n    const title=tm?clean(tm[1]):'';\n    if(!title||!safeTitle(title))continue;\n    const cm=card.match(/<img[^>]*\\bsrc=\"(https?:\\/\\/[^\"]+)\"/i);\n    if(!cm)continue;\n    const em=card.match(/全\\s*\\d+\\s*集|更新至\\s*\\d+\\s*集|已完結|已完结/);\n    seen[id]=1;\n    items.push({id:id,title:title,cover:absUrl(cm[1],SITE),coverHeaders:COVER_HDR,\n      remarks:em?clean(em[0]):'',orientation:'portrait'});\n  }\n  return items;\n}\nfunction totalPages(html,page){\n  let total=page;\n  const re=/(?:[?&]|&amp;)page=(\\d+)/g;let m;\n  while((m=re.exec(String(html)))!==null)total=Math.max(total,Number(m[1]));\n  return total;\n}\nasync function listCat(id,page){\n  const cat=CATS.find(function(c){return c.id===id;})||CATS[0];\n  if(id==='recommend'&&page>1)return{items:[],page:page,hasMore:false};\n  const html=await doc('/series?tag='+encodeURIComponent(cat.tag)+'&page='+page);\n  const items=parseCards(html,cat.tag==='AI短劇');\n  if(!items.length&&page===1)throw host.error('E_PARSE','肉视频短剧列表解析失败');\n  return {items:items,page:page,hasMore:items.length>0&&page<totalPages(html,page)};\n}\nfunction workId(raw){\n  const id=String(raw||'');\n  if(!/^[a-z0-9]{10,40}$/.test(id))throw host.error('E_NOT_FOUND','作品不存在');\n  return id;\n}\nasync function detailOf(id){\n  const html=await doc('/s/'+id);\n  const tm=html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i);\n  const title=tm?clean(tm[1]):'';\n  const cover=absUrl(metaProp(html,'og:image'),SITE);\n  if(!title)throw host.error('E_PARSE','肉视频短剧详情解析失败');\n  const descRaw=metaProp(html,'description');\n  const desc=safeTitle(descRaw)?descRaw.slice(0,800):'';\n  const episodes=[],seen={};\n  const gi=html.indexOf('選集');\n  const scope=gi>=0?html.slice(gi,gi+60000):html;\n  const re=/<a href=\"\\/v\\/([a-z0-9]{10,40})\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\n  let m;\n  while((m=re.exec(scope))!==null){\n    const text=clean(m[2]);\n    const em=text.match(/第\\s*(\\d+)\\s*集/);\n    if(!em||seen[m[1]])continue;\n    seen[m[1]]=1;\n    episodes.push({id:m[1],name:'第'+em[1]+'集',_n:Number(em[1])});\n  }\n  if(!episodes.length)throw host.error('E_PARSE','肉视频短剧选集解析失败');\n  episodes.sort(function(a,b){return a._n-b._n;});\n  return {title:title,cover:cover,coverHeaders:COVER_HDR,description:desc,desc:desc,actors:[],tags:[],\n    lines:[{name:'肉视频短剧',episodes:episodes.map(function(e){return{id:e.id,name:e.name};})}]};\n}\nexport default {\n  async home(){\n    const r=await listCat('recommend',1);\n    return {categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group};}),\n      items:r.items,hasMore:r.hasMore};\n  },\n  async category(arg){\n    const id=String((arg&&arg.id)||'recommend');\n    return listCat(CATS.some(function(c){return c.id===id;})?id:'recommend',pageNum(arg&&arg.page));\n  },\n  async search(arg){\n    const q=String((arg&&arg.keyword)||'').trim();\n    const page=pageNum(arg&&arg.page);\n    if(!q)return{items:[],page:page,hasMore:false};\n    const html=await doc('/search?q='+encodeURIComponent(q)+'&tab=series&page='+page);\n    const items=parseCards(html,false);\n    return {items:items,page:page,hasMore:items.length>0&&page<totalPages(html,page)};\n  },\n  async detail(arg){return detailOf(workId(arg&&arg.id));},\n  async play(arg){\n    let epId=String((arg&&arg.episodeId)||'');\n    if(!/^[a-z0-9]{10,40}$/.test(epId)){\n      const d=await detailOf(workId(arg&&arg.id));\n      epId=d.lines[0].episodes[0].id;\n    }\n    return {streams:[{name:'原画',url:SITE+'/api/hls/'+epId,format:'hls',\n      headers:{'Referer':SITE+'/v/'+epId,'User-Agent':UA}}]};\n  }\n};\n"
+ }
+}

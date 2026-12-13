@@ -1,0 +1,258 @@
+{
+  "name": "iDuanJu内置源合集",
+  "plugins": [
+    {
+      "id": "com.idj.bundled.91porn",
+      "name": "91Porn",
+      "manifest": "91porn.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.2.2",
+      "description": "91Porn 视频（支持登录）"
+    },
+    {
+      "id": "com.idj.bundled.eporner",
+      "name": "Eporner",
+      "manifest": "eporner.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.2",
+      "description": "Eporner 视频"
+    },
+    {
+      "id": "com.idj.bundled.hanime1",
+      "name": "Hanime1",
+      "manifest": "hanime1.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.5",
+      "description": "Hanime1 里番动画"
+    },
+    {
+      "id": "com.iduanju.hongguo",
+      "name": "红果短剧",
+      "manifest": "hongguo.idjplugin",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.1.3",
+      "description": "红果免费短剧"
+    },
+    {
+      "id": "com.idj.bundled.hqporner",
+      "name": "HQPorner",
+      "manifest": "hqporner.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.3",
+      "description": "HQPorner 视频"
+    },
+    {
+      "id": "com.idj.bundled.jable",
+      "name": "Jable",
+      "manifest": "jable.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.2",
+      "description": "Jable 视频"
+    },
+    {
+      "id": "com.idj.bundled.jm18comic",
+      "name": "18comic 禁漫",
+      "manifest": "jm18comic.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.1.2",
+      "description": "禁漫中文漫画"
+    },
+    {
+      "id": "com.idj.bundled.komikindo",
+      "name": "Komikindo",
+      "manifest": "komikindo.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.1.2",
+      "description": "Komikindo 漫画"
+    },
+    {
+      "id": "com.idj.bundled.manga18fx",
+      "name": "Manga18fx",
+      "manifest": "manga18fx.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.1.2",
+      "description": "Manga18fx 韩漫"
+    },
+    {
+      "id": "com.idj.bundled.missav",
+      "name": "MissAV",
+      "manifest": "missav.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.2",
+      "description": "MissAV 视频"
+    },
+    {
+      "id": "com.idj.msxhm",
+      "name": "漫小肆韓漫",
+      "manifest": "msxhm.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.3",
+      "description": "中文韩漫"
+    },
+    {
+      "id": "com.idj.bundled.pornhub",
+      "name": "Pornhub",
+      "manifest": "pornhub.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.9",
+      "description": "Pornhub 视频"
+    },
+    {
+      "id": "com.idj.bundled.redtube",
+      "name": "RedTube",
+      "manifest": "redtube.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.2",
+      "description": "RedTube 视频"
+    },
+    {
+      "id": "com.idj.bundled.xnxx",
+      "name": "XNXX",
+      "manifest": "xnxx.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.2",
+      "description": "XNXX 视频"
+    },
+    {
+      "id": "com.idj.bundled.xvideos",
+      "name": "XVideos",
+      "manifest": "xvideos.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.3",
+      "description": "XVideos 视频"
+    },
+    {
+      "id": "com.idj.bundled.youporn",
+      "name": "YouPorn",
+      "manifest": "youporn.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.2",
+      "description": "YouPorn 视频"
+    },
+    {
+      "id": "com.idj.alicesw.new",
+      "name": "爱丽丝书屋",
+      "manifest": "alicesw-new.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "local.minis.idj.banshanren.preview",
+      "name": "搬山人小说",
+      "manifest": "banshanren.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.3",
+      "description": ""
+    },
+    {
+      "id": "com.idj.avtoday",
+      "name": "AVToday",
+      "manifest": "avtoday.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.netflav",
+      "name": "Netflav",
+      "manifest": "netflav.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.rouman",
+      "name": "肉漫屋",
+      "manifest": "rouman.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.asmrhoney",
+      "name": "ASMRHoney",
+      "manifest": "asmrhoney.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.123av",
+      "name": "123AV",
+      "manifest": "123av.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.supjav",
+      "name": "SupJav",
+      "manifest": "supjav.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.nhentai",
+      "name": "nhentai",
+      "manifest": "nhentai.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.wnacg",
+      "name": "绅士漫画",
+      "manifest": "wnacg.idjplugin",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.xhamster",
+      "name": "xHamster",
+      "manifest": "xhamster.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.spankbang",
+      "name": "SpankBang",
+      "manifest": "spankbang.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    }
+  ],
+  "cms": []
+}

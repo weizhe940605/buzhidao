@@ -1,0 +1,51 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.chunshuge",
+  "name": "春书阁",
+  "version": "1.0.6",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "novel",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "chunshuge.com",
+    "*.chunshuge.com"
+   ],
+   "media": [
+    "chunshuge.com",
+    "*.chunshuge.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "chapters",
+   "content"
+  ],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/chunshuge.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-Mhr4IlKgtRMNU69YJTe47XfUIVq6TX5u8YW9BRX3opY="
+   }
+  }
+ },
+ "files": {
+  "main.js": "// 春书阁 · i短剧小说插件 1.0.5\n// query 接口响应固有过大（每页5本仍插件内存超限），彻底不用接口：\n// 列表 /books、详情/目录 /book/work-<uuid> 全走 SSR（同番茄源写法）；分档/排序去掉。\n// 正文在原站，目录给外链。\nconst BASE = 'https://chunshuge.com';\nconst UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';\n\nfunction clean(t) {\n  return String(t == null ? '' : t)\n    .replace(/<script[\\s\\S]*?<\\/script>/gi, ' ').replace(/<style[\\s\\S]*?<\\/style>/gi, ' ')\n    .replace(/<[^>]+>/g, ' ')\n    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')\n    .replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\")\n    .replace(/\\s+/g, ' ').trim();\n}\nfunction attr(tag, name) {\n  const m = String(tag).match(new RegExp(name + '\\\\s*=\\\\s*\"([^\"]*)\"', 'i')) || String(tag).match(new RegExp(name + \"\\\\s*=\\\\s*'([^']*)'\", 'i'));\n  return m ? m[1] : '';\n}\n\nasync function fetchPage(path) {\n  const res = await host.http.request({\n    url: BASE + path,\n    headers: { Referer: BASE + '/', 'User-Agent': UA, Accept: 'text/html' },\n    timeout: 20000, cloudflare: 'auto'\n  });\n  if (res.status === 403) throw host.error('E_CF_REQUIRED', BASE + '/');\n  if (res.status === 404) throw host.error('E_NOT_FOUND', '春书阁没有这一页');\n  if (res.status < 200 || res.status >= 300) throw host.error('E_HTTP', '春书阁返回 HTTP ' + res.status);\n  const body = String(res.body || '');\n  if (/Your request was blocked|请完成人机验证|turnstile/i.test(body) && body.length < 20000) throw host.error('E_CF_REQUIRED', BASE + '/');\n  return body;\n}\n\n\n// ---- SSR 列表：/books?page=n，每条链到 /book/work-<uuid> ----\nfunction parseBooksPage(html, page) {\n  const items = []; const seen = {};\n  const re = /<a\\b([^>]*href\\s*=\\s*\"(\\/book\\/(work-[0-9a-fA-F-]{36}))\"[^>]*)>([\\s\\S]*?)<\\/a>/gi;\n  let m;\n  while ((m = re.exec(html)) !== null) {\n    const id = m[3];\n    if (seen[id]) continue;\n    let title = clean(m[4]) || clean(attr(m[1], 'title'));\n    // 锚文本可能带作者/字数等尾巴，只取第一段\n    title = title.split(/\\s{2,}|·|\\|/)[0].trim();\n    if (!title || title.length > 80) continue;\n    seen[id] = 1;\n    const around = clean(html.slice(m.index, m.index + 900));\n    const am = around.match(/作者[:：]?\\s*([^\\s·|，,。]{1,20})/);\n    const wm = around.match(/([\\d.]+)\\s*万字/);\n    const remarks = [];\n    if (wm) remarks.push(wm[1] + '万字');\n    if (/已完结|完结/.test(around)) remarks.push('已完结');\n    else if (/连载/.test(around)) remarks.push('连载');\n    items.push({ id, title, author: am ? am[1] : '', remarks: remarks.join(' · '),\n      wordCount: wm ? Math.round(parseFloat(wm[1]) * 10000) : undefined });\n    if (items.length >= 60) break;\n  }\n  const hasMore = new RegExp('page=' + (page + 1) + '\\\\b').test(html) || items.length >= 10;\n  return { items, page, hasMore };\n}\n\nconst CATEGORIES = [\n  { id: 'all', name: '全部书目', group: '书目', isRank: true }\n];\n\n// ---- SSR 详情：/book/work-<uuid> ----\nasync function fetchDetailHtml(id) {\n  const raw = String(id || '');\n  const path = raw.startsWith('work-') ? '/book/' + raw : '/book/work-' + raw.replace(/^work-/, '');\n  return fetchPage(path);\n}\nfunction parseDetail(html, id) {\n  const titleTag = clean((html.match(/<title>([\\s\\S]*?)<\\/title>/i) || [])[1] || '');\n  let title = (titleTag.match(/《(.+?)》/) || [])[1] || '';\n  if (!title) title = clean((html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i) || [])[1] || '') || titleTag.replace(/\\s*-\\s*春书阁.*$/, '');\n  let author = (titleTag.match(/作者\\s*([^\\s\\-·|]+)/) || [])[1] || '';\n  const text = clean(html);\n  if (!author) author = (text.match(/作者[:：]?\\s*([^\\s·|，,。]{1,20})/) || [])[1] || '';\n  const metaDesc = attr((html.match(/<meta[^>]*name\\s*=\\s*\"description\"[^>]*>/i) || [])[0] || '', 'content');\n  let desc = clean(metaDesc);\n  if (!desc || desc.length < 20) {\n    const dm = text.match(/简介[:：]?\\s*(.{20,600}?)(题材|收录|来源|目录|章节|$)/);\n    if (dm) desc = dm[1].trim();\n  }\n  const keywords = attr((html.match(/<meta[^>]*name\\s*=\\s*\"keywords\"[^>]*>/i) || [])[0] || '', 'content');\n  const tags = keywords ? keywords.split(/[,，、\\s]+/).filter(t => t && t !== '春书阁').slice(0, 12) : [];\n  const wm = text.match(/([\\d.]+)\\s*万字/);\n  return { id: String(id), title: clean(title), author: clean(author), desc: desc.slice(0, 600),\n    tags, wordCount: wm ? Math.round(parseFloat(wm[1]) * 10000) : undefined };\n}\nfunction parseChapters(html) {\n  const chapters = []; const seen = {};\n  const re = /<a\\b([^>]*href\\s*=\\s*\"([^\"]+)\"[^>]*)>([\\s\\S]*?)<\\/a>/gi;\n  let m;\n  while ((m = re.exec(html)) !== null) {\n    let url = m[2].replace(/&amp;/g, '&');\n    const title = clean(m[3]);\n    if (url.startsWith('/go?u=')) {\n      try { url = decodeURIComponent(url.slice(6)); } catch (e) { continue; }\n    } else if (!/^https?:\\/\\//i.test(url)) continue;\n    if (/chunshuge\\.com|t\\.me|telegram/i.test(url)) continue;\n    if (!title || title.length > 90 || /^(首页|全部书目|联系我们|关于本站|在春书阁查看详情|在新窗口打开原站|去原站读正文)$/.test(title)) continue;\n    if (seen[url]) continue;\n    seen[url] = 1;\n    chapters.push({ id: JSON.stringify({ t: title, u: url }), title, index: chapters.length });\n    if (chapters.length >= 500) break;\n  }\n  return chapters;\n}\n\nexport default {\n  async home() {\n    const html = await fetchPage('/books?page=1');\n    const p = parseBooksPage(html, 1);\n    if (!p.items.length) throw host.error('E_PARSE', '春书阁书目页没有解析到书');\n    return { categories: CATEGORIES, items: p.items, hasMore: p.hasMore };\n  },\n\n  async category({ page = 1 }) {\n    const html = await fetchPage('/books?page=' + page);\n    return parseBooksPage(html, page);\n  },\n\n  async search({ keyword, page = 1 }) {\n    const kw = encodeURIComponent(String(keyword || '').trim());\n    if (!kw) return { items: [], page, hasMore: false };\n    for (const path of ['/books?find=' + kw + '&page=' + page, '/?find=' + kw]) {\n      try {\n        const p = parseBooksPage(await fetchPage(path), page);\n        if (p.items.length) return p;\n      } catch (e) { if (e && e.code === 'E_CF_REQUIRED') throw e; }\n    }\n    throw host.error('E_PARSE', '春书阁搜索暂不支持，请在全部书目里翻页找书');\n  },\n\n  async detail({ id }) {\n    const html = await fetchDetailHtml(id);\n    const d = parseDetail(html, id);\n    const chapters = parseChapters(html);\n    d.chapterCount = chapters.length || undefined;\n    return d;\n  },\n\n  async chapters({ id, page = 1 }) {\n    const html = await fetchDetailHtml(id);\n    const all = parseChapters(html);\n    if (!all.length) {\n      return { chapters: [{ id: JSON.stringify({ t: '去原站读正文', u: BASE + '/book/' + String(id) }),\n        title: '去原站读正文', index: 0 }], hasMore: false };\n    }\n    const per = 200, start = (page - 1) * per;\n    return { chapters: all.slice(start, start + per), hasMore: start + per < all.length,\n      nextCursor: start + per < all.length ? String(page + 1) : undefined };\n  },\n\n  async content({ chapterId }) {\n    let c = {};\n    try { c = JSON.parse(String(chapterId || '{}')); } catch (e) { c = {}; }\n    const title = clean(c.t) || '章节';\n    const url = String(c.u || '');\n    if (!url) throw host.error('E_NOT_FOUND', '这一章没有原站链接');\n    return { title, paragraphs: [\n      { index: 0, text: '春书阁只收书目和目录，正文在收录原站。' },\n      { index: 1, text: '原站链接：' + url }\n    ] };\n  }\n};\n"
+ }
+}

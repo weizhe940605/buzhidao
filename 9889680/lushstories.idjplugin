@@ -1,0 +1,49 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.lushstories",
+  "name": "Lush Stories",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "novel",
+  "adult": true,
+  "language": [
+   "en"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "lushstories.com",
+    "*.lushstories.com"
+   ],
+   "media": [],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "chapters",
+   "content"
+  ],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/lushstories.idjplugin"
+  },
+  "integrity": {
+   "algorithm": "sha256",
+   "files": {
+    "main.js": "sha256-hrWKTD3rygvT8qlCoAU2Ifro5HOPvep08RovtC/q2nk="
+   }
+  }
+ },
+ "files": {
+  "main.js": "// Lush Stories (lushstories.com) · i短剧小说插件\nconst BASE='https://www.lushstories.com';\nconst UA='Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';\nconst BAD=/\\b(underage|under-age|minors?|child|children|kids?|pre-?teen|loli|shota|pedoph\\w*|schoolgirl|schoolboy|young (?:girl|boy)|teens?|teenage\\w*|rape|raped|raping|non-?consensual|noncon|forced sex|reluctan\\w*|coerc\\w*|blackmail\\w*|mind control|hypnosis|drugged|slavery)\\b/i;\nconst EXCLUDE={audio:1,'erotic-poems':1,'love-poems':1,teen:1,reluctance:1,'mind-control':1,create:1};\nconst CATS=[['anal','Anal'],['bdsm','BDSM'],['bisexual','Bisexual'],['cheating','Cheating'],['college-sex','College Sex'],['cross-dressing','Cross-dressing'],['cuckold','Cuckold'],['exhibitionism','Exhibitionism'],['facesitting','Facesitting'],['fantasy-sci-fi','Fantasy & Sci-Fi'],['femdom','Femdom'],['fetish','Fetish'],['first-time','First Time'],['flash-erotica','Flash Erotica'],['gay-male','Gay Male'],['group-sex','Group Sex'],['hardcore','Hardcore'],['historical','Historical'],['horror','Horror'],['humor','Humor'],['interracial','Interracial'],['lesbian','Lesbian'],['love-stories','Love Stories'],['masturbation','Masturbation'],['mature','Mature'],['medical','Medical'],['microfiction','Microfiction'],['milf','MILF'],['money','Money'],['monster-sex','Monster Sex'],['novels','Novels'],['occupations','Occupations'],['office-sex','Office Sex'],['oral-sex','Oral Sex'],['outdoor','Outdoor'],['quickie-sex','Quickie Sex'],['seduction','Seduction'],['spanking','Spanking'],['steampunk','Steampunk'],['straight-sex','Straight Sex'],['strap-on-sex','Strap-On Sex'],['supernatural','Supernatural'],['swingers','Swingers'],['taboo','Taboo'],['threesomes','Threesomes'],['toys','Toys'],['trans','Trans'],['true','True'],['uniform','Uniform'],['voyeur','Voyeur'],['watersports','Watersports'],['wife-lovers','Wife Lovers']];\nconst CATEGORIES=[{id:'recommended',name:'推荐',group:'书目',isRank:true},{id:'latest',name:'最新',group:'书目',isRank:true},\n {id:'editors-picks',name:\"Editors' Pick\",group:'排行',isRank:true},{id:'famous',name:'Famous',group:'排行',isRank:true},{id:'legendary',name:'Legendary',group:'排行',isRank:true}]\n .concat(CATS.map(c=>({id:c[0],name:c[1],group:'分类'})));\nfunction clean(t){return String(t==null?'':t).replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ').replace(/<[^>]+>/g,' ')\n .replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;|&apos;|&rsquo;/g,\"'\")\n .replace(/&ldquo;|&rdquo;/g,'\"').replace(/&hellip;/g,'...').replace(/&#x([0-9a-f]+);/gi,(m,n)=>String.fromCharCode(parseInt(n,16)))\n .replace(/&#(\\d+);/g,(m,n)=>String.fromCharCode(+n)).replace(/\\s+/g,' ').trim();}\nfunction badText(){for(let i=0;i<arguments.length;i++){if(BAD.test(String(arguments[i]||'')))return true;}return false;}\nasync function fetchPage(path){\n const res=await host.http.request({url:BASE+path,method:'GET',timeout:20000,cloudflare:'auto',headers:{Referer:BASE+'/stories','User-Agent':UA,Accept:'text/html'}});\n if(res.status===403)throw host.error('E_CF_REQUIRED',BASE+'/stories');\n if(res.status===404)throw host.error('E_NOT_FOUND','这一篇不存在');\n if(res.status!==200)throw host.error('E_NETWORK','Lush Stories HTTP '+res.status);\n return String(res.body||'');\n}\nfunction parseList(html,page){\n const items=[],seen={};\n const blocks=html.split(/<article\\b/i).slice(1);\n for(const b of blocks){\n  const tm=b.match(/<a[^>]*href=\"\\/stories\\/([a-z0-9-]+)\\/([a-z0-9-]{1,240})\"[^>]*title=\"([^\"]*)\"[^>]*class=\"[^\"]*font-bold/i)\n        ||b.match(/<a[^>]*class=\"[^\"]*font-bold[^\"]*\"[^>]*href=\"\\/stories\\/([a-z0-9-]+)\\/([a-z0-9-]{1,240})\"[^>]*>([\\s\\S]*?)<\\/a>/i);\n  if(!tm)continue;\n  const cat=tm[1],id=cat+'/'+tm[2];\n  if(EXCLUDE[cat]||seen[id])continue;\n  const title=clean(tm[3]).slice(0,120);\n  if(!title)continue;\n  const tags=[];let gm;const tagRe=/href=\"\\/stories\\?tag=[^\"]*\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\n  while((gm=tagRe.exec(b))!==null&&tags.length<8){const t=clean(gm[1]).replace(/^#/,'');if(t&&tags.indexOf(t)<0)tags.push(t);}\n  if(badText(title,tags.join(' ')))continue;\n  seen[id]=1;\n  const author=clean((b.match(/href=\"\\/profile\\/[^\"]*\"[^>]*aria-label=\"([^\"]*)\"/i)||b.match(/href=\"\\/profile\\/[^\"]*\"[^>]*class=\"font-semibold[^\"]*\"[^>]*>([\\s\\S]*?)<\\/a>/i)||[])[1]||'').slice(0,40);\n  const desc=clean((b.match(/<em[^>]*>([\\s\\S]*?)<\\/em>/i)||[])[1]||'').slice(0,300);\n  const it={id,title,author,desc};\n  if(tags.length)it.tags=tags;\n  items.push(it);\n  if(items.length>=30)break;\n }\n const hasMore=new RegExp('page='+(page+1)+'(?=[\"&])').test(html)||items.length>=15;\n return {items,page,hasMore};\n}\nfunction idOf(id){\n const s=String(id||'');\n if(!/^[a-z0-9-]+\\/[a-z0-9-]{1,240}$/.test(s)||EXCLUDE[s.split('/')[0]])throw host.error('E_NOT_FOUND','这一篇不存在');\n return s;\n}\nasync function storyHtml(id){return fetchPage('/stories/'+idOf(id));}\nfunction storyTitle(html){return clean((html.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i)||[])[1]||'');}\nexport default {\n async home(){\n  const p=parseList(await fetchPage('/stories/recommended'),1);\n  if(!p.items.length)throw host.error('E_PARSE','Lush Stories 列表没有解析到书');\n  return {categories:CATEGORIES,items:p.items,hasMore:p.hasMore};\n },\n async category({id,page=1}){\n  page=Math.max(1,page||1);\n  const q=page>1?'?page='+page:'';\n  if(id==='latest')return parseList(await fetchPage('/stories'+q),page);\n  if(!/^[a-z0-9-]{1,80}$/.test(String(id||''))||EXCLUDE[id])throw host.error('E_NOT_FOUND','分类不存在');\n  if(!CATEGORIES.some(c=>c.id===id))throw host.error('E_NOT_FOUND','分类不存在');\n  return parseList(await fetchPage('/stories/'+id+q),page);\n },\n async search({keyword,page=1}){\n  const kw=String(keyword||'').trim();page=Math.max(1,page||1);\n  if(!kw)return {items:[],page,hasMore:false};\n  return parseList(await fetchPage('/stories?keywords='+encodeURIComponent(kw)+'&sort=relevance'+(page>1?'&page='+page:'')),page);\n },\n async detail({id}){\n  const sid=idOf(id),html=await storyHtml(sid);\n  const title=storyTitle(html);\n  if(!title||badText(title))throw host.error('E_NOT_FOUND','这一篇不存在');\n  const author=clean((html.match(/href=\"\\/profile\\/[^\"]*\"[^>]*aria-label=\"([^\"]*)\"/i)||[])[1]||'').slice(0,40);\n  let desc=clean((html.match(/<meta[^>]*name=\"description\"[^>]*content=\"([^\"]*)\"/i)||[])[1]||'');\n  desc=desc.replace(/\\s*Read this [\\d,]+-word .*? on Lush Stories\\.?$/i,'').slice(0,600);\n  const tags=[];let gm;const tagRe=/href=\"\\/stories\\?tag=[^\"]*\"[^>]*>([\\s\\S]*?)<\\/a>/gi;\n  while((gm=tagRe.exec(html))!==null&&tags.length<12){const t=clean(gm[1]).replace(/^#/,'');if(t&&tags.indexOf(t)<0)tags.push(t);}\n  return {id:sid,title:title.slice(0,120),author,desc,tags,chapterCount:1,status:'已完结'};\n },\n async chapters({id}){\n  return {chapters:[{id:idOf(id),title:'全文',index:0}],hasMore:false};\n },\n async content({chapterId}){\n  const html=await storyHtml(chapterId);\n  const title=storyTitle(html)||'全文';\n  if(badText(title))throw host.error('E_NOT_FOUND','这一篇不存在');\n  const start=html.indexOf('id=\"story-body\"');\n  if(start<0)throw host.error('E_PARSE','这一篇没有解析到正文');\n  let seg=html.slice(start);\n  const firstP=seg.indexOf('<p>');\n  if(firstP>0)seg=seg.slice(firstP);\n  const end=seg.search(/vipcams\\.lushstories|LushAdvert|window\\.__NUXT__/i);\n  if(end>0)seg=seg.slice(0,end).replace(/<[^>]*$/,'');\n  const paras=seg.replace(/<script[\\s\\S]*?<\\/script>/gi,' ').replace(/<style[\\s\\S]*?<\\/style>/gi,' ')\n   .split(/<\\/p>|<br\\s*\\/?>/i).map(clean).filter(t=>t.length>1&&t[0]!=='<').slice(0,3000);\n  if(!paras.length||paras.join('').length<20)throw host.error('E_PARSE','这一篇没有解析到正文');\n  return {title,paragraphs:paras.map((text,index)=>({index,text}))};\n }\n};\n"
+ }
+}

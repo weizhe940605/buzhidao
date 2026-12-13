@@ -1,0 +1,15 @@
+{
+  "name": "ASMR源合集",
+  "plugins": [
+    {
+      "id": "com.idj.asmrhoney",
+      "name": "ASMRHoney",
+      "manifest": "asmrhoney.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    }
+  ],
+  "cms": []
+}

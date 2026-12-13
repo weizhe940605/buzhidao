@@ -1,0 +1,52 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.jasmr",
+  "name": "JASMR",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "music",
+  "adult": true,
+  "language": [
+   "ja"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "jasmr.net",
+    "*.jasmr.net"
+   ],
+   "media": [
+    "jasmr.net",
+    "*.jasmr.net"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "search",
+   "charts",
+   "playlists",
+   "playlistDetail",
+   "daily",
+   "play"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/jasmr.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-P1cqo6cbkHJTSPqBGEnaUF6H9pCPkk+j8w6sWg6dMeo="
+   }
+  }
+ },
+ "files": {
+  "main.js": "// JASMR · iDuanJu idj1 music plugin\nconst SITE = 'https://www.jasmr.net';\nconst UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';\nconst HDR = { 'Referer': SITE + '/', 'User-Agent': UA };\nconst SORTS = [\n  { id: 'popular', name: '热门', sort: 'viewsDescending' },\n  { id: 'new', name: '最新', sort: 'dateDescending' },\n  { id: 'likes', name: '点赞', sort: 'likesDescending' }\n];\nfunction pageNum(p) { const n = Number(p); return Number.isFinite(n) && n > 0 ? Math.floor(n) : 1; }\nfunction durSec(s) {\n  if (typeof s === 'number') return Math.floor(s);\n  const p = String(s || '').trim().split(':').map(Number);\n  if (!p.length || p.some(x => !Number.isFinite(x))) return 0;\n  return p.reduce((a, x) => a * 60 + x, 0);\n}\nfunction absUrl(raw) {\n  const u = String(raw || '').trim();\n  if (!u) return '';\n  if (u.indexOf('//') === 0) return 'https:' + u;\n  if (/^https:\\/\\//i.test(u)) return u;\n  if (/^http:\\/\\//i.test(u)) return 'https://' + u.slice(7);\n  return SITE + (u.charAt(0) === '/' ? u : '/' + u);\n}\nfunction siteUrl(raw) {\n  const u = absUrl(raw);\n  const m = /^https:\\/\\/([^\\/]+)\\//i.exec(u);\n  if (!m) return '';\n  const h = m[1].toLowerCase();\n  return (h === 'jasmr.net' || h.endsWith('.jasmr.net')) ? u : '';\n}\nfunction titleOf(v) {\n  if (typeof v === 'string') return v;\n  if (!v || typeof v !== 'object') return '';\n  return v.chinese || v.japanese || v.english || v.korean || v.spanish || '';\n}\nfunction circleOf(v) {\n  let c = v && v.circle;\n  if (typeof c === 'string') { try { c = JSON.parse(c); } catch (e) { return ''; } }\n  if (!c || typeof c !== 'object') return '';\n  return String(c.kana || c.romaji || '');\n}\nfunction validId(v) {\n  const id = String(v || '').toUpperCase();\n  if (!/^(?:RJ|BJ)[0-9]{5,12}$/.test(id)) throw host.error('E_NOT_FOUND', '内容不存在');\n  return id;\n}\nasync function getJson(path) {\n  const res = await host.http.request({ url: SITE + path, headers: Object.assign({ 'Accept': 'application/json' }, HDR), timeout: 25000 });\n  if (res.status === 401 || res.status === 403) throw host.error('E_LOGIN_REQUIRED', '需要登录');\n  if (res.status === 404) throw host.error('E_NOT_FOUND', '内容不存在');\n  if (res.status < 200 || res.status >= 300) throw host.error('E_HTTP', 'HTTP ' + res.status);\n  try { return JSON.parse(String(res.body || '')); } catch (e) { throw host.error('E_PARSE', '数据解析失败'); }\n}\nfunction item(v, album) {\n  const id = validId(v && v.rjCode);\n  const title = titleOf(v.title) || id;\n  return { id, title, artist: circleOf(v) || 'JASMR', album: album || id,\n    cover: siteUrl(v.image || v.thumbnail || ''), coverHeaders: HDR, headers: HDR, duration: durSec(v.duration) };\n}\nasync function listing(sort, page, limit, keyword, album) {\n  const p = pageNum(page), lim = Math.max(1, Math.min(Number(limit) || 24, 24));\n  let path = '/api/v1/search?page=' + p + '&limit=' + lim +\n    '&r18=true&r15=true&all=true&type=video&date=alltime&min=0&max=6000&tracks=false&exclude=&sort=' + encodeURIComponent(sort);\n  if (keyword) path += '&search=' + encodeURIComponent(keyword);\n  const data = await getJson(path);\n  const results = Array.isArray(data && data.results) ? data.results : [];\n  const items = [];\n  for (const v of results) { try { items.push(item(v, album)); } catch (e) { /* skip bad row */ } }\n  const total = Number(data && data.totalCount) || 0;\n  return { items, page: p, hasMore: total ? p * lim < total : items.length >= lim };\n}\nasync function work(value) {\n  const id = validId(value);\n  const v = await getJson('/api/v1/videos?code=' + encodeURIComponent(id));\n  if (!v || String(v.rjCode || '').toUpperCase() !== id) throw host.error('E_PARSE', '详情不存在');\n  return v;\n}\nexport default {\n  async search({ keyword, page, limit }) {\n    const q = String(keyword || '').trim();\n    if (!q) return { items: [], page: 1, hasMore: false };\n    return listing('relevanceDescending', page, limit || 24, q, '搜索');\n  },\n  async charts({ limit }) {\n    const lim = Math.max(1, Math.min(Number(limit) || 10, SORTS.length));\n    const out = [];\n    for (const s of SORTS.slice(0, lim)) {\n      let tracks = [];\n      try { tracks = (await listing(s.sort, 1, 20, '', s.name)).items; } catch (e) { tracks = []; }\n      out.push({ id: s.id, name: s.name, subtitle: 'JASMR', cover: tracks.length ? tracks[0].cover : '', tracks });\n    }\n    return { items: out };\n  },\n  async playlists({ limit }) {\n    const lim = Number(limit) || 12;\n    return { personalized: false, items: SORTS.slice(0, lim).map(s => ({ id: s.id, name: s.name, subtitle: 'JASMR', cover: '', trackCount: 0, tracks: [] })) };\n  },\n  async playlistDetail({ id }) {\n    const s = SORTS.find(x => x.id === String(id || ''));\n    if (s) return { tracks: (await listing(s.sort, 1, 24, '', s.name)).items };\n    return { tracks: [item(await work(id))] };\n  },\n  async daily({ limit }) {\n    const r = await listing('viewsDescending', 1, limit || 30, '', '热门');\n    return { personalized: false, items: r.items };\n  },\n  async play({ id }) {\n    const v = await work(id);\n    if (v.earlyAccessLocked === true) throw host.error('E_LOGIN_REQUIRED', '需要登录');\n    const url = siteUrl(v.source || '');\n    if (!url) throw host.error('E_NOT_FOUND', '没有找到播放源');\n    const ext = (url.split('?')[0].split('.').pop() || '').toLowerCase();\n    if (['mp3', 'm4a', 'wav', 'flac', 'ogg', 'opus', 'mp4', 'm3u8'].indexOf(ext) < 0) throw host.error('E_PARSE', '媒体格式不支持');\n    return { url, headers: HDR, quality: ext.toUpperCase(), streams: [{ name: ext.toUpperCase(), url, format: ext === 'm3u8' ? 'hls' : ext, headers: HDR }] };\n  },\n  async home() {\n    const r = await listing('viewsDescending', 1, 24, '', '热门');\n    return { categories: SORTS.map(s => ({ id: s.id, name: s.name, group: '排行', isRank: true })), items: r.items, hasMore: r.hasMore };\n  },\n  async detail({ id }) {\n    const v = await work(id);\n    const t = item(v);\n    const desc = typeof v.description === 'string' ? v.description : titleOf(v.description);\n    return { title: t.title, cover: t.cover, coverHeaders: HDR, description: String(desc || '').slice(0, 600),\n      actors: t.artist && t.artist !== 'JASMR' ? [t.artist] : [], tags: [],\n      lines: [{ name: 'JASMR', episodes: [{ id: t.id, name: t.title }] }] };\n  }\n};\n"
+ }
+}

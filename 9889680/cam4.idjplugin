@@ -1,0 +1,52 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.cam4",
+  "name": "CAM4",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "live",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "cam4.com",
+    "*.cam4.com"
+   ],
+   "media": [
+    "cam4.com",
+    "*.cam4.com",
+    "*.xcdnpro.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/cam4.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-ncued90XPe4XTRPHVqFjLhrkTsCdARc0CxG68DPN7O4="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','強暴','迷奸','迷姦','偷拍','下药','下藥','未滿18','未满18'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unesc(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction clean(s){return unesc(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nfunction absUrl(v,base){let s=unesc(String(v||'')).trim();if(!s||s.indexOf('data:')===0)return'';if(s.indexOf('//')===0)s='https:'+s;else if(s.indexOf('http://')===0)s='https://'+s.slice(7);else if(s.indexOf('https://')!==0)s=String(base||'').replace(/\\/+$/,'')+'/'+s.replace(/^\\/+/,'');return s;}\nasync function req(url,opt){\n  opt=opt||{};\n  const headers=Object.assign({'User-Agent':UA,'Accept-Language':'zh-CN,zh;q=0.9,en;q=0.8'},opt.headers||{});\n  if(opt.referer)headers['Referer']=opt.referer;\n  const o={url:url,method:opt.method||'GET',timeout:opt.timeout||25000,cloudflare:'auto',headers:headers};\n  if(opt.body!==undefined){o.body=opt.body;o.bodyType=opt.bodyType||'text';}\n  const r=await host.http.request(o);\n  return {status:r.status,url:r.url||url,body:r.body==null?'':String(r.body)};\n}\nasync function reqJson(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE','接口返回非 JSON');}\n}\nasync function reqText(url,opt){\n  const r=await req(url,opt);\n  if(r.status<200||r.status>=300)throw host.error('E_HTTP','HTTP '+r.status+(r.status===403?'（可能被拦截，请重试或切换网络/代理）':''));\n  return r;\n}\nfunction attr(tag,name){const m=String(tag||'').match(new RegExp('\\\\b'+name+'=\"([^\"]*)\"','i'))||String(tag||'').match(new RegExp(\"\\\\b\"+name+\"='([^']*)'\",'i'));return m?unesc(m[1]):'';}\nfunction metaProp(h,prop){const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'))||h.match(new RegExp('name=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*name=\"'+prop+'\"','i'));return m?clean(m[1]):'';}\n// CAM4 — 公开直播间（GraphQL 列表 + streamInfo 取 HLS）\nconst SITE='https://www.cam4.com';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[\n  {id:'female',name:'女主播',group:'直播'},\n  {id:'male',name:'男主播',group:'直播'},\n  {id:'couple',name:'情侣',group:'直播'},\n  {id:'transgender',name:'跨性别',group:'直播'},\n];\nconst QUERY='query getTrendingCamsData($input: BroadcastsInput) { broadcasts(input: $input) {total items {id username showType viewers preview {src poster}}} }';\nasync function listCat(gender,page){\n  if(!CATS.some(function(c){return c.id===gender;}))gender='female';\n  const data=await reqJson(SITE+'/graph',{method:'POST',referer:SITE+'/'+gender,timeout:30000,\n    headers:{'Content-Type':'application/json','Origin':SITE},\n    body:JSON.stringify({query:QUERY,variables:{input:{cursor:{first:24,offset:(page-1)*24},filters:[],gender:gender,orderBy:'trending'}}})});\n  const bc=data&&data.data&&data.data.broadcasts;\n  if(!bc||!Array.isArray(bc.items))throw host.error('E_PARSE','CAM4 直播数据无效');\n  const items=[];\n  bc.items.forEach(function(row){\n    const id=String(row.username||'');\n    if(!/^[A-Za-z0-9_]{1,80}$/.test(id)||row.showType!=='PUBLIC_SHOW'||!safeTitle(id))return;\n    const viewers=Number(row.viewers)||0;\n    items.push({id:id,title:id,cover:absUrl(row.preview&&row.preview.poster,SITE),coverHeaders:COVER_HDR,\n      remarks:(viewers?viewers+' 观看 · ':'')+'直播中',orientation:'landscape'});\n  });\n  return {items:items,page:page,hasMore:page*24<Number(bc.total||0)};\n}\nfunction validId(raw){\n  const id=String(raw||'').split('|')[0];\n  if(!/^[A-Za-z0-9_]{1,80}$/.test(id))throw host.error('E_NOT_FOUND','直播间不存在');\n  return id;\n}\nasync function streamUrl(id){\n  const d=await reqJson(SITE+'/rest/v1.0/profile/'+encodeURIComponent(id)+'/streamInfo',{referer:SITE+'/'+id,timeout:30000});\n  const url=absUrl(d&&(d.cdnURL||d.edgeURL),SITE);\n  if(!url||url.indexOf('https://')!==0)throw host.error('E_NOT_FOUND','直播间暂无可用播放地址（可能已下线）');\n  return url;\n}\nexport default {\n  async home(){\n    const r=await listCat('female',1);\n    return {categories:CATS.map(function(c){return{id:c.id,name:c.name,group:c.group};}),items:r.items,hasMore:r.hasMore};\n  },\n  async category(arg){return listCat(String((arg&&arg.id)||'female'),pageNum(arg&&arg.page));},\n  async search(arg){\n    const q=String((arg&&arg.keyword)||'').trim().toLowerCase();\n    const page=pageNum(arg&&arg.page);\n    if(!q)return{items:[],page:page,hasMore:false};\n    if(/^[A-Za-z0-9_]{1,80}$/.test(q)){\n      try{await streamUrl(q);return{items:[{id:q,title:q,cover:'',coverHeaders:COVER_HDR,remarks:'直播中',orientation:'landscape'}],page:1,hasMore:false};}catch(e){}\n    }\n    const r=await listCat('female',page);\n    return {items:r.items.filter(function(it){return it.title.toLowerCase().indexOf(q)>=0;}),page:page,hasMore:r.hasMore};\n  },\n  async detail(arg){\n    const id=validId(arg&&arg.id);\n    await streamUrl(id);\n    return {title:id,cover:'',coverHeaders:COVER_HDR,description:'',desc:'',actors:[id],tags:[],\n      lines:[{name:'直播',episodes:[{id:id,name:'直播'}]}]};\n  },\n  async play(arg){\n    const id=validId((arg&&arg.episodeId)||(arg&&arg.id));\n    const url=await streamUrl(id);\n    return {streams:[{name:'直播',url:url,format:'hls',headers:{'Referer':SITE+'/','User-Agent':UA}}]};\n  }\n};\n"
+ }
+}

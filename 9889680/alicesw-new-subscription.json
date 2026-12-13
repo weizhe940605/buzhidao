@@ -1,0 +1,51 @@
+{
+  "name": "爱丽丝书屋",
+  "plugins": [
+    {
+      "id": "com.idj.alicesw.new",
+      "name": "爱丽丝书屋",
+      "manifest": "alicesw-new.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "local.minis.idj.banshanren.preview",
+      "name": "搬山人小说",
+      "manifest": "banshanren.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.3",
+      "description": ""
+    },
+    {
+      "id": "com.idj.canovel",
+      "name": "CA情色小说",
+      "manifest": "canovel.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.book18",
+      "name": "色文网",
+      "manifest": "book18.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.cool18",
+      "name": "禁忌书屋",
+      "manifest": "cool18.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    }
+  ],
+  "cms": []
+}

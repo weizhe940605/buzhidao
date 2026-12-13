@@ -1,0 +1,62 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.123av",
+    "name": "123AV",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "video",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "123av.com",
+        "*.123av.com",
+        "icdn.123av.me",
+        "*.123av.me",
+        "sadie-shop.site",
+        "*.sadie-shop.site",
+        "*.truefreespirit.site",
+        "*.grayson-store.site"
+      ],
+      "media": [
+        "icdn.123av.me",
+        "*.123av.me",
+        "123av.com",
+        "*.123av.com",
+        "*.truefreespirit.site",
+        "*.grayson-store.site"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play",
+      "filterPanel"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/123av.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-hr6t0WVjcE2FuKWuWjK6ZPyr2L4rs746EhvfwlLUKxk="
+      }
+    }
+  },
+  "files": {
+    "main.js": "const SITE='https://123av.com';\nconst UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';\nconst HDR={'Referer':SITE+'/en','User-Agent':UA,'Accept-Language':'en-US,en;q=0.9'};\nconst COVER_HEADERS={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[\n {id:'new',name:'最新发布',group:'推荐',path:'/en/new'},\n {id:'recent',name:'最近添加',group:'推荐',path:'/en/recent'},\n {id:'hot',name:'热门',group:'排行',path:'/en/hot',isRank:true},\n {id:'today',name:'今日热门',group:'排行',path:'/en/all?sort=today',isRank:true},\n {id:'week',name:'本周热门',group:'排行',path:'/en/all?sort=week',isRank:true},\n {id:'month',name:'本月热门',group:'排行',path:'/en/all?sort=month',isRank:true},\n {id:'censored',name:'有码',group:'分类',path:'/en/censored'},\n {id:'uncensored',name:'无码',group:'分类',path:'/en/uncensored'},\n {id:'uncensored-leaked',name:'无码流出',group:'分类',path:'/en/uncensored-leaked'}\n].concat([\n ['creampie','内射'],['big-tits','巨乳'],['married-womanhousewife','人妻'],['amateur','素人'],\n ['beautiful-girl','美女'],['slender','苗条'],['squirting','潮吹'],['paizuri','乳交'],\n ['cowgirl','骑乘'],['facial','颜射'],['uniform','制服'],['ol','OL'],\n ['debut-work','出道作'],['idolcelebrity','偶像'],['massage-reflex','按摩'],['pantyhosetights','丝袜']\n].map(function(g){return {id:'genre:'+g[0],name:g[1],group:'类型',path:'/en/genres/'+g[0]};}));\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nasync function get(path,headers){\n  const url=/^https?:\\/\\//i.test(path)?path:SITE+path;\n  const res=await host.http.request({url:url,headers:headers||HDR,timeout:20000});\n  if(res.status<200||res.status>=300) throw host.error('E_HTTP','HTTP '+res.status);\n  return res.body||'';\n}\nfunction parseList(h){\n  const items=[];const seen={};\n  function push(id,title,cover,remarks){\n    if(!id||seen[id])return;seen[id]=1;\n    items.push({id:id,title:cleanText(title)||id.toUpperCase(),cover:unescapeHtml(cover||''),coverHeaders:COVER_HEADERS,remarks:cleanText(remarks||'')});\n  }\n  let m;\n  const cardRe=/<a class=\"card__cover\" href=\"\\/en\\/v\\/([^\"]+)\">\\s*<img class=\"card__img\" src=\"([^\"]+)\"[^>]*>[\\s\\S]*?<span class=\"card__dur\">([^<]*)<\\/span>[\\s\\S]*?<h3 class=\"card__title\"><a class=\"card__link\" href=\"\\/en\\/v\\/[^\"]+\">([\\s\\S]*?)<\\/a><\\/h3>/g;\n  while((m=cardRe.exec(h))!==null) push(m[1],m[4],m[2],m[3]);\n  const featRe=/<img class=\"featured__img\" src=\"([^\"]+)\"[^>]*>[\\s\\S]*?<span class=\"featured__dur\">([^<]*)<\\/span>[\\s\\S]*?<a class=\"card__link featured__link\" href=\"\\/en\\/v\\/([^\"]+)\"[^>]*>\\s*<h2 class=\"featured__title\">([\\s\\S]*?)<\\/h2>/g;\n  const feat=[];\n  while((m=featRe.exec(h))!==null) feat.push(m);\n  // 首页精选放前面（卡片区已有同片时用卡片的完整标题）\n  const byId={};items.forEach(function(it){byId[it.id]=it;});\n  const ordered=[];\n  feat.forEach(function(f){\n    if(byId[f[3]]){ordered.push(byId[f[3]]);delete byId[f[3]];}\n    else ordered.push({id:f[3],title:cleanText(f[4])||f[3].toUpperCase(),cover:unescapeHtml(f[1]),coverHeaders:COVER_HEADERS,remarks:cleanText(f[2])});\n  });\n  items.forEach(function(it){if(byId[it.id])ordered.push(it);});\n  return ordered;\n}\nfunction hasNext(h,page){return h.indexOf('page='+(page+1))>=0;}\nfunction pageUrl(path,page){\n  if(page<=1)return path;\n  return path+(path.indexOf('?')>=0?'&':'?')+'page='+page;\n}\nfunction parseEpisodes(h){\n  const m=h.match(/player\\(JSON\\.parse\\('([\\s\\S]*?)'\\)/);\n  if(!m)return [];\n  let raw=m[1].replace(/\\\\u0022/g,'\"').replace(/\\\\u0027/g,\"'\").replace(/\\\\\\//g,'/').replace(/\\\\\\\\/g,'\\\\');\n  try{\n    const eps=JSON.parse(raw);\n    return (Array.isArray(eps)?eps:[]).filter(function(e){return e&&e.url;}).map(function(e,i){\n      return {id:String(e.url),name:String(e.name||(i+1))};\n    });\n  }catch(e){return [];}\n}\nfunction chips(h,kind){\n  const out=[];const seen={};const re=new RegExp('href=\"/en/'+kind+'/[^\"]+\"[^>]*>([\\\\s\\\\S]*?)</a>','g');let m;\n  while((m=re.exec(h))!==null){const t=cleanText(m[1]);if(t&&!seen[t]){seen[t]=1;out.push(t);}}\n  return out;\n}\nexport default {\n  async home(){\n    const h=await get('/en');\n    const items=parseList(h);\n    return {categories:CATS.map(function(c){return {id:c.id,name:c.name,group:c.group,isRank:!!c.isRank};}),items:items,hasMore:items.length>0};\n  },\n  async filterPanel(){\n    return {rows:[{type:'category',name:'分类',selectType:'single',items:CATS.map(function(c){return {id:c.id,name:c.name};})}]};\n  },\n  async category({id,page,filters}){\n    const p=pageNum(page);let cid=id;\n    if(id==='__filter'){const f=Array.isArray(filters)?filters:[];cid=f[0]||'new';}\n    const cat=CATS.find(function(c){return c.id===cid;})||CATS[0];\n    const h=await get(pageUrl(cat.path,p));\n    return {items:parseList(h),page:p,hasMore:hasNext(h,p)};\n  },\n  async search({keyword,page}){\n    const p=pageNum(page);const q=String(keyword||'').trim();\n    if(!q)return {items:[],page:p,hasMore:false};\n    const h=await get('/en/search?keyword='+encodeURIComponent(q)+(p>1?'&page='+p:''));\n    return {items:parseList(h),page:p,hasMore:hasNext(h,p)};\n  },\n  async detail({id}){\n    const code=String(id||'').replace(/^.*\\/en\\/v\\//,'').replace(/[/?#].*$/,'');\n    const h=await get('/en/v/'+encodeURIComponent(code));\n    const tm=h.match(/<h1 class=\"watch__title\">([\\s\\S]*?)<\\/h1>/);\n    const title=tm?cleanText(tm[1]):code.toUpperCase();\n    const cm=h.match(/class=\"player\"[^>]*style=\"background-image:url\\('([^']+)'\\)\"/);\n    const episodes=parseEpisodes(h);\n    if(!episodes.length)throw host.error('E_PARSE','没有找到播放源');\n    const infoM=h.match(/<dl class=\"watch__info\">([\\s\\S]*?)<\\/dl>/);\n    const info=infoM?infoM[1]:'';\n    const tags=chips(info,'genres').concat(chips(info,'tags')).slice(0,16);\n    return {title:title,cover:cm?unescapeHtml(cm[1]):'',coverHeaders:COVER_HEADERS,\n      description:'',actors:chips(info,'actresses').slice(0,12),tags:tags,\n      lines:[{name:'123AV',episodes:episodes}]};\n  },\n  async play({episodeId,id}){\n    let embed=String(episodeId||'');\n    if(!/^https?:\\/\\//i.test(embed)){\n      // episodeId 不是 embed 地址时按番号取详情\n      const code=String(id||embed||'').replace(/^.*\\/en\\/v\\//,'').replace(/[/?#].*$/,'');\n      const h=await get('/en/v/'+encodeURIComponent(code));\n      const eps=parseEpisodes(h);\n      if(!eps.length)throw host.error('E_PARSE','没有找到播放源');\n      embed=eps[0].id;\n    }\n    const em=embed.match(/^(https?:\\/\\/[^/]+)\\/e\\/([A-Za-z0-9_-]+)/);\n    if(!em)throw host.error('E_PARSE','播放地址解析失败');\n    const origin=em[1];\n    const res=await host.http.request({url:origin+'/stream?id='+encodeURIComponent(em[2]),\n      headers:{'Referer':embed,'User-Agent':UA,'Accept':'application/json'},timeout:20000});\n    if(res.status<200||res.status>=300)throw host.error('E_HTTP','HTTP '+res.status);\n    let stream='';\n    try{stream=(JSON.parse(res.body||'').media||{}).stream||'';}catch(e){}\n    if(!stream)throw host.error('E_PARSE','没有找到播放源');\n    const headers={'Referer':origin+'/','Origin':origin,'User-Agent':UA};\n    // 流域名为轮换的 *.site，子域名前缀是分片、根域名可互换；\n    // 改写到固定根域名以命中插件域名白名单，原始地址作最后兜底。\n    const sm=stream.match(/^https:\\/\\/([a-z0-9-]+)\\.[a-z0-9-]+\\.site(\\/.*)$/i);\n    if(sm){\n      const primary='https://'+sm[1]+'.truefreespirit.site'+sm[2];\n      const backup='https://'+sm[1]+'.grayson-store.site'+sm[2];\n      try{\n        const chk=await host.http.request({url:primary,headers:headers,timeout:20000});\n        if(chk.status>=200&&chk.status<300&&String(chk.body||'').indexOf('#EXTM3U')>=0){\n          return {streams:[\n            {name:'自动 · HLS',url:primary,format:'hls',headers:headers},\n            {name:'备用 · HLS',url:backup,format:'hls',headers:headers}]};\n        }\n      }catch(e){}\n    }\n    return {streams:[{name:'自动 · HLS',url:stream,format:'hls',headers:headers}]};\n  }\n};\n"
+  }
+}

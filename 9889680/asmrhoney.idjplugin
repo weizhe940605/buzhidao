@@ -1,0 +1,52 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.asmrhoney",
+  "name": "ASMRHoney",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "asmrhoney.com",
+    "*.asmrhoney.com"
+   ],
+   "media": [
+    "asmrhoney.com",
+    "*.asmrhoney.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play",
+   "filterPanel"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/asmrhoney.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-AUgVjdgFwKDDZRmuHMfSIF5ghoSfc0Kwytff3nPaxLw="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const SITE='https://asmrhoney.com';\nconst UA='Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';\nconst HDR={'Referer':SITE+'/','User-Agent':UA};\nconst TAGS={sfw:'助眠向',nsfw:'18+',ear_licking:'舔耳',mouth_sounds:'口腔音',trigger_sounds:'触发音',roleplay:'角色扮演',pantyhose:'丝袜',sexy:'情趣',scratching:'摩擦',whisper:'耳语',wet:'湿润',vision:'视觉触发',eareating:'吃耳朵',tongue:'舌头',feet:'足',tonguevibrating:'弹舌',kiss:'亲吻',vtuber:'vtuber',tapping:'轻敲',breathing:'呼吸',ear_cleaning:'掏耳',aloevera:'芦荟胶',sleep_aid:'助眠',heart:'心跳',comfort:'陪伴',soft_spoken:'软声',eating:'吃播',brushing:'刷子',paper:'纸张',keyboard:'键盘',rain:'雨声',fire:'火声',water:'水声',focus:'专注',kissing:'接吻',visual_triggers:'视觉刺激',oldbutgole:'经典咏流传'};\nconst CATS=[{id:'latest',name:'最新',group:'推荐'},{id:'hot',name:'热门',group:'排行',isRank:true}]\n .concat(Object.keys(TAGS).map(t=>({id:'tag:'+t,name:TAGS[t],group:'分类'})));\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nfunction dur(s){s=Math.floor(Number(s)||0);if(!s)return '';const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;const p=n=>String(n).padStart(2,'0');return h?h+':'+p(m)+':'+p(x):m+':'+p(x);}\nasync function getJson(path){\n  const res=await host.http.request({url:SITE+path,headers:Object.assign({'Accept':'application/json'},HDR),timeout:20000});\n  if(res.status<200||res.status>=300) throw host.error('E_HTTP','HTTP '+res.status);\n  try{return JSON.parse(res.body||'');}catch(e){throw host.error('E_PARSE','数据解析失败');}\n}\nfunction item(c){return {id:c.slug,title:c.title||c.title_en||c.slug,cover:c.coverUrl||'',coverHeaders:HDR,remarks:dur(c.duration)};}\nfunction slicePage(list,p){const per=48,start=(p-1)*per;return {items:list.slice(start,start+per).map(item),page:p,hasMore:start+per<list.length};}\nasync function index(){const d=await getJson('/data/clips-search.json');return (d.clips||[]).filter(c=>c&&c.slug);}\nexport default {\n  async home(){\n    const d=await getJson('/data/clips-page-1.json');\n    const items=(d.clips||[]).map(item);\n    return {categories:CATS.map(c=>({id:c.id,name:c.name,group:c.group,isRank:!!c.isRank})),items,hasMore:items.length>=48};\n  },\n  async filterPanel(){return {rows:[{type:'category',name:'分类',selectType:'single',items:CATS.map(c=>({id:c.id,name:c.name}))}]};},\n  async category({id,page,filters}){\n    const p=pageNum(page);let cid=id;\n    if(id==='__filter'){const f=Array.isArray(filters)?filters:[];cid=f[0]||'latest';}\n    if(cid==='latest'){\n      const d=await getJson('/data/clips-page-'+p+'.json');\n      const items=(d.clips||[]).map(item);\n      return {items,page:p,hasMore:items.length>=48};\n    }\n    let list=await index();\n    if(cid==='hot') list=list.slice().sort((a,b)=>(b.playCount||0)-(a.playCount||0));\n    else if(cid.indexOf('tag:')===0){const t=cid.slice(4);list=list.filter(c=>(c.tags||[]).indexOf(t)>=0);}\n    return slicePage(list,p);\n  },\n  async search({keyword,page}){\n    const p=pageNum(page),q=String(keyword||'').trim().toLowerCase();\n    if(!q) return {items:[],page:p,hasMore:false};\n    const list=(await index()).filter(c=>{\n      const hay=[c.title,c.title_en,c.creator].concat(c.tags||[]).concat((c.tags||[]).map(t=>TAGS[t]||'')).join(' ').toLowerCase();\n      return hay.indexOf(q)>=0;\n    });\n    return slicePage(list,p);\n  },\n  async detail({id}){\n    const d=await getJson('/data/clips/'+encodeURIComponent(id)+'.json');\n    const c=d.clip||{};\n    if(!c.slug) throw host.error('E_PARSE','详情不存在');\n    return {title:c.title||c.title_en||id,cover:c.coverUrl||'',coverHeaders:HDR,\n      description:String(c.description||'').slice(0,600),\n      actors:c.creator?[c.creator]:[],\n      tags:(c.tags||[]).map(t=>TAGS[t]||t).slice(0,16),\n      lines:[{name:'ASMRHoney',episodes:[{id:c.slug,name:c.title||id}]}]};\n  },\n  async play({episodeId,id}){\n    const slug=episodeId||id;\n    const d=await getJson('/data/clips/'+encodeURIComponent(slug)+'.json');\n    const c=d.clip||{};\n    if(!c.videoUrl) throw host.error('E_PARSE','没有找到播放源');\n    return {streams:[{name:'MP4',url:c.videoUrl,format:'mp4',headers:HDR}]};\n  }\n};\n"
+ }
+}

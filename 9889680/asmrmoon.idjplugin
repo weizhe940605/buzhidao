@@ -1,0 +1,52 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.asmrmoon",
+  "name": "ASMR Moon",
+  "version": "1.0.0",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "music",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "asmrmoon.com",
+    "*.asmrmoon.com"
+   ],
+   "media": [
+    "asmrmoon.com",
+    "*.asmrmoon.com"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "search",
+   "charts",
+   "playlists",
+   "playlistDetail",
+   "daily",
+   "play"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/asmrmoon.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-w6g6YBd+OtDzmcmme/VmfhbWjfeBmf3H4hmL+C4wc+0="
+   }
+  }
+ },
+ "files": {
+  "main.js": "// ASMR Moon · iDuanJu idj1 music plugin (AList/OpenList directory archive)\nconst SITE = 'https://asmrmoon.com';\nconst NAME = 'ASMR Moon';\nconst UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';\nconst HDR = { 'Referer': SITE + '/', 'User-Agent': UA };\nconst FEEDS = [{\"id\": \"chinese\", \"name\": \"中文\", \"path\": \"/中文音声\"}, {\"id\": \"japanese\", \"name\": \"日韩音声\", \"path\": \"/日韩音声\"}, {\"id\": \"english\", \"name\": \"英语\", \"path\": \"/English\"}, {\"id\": \"all\", \"name\": \"根目录\", \"path\": \"/\"}];\nconst AUDIO_EXT = ['mp3', 'm4a', 'wav', 'flac', 'ogg', 'opus', 'aac', 'mp4'];\nfunction extOf(name) { return (String(name || '').split('.').pop() || '').toLowerCase(); }\nfunction isAudio(name) { return AUDIO_EXT.indexOf(extOf(name)) >= 0; }\nfunction baseName(path) {\n  const p = String(path || '').replace(/\\/+$/, '');\n  const i = p.lastIndexOf('/');\n  return i >= 0 ? p.slice(i + 1) : p;\n}\nfunction joinPath(parent, name) {\n  const p = String(parent || '/').replace(/\\/+$/, '');\n  return (p || '') + '/' + name;\n}\nfunction track(path, name, thumb) {\n  const parent = path.slice(0, path.length - String(name).length).replace(/\\/+$/, '');\n  const album = baseName(parent) || NAME;\n  return { id: path, title: String(name).replace(/\\.[a-z0-9]+$/i, ''), artist: album, album,\n    cover: thumb && /^https:\\/\\//.test(thumb) ? thumb : '', coverHeaders: HDR, headers: HDR, duration: 0 };\n}\nasync function api(path, obj) {\n  let lastErr = null;\n  for (let attempt = 0; attempt < 2; attempt++) {\n    try {\n      const res = await host.http.request({ url: SITE + path, method: 'POST', body: obj,\n        headers: Object.assign({ 'Content-Type': 'application/json', 'Accept': 'application/json' }, HDR), timeout: 25000 });\n      if (res.status < 200 || res.status >= 300) throw host.error('E_HTTP', 'HTTP ' + res.status);\n      let data; try { data = JSON.parse(String(res.body || '')); } catch (e) { throw host.error('E_PARSE', '数据解析失败'); }\n      if (!data || data.code !== 200) throw host.error('E_HTTP', String((data && data.message) || '接口错误'));\n      return data.data || {};\n    } catch (e) { lastErr = e; }\n  }\n  throw lastErr || host.error('E_NETWORK', '网络错误');\n}\nasync function listDir(path, page, perPage) {\n  const data = await api('/api/fs/list', { path: path || '/', password: '', page: page || 1, per_page: perPage || 200, refresh: false });\n  return { content: Array.isArray(data.content) ? data.content : [], total: Number(data.total) || 0 };\n}\n// Depth-first collect of audio files under a directory, bounded by\n// listing budget; wide directories are stride-sampled for variety.\nasync function collect(root, maxTracks, maxListings) {\n  const tracks = [], seen = {};\n  let queue = [{ path: root || '/', depth: 0 }];\n  let listings = 0;\n  while (queue.length && tracks.length < maxTracks && listings < maxListings) {\n    const batch = queue.splice(0, Math.min(6, maxListings - listings));\n    listings += batch.length;\n    const results = await Promise.all(batch.map(async node => {\n      try { return { node, r: await listDir(node.path, 1, 200) }; }\n      catch (e) { return { node, r: { content: [], total: 0 } }; }\n    }));\n    const nextDirs = [];\n    for (const { node, r } of results) {\n      for (const c of r.content) {\n        if (!c || !c.name) continue;\n        const full = joinPath(node.path, c.name);\n        if (c.is_dir) { if (node.depth < 3) nextDirs.push({ path: full, depth: node.depth + 1 }); }\n        else if (isAudio(c.name) && !seen[full] && full.length <= 198) {\n          seen[full] = 1;\n          tracks.push(track(full, c.name, c.thumb || ''));\n          if (tracks.length >= maxTracks) break;\n        }\n      }\n      if (tracks.length >= maxTracks) break;\n    }\n    if (nextDirs.length) {\n      // Depth-first (prepend) so the listing budget reaches file depth\n      // instead of being spent on breadth; stride-sample wide levels.\n      let picked = nextDirs;\n      if (nextDirs.length > 12) {\n        const stride = nextDirs.length / 12;\n        picked = [];\n        for (let i = 0; i < 12; i++) picked.push(nextDirs[Math.floor(i * stride)]);\n      }\n      queue = picked.concat(queue);\n    }\n  }\n  return tracks.slice(0, maxTracks);\n}\nfunction feedPath(id) {\n  const f = FEEDS.find(x => x.id === String(id || ''));\n  return f ? f.path : null;\n}\nexport default {\n  async search({ keyword, page, limit }) {\n    const q = String(keyword || '').trim();\n    if (!q) return { items: [], page: 1, hasMore: false };\n    const p = Math.max(1, Math.floor(Number(page) || 1));\n    try {\n      const data = await api('/api/fs/search', { parent: '/', keywords: q, scope: 2, page: p, per_page: 50 });\n      const content = Array.isArray(data.content) ? data.content : [];\n      const items = [];\n      for (const c of content) {\n        if (!c || c.is_dir || !isAudio(c.name)) continue;\n        const full = joinPath(c.parent || '/', c.name);\n        if (full.length > 198) continue;\n        items.push(track(full, c.name, c.thumb || ''));\n      }\n      return { items: items.slice(0, Number(limit) || 50), page: p, hasMore: (Number(data.total) || 0) > p * 50 };\n    } catch (e) {\n      // Search index unavailable: scan the default feed and filter by name.\n      const all = await collect(FEEDS[0].path, 200, 30);\n      const ql = q.toLowerCase();\n      return { items: all.filter(t => (t.title + ' ' + t.album).toLowerCase().indexOf(ql) >= 0).slice(0, Number(limit) || 50), page: p, hasMore: false };\n    }\n  },\n  async charts({ limit }) {\n    const lim = Math.max(1, Math.min(Number(limit) || 10, FEEDS.length));\n    const feeds = FEEDS.slice(0, lim);\n    const out = await Promise.all(feeds.map(async f => {\n      let tracks = [];\n      try { tracks = await collect(f.path, 15, 14); } catch (e) { tracks = []; }\n      return { id: f.id, name: f.name, subtitle: NAME, cover: tracks.length ? tracks[0].cover : '', tracks };\n    }));\n    return { items: out };\n  },\n  async playlists({ limit }) {\n    const lim = Number(limit) || 12;\n    const items = FEEDS.map(f => ({ id: f.id, name: f.name, subtitle: NAME, cover: '', trackCount: 0, tracks: [] }));\n    try {\n      const r = await listDir(FEEDS[0].path, 1, 30);\n      for (const c of r.content) {\n        if (items.length >= lim) break;\n        if (c && c.is_dir && c.name) {\n          items.push({ id: joinPath(FEEDS[0].path, c.name), name: c.name, subtitle: FEEDS[0].name, cover: '', trackCount: 0, tracks: [] });\n        }\n      }\n    } catch (e) { /* feeds only */ }\n    return { personalized: false, items: items.slice(0, lim) };\n  },\n  async playlistDetail({ id }) {\n    const v = String(id || '');\n    const path = feedPath(v) || (v.charAt(0) === '/' ? v : null);\n    if (!path) throw host.error('E_NOT_FOUND', '目录不存在');\n    return { tracks: await collect(path, 200, 40) };\n  },\n  async daily({ limit }) {\n    const tracks = await collect(FEEDS[0].path, Number(limit) || 30, 16);\n    return { personalized: false, items: tracks };\n  },\n  async play({ id }) {\n    const path = String(id || '');\n    if (path.charAt(0) !== '/' || !isAudio(path)) throw host.error('E_NOT_FOUND', '没有找到播放源');\n    let url = '', sign = '';\n    try {\n      const data = await api('/api/fs/get', { path, password: '' });\n      url = String(data.raw_url || '');\n      sign = String(data.sign || '');\n    } catch (e) { /* fall back to /d/ link */ }\n    if (!/^https?:\\/\\//.test(url)) {\n      url = SITE + '/d' + path.split('/').map(encodeURIComponent).join('/') + (sign ? '?sign=' + encodeURIComponent(sign) : '');\n    }\n    const ext = extOf(path);\n    return { url, headers: HDR, quality: ext.toUpperCase(), streams: [{ name: ext.toUpperCase(), url, format: ext, headers: HDR }] };\n  },\n  async home() {\n    const tracks = await collect(FEEDS[0].path, 30, 16);\n    return { categories: FEEDS.map(f => ({ id: f.id, name: f.name, group: '分类' })), items: tracks, hasMore: true };\n  },\n  async detail({ id }) {\n    const v = String(id || '');\n    const path = feedPath(v) || (v.charAt(0) === '/' ? v : null);\n    if (!path) throw host.error('E_NOT_FOUND', '目录不存在');\n    const tracks = isAudio(path) ? [track(path, baseName(path), '')] : await collect(path, 200, 40);\n    return { title: baseName(path) || NAME, cover: tracks.length ? tracks[0].cover : '', coverHeaders: HDR,\n      description: '', actors: [], tags: [],\n      lines: [{ name: NAME, episodes: tracks.map(t => ({ id: t.id, name: t.title })) }] };\n  }\n};\n"
+ }
+}

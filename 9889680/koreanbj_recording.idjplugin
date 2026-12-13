@@ -1,0 +1,55 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.koreanbj-recording",
+    "name": "KoreanBJ录播",
+    "version": "1.0.0",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "video",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "koreanbj.club",
+        "*.koreanbj.club",
+        "io12379storege.xyz",
+        "*.io12379storege.xyz"
+      ],
+      "media": [
+        "koreanbj.club",
+        "*.koreanbj.club",
+        "io12379storege.xyz",
+        "*.io12379storege.xyz"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "play"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/koreanbj_recording.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-oKry+mcwlfEa5UghCCEJ6eGfSV9Ig2+Ip6wZoop/b6E="
+      }
+    }
+  },
+  "files": {
+    "main.js": "const BLOCKED=['underage','under age','minor ','minors','preteen','pre-teen','child','kid ','kids','loli','shota','schoolgirl','school girl','jailbait','rape','raped','forced','non-consensual','nonconsensual','non consent','drugged','unconscious','sleeping','passed out','hidden cam','hidden camera','spy cam','upskirt','未成年','幼女','萝莉','蘿莉','中学生','中學生','小学生','小學生','强奸','強姦','强暴','迷奸','迷姦','偷拍','下药','下藥'];\nfunction safeTitle(t){const s=' '+String(t||'').toLowerCase()+' ';for(let i=0;i<BLOCKED.length;i++)if(s.indexOf(BLOCKED[i])>=0)return false;return true;}\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&#x27;/gi,\"'\").replace(/&nbsp;/g,' ').replace(/\\\\\\//g,'/');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nconst UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.6 Safari/605.1.15';\nasync function httpReq(url,opts){\n  opts=opts||{};\n  const res=await host.http.request({url,method:opts.method||'GET',timeout:opts.timeout||25000,cloudflare:'auto',\n    headers:Object.assign({'User-Agent':UA},opts.headers||{}),body:opts.body,bodyType:opts.bodyType});\n  return {status:res.status,body:res.body||'',url:res.url||url};\n}\nfunction httpErr(name,status){return host.error('E_HTTP',status===403?name+' HTTP 403（可能被拦截/需验证，请重试或切换网络）':name+' HTTP '+status);}\nasync function getText(name,url,headers){\n  const r=await httpReq(url,{headers});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  return r;\n}\nasync function getJson(name,url,headers){\n  const r=await getText(name,url,Object.assign({Accept:'application/json'},headers||{}));\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postJson(name,url,obj,headers){\n  const r=await httpReq(url,{method:'POST',body:JSON.stringify(obj),bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/json',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nasync function postForm(name,url,obj,headers){\n  const body=Object.keys(obj).map(k=>encodeURIComponent(k)+'='+encodeURIComponent(obj[k])).join('&');\n  const r=await httpReq(url,{method:'POST',body,bodyType:'text',\n    headers:Object.assign({'Content-Type':'application/x-www-form-urlencoded',Accept:'application/json'},headers||{})});\n  if(r.status<200||r.status>=300)throw httpErr(name,r.status);\n  try{return JSON.parse(r.body);}catch(e){throw host.error('E_PARSE',name+' 返回数据无效');}\n}\nfunction metaContent(h,prop){\n  const m=h.match(new RegExp('property=\"'+prop+'\"[^>]*content=\"([^\"]+)\"','i'))||h.match(new RegExp('content=\"([^\"]+)\"[^>]*property=\"'+prop+'\"','i'));\n  return m?unescapeHtml(m[1]):'';\n}\nfunction absUrl(v,base){try{return new URL(String(v||'').trim(),base).href;}catch(e){return '';}}\nfunction fmtDur(sec){sec=Math.round(Number(sec)||0);if(!sec)return '';const m=Math.floor(sec/60),s=sec%60;return m+':'+String(s).padStart(2,'0');}\n\nconst SITE='https://ww1.koreanbj.club';\nconst COVER_HDR={'Referer':SITE+'/','User-Agent':UA};\nconst CATS=[{id:'popular',name:'热门',group:'推荐',isRank:true},{id:'latest',name:'最新',group:'推荐'}];\nasync function text(path,referer){\n  const url=/^https?:\\/\\//i.test(path)?path:SITE+path;\n  const r=await getText('KoreanBJ录播',url,{Referer:referer||(SITE+'/')});\n  return r.body;\n}\nfunction cards(h){\n  const items=[],seen={};\n  const chunks=h.split(/<article[^>]*class=\"[^\"]*loop-video/).slice(1);\n  for(const chunk of chunks){\n    const card=chunk.slice(0,6000);\n    const lm=card.match(/href=\"(?:https?:\\/\\/[^\"/]*koreanbj\\.club)?\\/video\\/([^\"/]+)\\/?\"/i);\n    if(!lm||seen[lm[1]])continue;\n    const tm=card.match(/<a[^>]*href=\"[^\"]*\\/video\\/[^\"]*\"[^>]*\\btitle=\"([^\"]+)\"/i)\n      ||card.match(/entry-header[\\s\\S]{0,400}?>([^<]{2,200})</i)\n      ||card.match(/<img[^>]*\\balt=\"([^\"]+)\"/i);\n    const title=tm?cleanText(tm[1]):'';\n    if(!title||!safeTitle(title))continue;\n    const cm=card.match(/post-thumbnail[\\s\\S]{0,600}?<img[^>]*\\b(?:data-src|data-original|src)=\"([^\"]+)\"/i)\n      ||card.match(/<img[^>]*\\b(?:data-src|data-original|src)=\"([^\"]+)\"/i);\n    const cover=cm?absUrl(unescapeHtml(cm[1]),SITE):'';\n    if(/placeholder\\.png$/i.test(cover))continue;\n    const dm=card.match(/class=\"[^\"]*duration[^\"]*\"[^>]*>([^<]+)</i);\n    const vm=card.match(/class=\"[^\"]*views[^\"]*\"[^>]*>([\\s\\S]*?)</i);\n    seen[lm[1]]=1;\n    items.push({id:lm[1],title,cover,coverHeaders:COVER_HDR,\n      remarks:[dm?cleanText(dm[1]):'',vm?cleanText(vm[1])+' 观看':''].filter(Boolean).join(' · ')});\n  }\n  return items;\n}\nfunction pagePath(path,page){\n  if(page<=1)return path;\n  const u=new URL(path,SITE+'/');\n  u.pathname=u.pathname.replace(/\\/$/,'')+'/page/'+page+'/';\n  return u.pathname+u.search;\n}\nasync function listing(path,page){\n  const h=await text(pagePath(path,page));\n  const items=cards(h);\n  if(!items.length&&page===1)throw host.error('E_PARSE','KoreanBJ录播 列表解析失败（可能被拦截）');\n  return {items,page,hasMore:/rel=\"next\"|class=\"[^\"]*next page-numbers/.test(h)&&items.length>0};\n}\nfunction validId(id){\n  const s=String(id||'');\n  if(!/^[A-Za-z0-9%._~-]{1,220}$/.test(s))throw host.error('E_PARSE','KoreanBJ录播 编号无效');\n  return s;\n}\nexport default {\n  async home(){\n    const p=await listing('/?filter=most-viewed',1);\n    return {categories:CATS,items:p.items,hasMore:p.hasMore};\n  },\n  async category({id,page}){\n    const p=pageNum(page);\n    return listing(id==='latest'?'/?filter=latest':'/?filter=most-viewed',p);\n  },\n  async search({keyword,page}){\n    const q=String(keyword||'').trim().slice(0,80),p=pageNum(page);\n    if(!q)return {items:[],page:p,hasMore:false};\n    const qs=new URLSearchParams({s:q,filter:'latest'});\n    if(p>1)qs.set('paged',String(p));\n    return listing('/?'+qs.toString(),1);\n  },\n  async detail({id}){\n    const vid=validId(id),h=await text('/video/'+vid+'/');\n    let title=cleanText((h.match(/<h1[^>]*>([\\s\\S]*?)<\\/h1>/i)||[])[1]||'');\n    if(!title)title=cleanText(metaContent(h,'og:title'));\n    if(!title)throw host.error('E_PARSE','KoreanBJ录播 不存在');\n    const tags=[],seen={};\n    const re=/tags-list[\\s\\S]{0,2000}?<a[^>]*>([^<]+)<\\/a>/gi;\n    let m;while((m=re.exec(h))!==null&&tags.length<16){\n      const t=cleanText(m[1]);\n      if(t&&!seen[t]&&safeTitle(t)){seen[t]=1;tags.push(t);}\n    }\n    return {title,cover:absUrl(metaContent(h,'og:image'),SITE),coverHeaders:COVER_HDR,\n      description:title,desc:title,actors:[],tags,\n      lines:[{name:'KoreanBJ录播',episodes:[{id:vid,name:title}]}]};\n  },\n  async play({episodeId,id}){\n    const vid=validId(episodeId||id);\n    const detailUrl=SITE+'/video/'+vid+'/';\n    const h=await text('/video/'+vid+'/');\n    const hdr={Referer:detailUrl,'User-Agent':UA};\n    // 1) 直接嵌入的 MP4\n    const direct=h.match(/<video[^>]*id=\"player\"[\\s\\S]{0,2000}?<source[^>]*\\bsrc=\"(https:\\/\\/[^\"]+\\.mp4)\"/i)\n      ||h.match(/<source[^>]*\\bsrc=\"(https:\\/\\/[^\"]+\\/videos\\/\\d+\\.mp4)\"/i);\n    if(direct)return {streams:[{name:'原画 MP4',url:unescapeHtml(direct[1]),format:'mp4',headers:hdr}]};\n    // 2) 播放器 iframe / 结构化数据里的 embed 地址\n    let embed='';\n    const em=h.match(/<iframe[^>]*\\bsrc=\"([^\"]*(?:\\/embed\\/player-6w\\.php\\?[^\"]*token=|\\/embed\\/kbj\\.php\\?[^\"]*url=)[^\"]*)\"/i)\n      ||h.match(/itemprop=\"contentURL\"[^>]*content=\"([^\"]+)\"/i)\n      ||h.match(/\\.setAttribute\\(\\s*['\"]src['\"]\\s*,\\s*['\"](https:\\/\\/io12379storege\\.xyz\\/e\\/[a-z0-9]+\\/)['\"]\\s*\\)/i);\n    if(em)embed=absUrl(unescapeHtml(em[1]),SITE);\n    if(!embed)throw host.error('E_PARSE','KoreanBJ录播 暂无可用播放地址');\n    const player=await text(embed,detailUrl);\n    if(/io12379storege\\.xyz/i.test(embed)){\n      // 该播放器的配置为编码后的 JSON（ROT13 + 去噪 + base64 + 移位 + base64）\n      try{\n        const jm=player.match(/<script[^>]*type=\"application\\/json\"[^>]*>([\\s\\S]*?)<\\/script>/i);\n        const envelope=JSON.parse(jm[1]);\n        const encoded=String(envelope[0]).replace(/[a-zA-Z]/g,c=>\n          String.fromCharCode(c.charCodeAt(0)+(c.toLowerCase()<='m'?13:-13)))\n          .replace(/@\\$|\\^\\^|~@|%\\?|\\*~|!!|#&/g,'');\n        const shifted=Array.from(atob(encoded),c=>String.fromCharCode(c.charCodeAt(0)-3)).reverse().join('');\n        const config=JSON.parse(atob(shifted));\n        const u=absUrl(config.source,embed);\n        if(/^https:\\/\\//i.test(u)&&/\\.m3u8(\\?|$)/i.test(u))\n          return {streams:[{name:'原画 · HLS',url:u,format:'hls',headers:{Referer:embed,'User-Agent':UA}}]};\n      }catch(e){/* 落到下方报错 */}\n      throw host.error('E_PARSE','KoreanBJ录播 播放数据解析失败');\n    }\n    const fm=player.match(/\\bfile\\s*:\\s*[\"']((?:https?:\\\\?\\/\\\\?\\/)[^\"']+)[\"']/i);\n    if(!fm)throw host.error('E_PARSE','KoreanBJ录播 暂无可用播放地址');\n    const u=absUrl(fm[1].replace(/\\\\\\//g,'/'),embed);\n    if(!/^https:\\/\\//i.test(u))throw host.error('E_PARSE','KoreanBJ录播 暂无可用播放地址');\n    if(/\\.mp4(\\?|$)/i.test(u))return {streams:[{name:'原画 MP4',url:u,format:'mp4',headers:hdr}]};\n    if(/\\.(m3u8|txt)(\\?|$)/i.test(u))return {streams:[{name:'原画 · HLS',url:u,format:'hls',headers:hdr}]};\n    throw host.error('E_PARSE','KoreanBJ录播 暂无可用播放地址');\n  }\n};\n"
+  }
+}
