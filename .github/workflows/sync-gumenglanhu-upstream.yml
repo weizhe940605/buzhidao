@@ -1,0 +1,50 @@
+name: Sync gumenglanhu upstream
+
+on:
+  schedule:
+    # GitHub Actions schedules use UTC; 18:00 UTC is 02:00 China Standard Time.
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-gumenglanhu-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out destination
+        uses: actions/checkout@v4
+
+      - name: Check out upstream
+        uses: actions/checkout@v4
+        with:
+          repository: gumenglanhu/idj-plugins
+          ref: main
+          path: upstream
+          persist-credentials: false
+
+      - name: Sync upstream files
+        run: |
+          rsync -a --delete \
+            --exclude='/.git/' \
+            --exclude='/.github/' \
+            --exclude='/9889680/' \
+            upstream/ ./
+          rm -rf upstream
+
+      - name: Commit and push changes
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Upstream is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync gumenglanhu/idj-plugins upstream"
+          git push origin HEAD:main
