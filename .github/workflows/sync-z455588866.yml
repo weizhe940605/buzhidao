@@ -1,0 +1,46 @@
+name: Sync z455588866 upstream
+
+on:
+  schedule:
+    # GitHub Actions schedules use UTC; 19:00 UTC is 03:00 China Standard Time.
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-z455588866-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out destination
+        uses: actions/checkout@v4
+
+      - name: Check out upstream
+        uses: actions/checkout@v4
+        with:
+          repository: Z455588866/A123456
+          ref: main
+          path: upstream
+          persist-credentials: false
+
+      - name: Mirror upstream into z455588866
+        run: |
+          mkdir -p z455588866
+          rsync -a --delete --exclude='.git' upstream/ z455588866/
+
+      - name: Commit changes
+        run: |
+          git add -- z455588866
+          if git diff --cached --quiet -- z455588866; then
+            echo "Upstream is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync Z455588866/A123456 upstream"
+          git push origin HEAD:main
