@@ -12,7 +12,7 @@ https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/subscriptio
 
 ## 来源
 
-插件提取自 [my-name-is-alan/iDuanJu](https://github.com/my-name-is-alan/iDuanJu) v1.6b48（2026-11-29，内置源最后存在的版本；此后作者改为零内置空壳）。红果在该版本只有源码，已按相同格式补打包为 `.idjplugin`。
+插件基于 [my-name-is-alan/iDuanJu](https://github.com/my-name-is-alan/iDuanJu) v1.6b48（2026-11-29）整理打包；红果按相同格式打包为 `.idjplugin`。每个插件为独立的 idj1 格式包，可单独导入，也可通过订阅批量添加。
 
 原项目以 GPL-3.0 发布，本仓库插件文件同样遵循 GPL-3.0。
 
@@ -42,4 +42,4 @@ https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/subscriptio
 插件为 2026-11-29 的旧版，目标站域名/页面结构若已变更，个别源可能抓不到内容。
 
 
-Hanime1、Pornhub 已升级为分组分类 + 筛选面板（Pornhub 分类/排序数据来自 PHViewer）。
+Hanime1、Pornhub 已升级为分组分类 + 筛选面板，分类与排序在插件内维护。

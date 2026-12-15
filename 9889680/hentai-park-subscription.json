@@ -70,7 +70,7 @@
       "manifest": "heiliao.idjplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.2",
+      "version": "1.0.8",
       "description": ""
     },
     {
@@ -79,7 +79,7 @@
       "manifest": "mrds.idjplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.7",
       "description": ""
     },
     {
@@ -88,7 +88,7 @@
       "manifest": "51cg.idjplugin",
       "type": "video",
       "adult": true,
-      "version": "1.0.1",
+      "version": "1.0.7",
       "description": ""
     },
     {
@@ -124,7 +124,7 @@
       "manifest": "hanime1.idjplugin",
       "type": "video",
       "adult": true,
-      "version": "1.1.5",
+      "version": "1.1.6",
       "description": ""
     },
     {
@@ -665,6 +665,33 @@
       "type": "video",
       "adult": true,
       "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.911bl",
+      "name": "911爆料",
+      "manifest": "911bl.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.3",
+      "description": ""
+    },
+    {
+      "id": "com.idj.91hl",
+      "name": "91黑料",
+      "manifest": "91hl.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": ""
+    },
+    {
+      "id": "com.idj.hlcgw",
+      "name": "吃瓜爆料网",
+      "manifest": "hlcgw.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.3",
       "description": ""
     }
   ],

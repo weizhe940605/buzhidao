@@ -25,7 +25,7 @@
       "manifest": "hanime1.idjplugin",
       "type": "video",
       "adult": true,
-      "version": "1.1.5",
+      "version": "1.1.6",
       "description": "Hanime1 里番动画"
     },
     {
@@ -97,8 +97,8 @@
       "manifest": "msxhm.idjplugin",
       "type": "comic",
       "adult": true,
-      "version": "1.0.3",
-      "description": "中文韩漫"
+      "version": "1.0.5",
+      "description": ""
     },
     {
       "id": "com.idj.bundled.pornhub",

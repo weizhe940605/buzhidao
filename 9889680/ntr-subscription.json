@@ -1,0 +1,114 @@
+{
+  "name": "NTR",
+  "plugins": [
+    {
+      "id": "com.idj.ext.jinguojg",
+      "name": "禁果短剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.idj.ext.jinguojg.idjplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.4",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.jinguo",
+      "name": "金果短剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.idj.ext.jinguo.idjplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.16",
+      "description": ""
+    },
+    {
+      "id": "com.eric.idj.hgaihub",
+      "name": "黄瓜AI短剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.eric.idj.hgaihub.idjplugin",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.3.22",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.qishe",
+      "name": "🔞妻社┃qishe",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.idj.ext.qishe.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.jiuseduanju",
+      "name": "九色短剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.idj.ext.jiuseduanju.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.xhy11",
+      "name": "🔞小黄鸭┃xhy11",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.idj.ext.xhy11.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.5",
+      "description": ""
+    },
+    {
+      "id": "com.idj.guochanheiliao",
+      "name": "国产黑料",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.idj.guochanheiliao.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.7",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.hmav",
+      "name": "河马AV",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.idj.ext.hmav.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.5",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.heiheizy",
+      "name": "嘿嘿资源",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.idj.ext.heiheizy.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.hanime1",
+      "name": "Hanime1",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.idj.bundled.hanime1.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.6",
+      "description": ""
+    },
+    {
+      "id": "com.eric.idj.xvideos",
+      "name": "XVideos",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.eric.idj.xvideos.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.14",
+      "description": ""
+    },
+    {
+      "id": "com.uaa3.novel",
+      "name": "you爱爱小说",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/zjuhe/com.uaa3.novel.idjplugin",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    }
+  ],
+  "cms": []
+}
