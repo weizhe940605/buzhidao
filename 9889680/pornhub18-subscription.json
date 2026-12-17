@@ -1,0 +1,15 @@
+{
+ "name": "Pornhub18",
+ "plugins": [
+  {
+   "id": "com.idj.pornhub18",
+   "name": "Pornhub18",
+   "manifest": "https://cdn.jsdelivr.net/gh/9889680-pixel/iduanju-plugins@main/pornhub18/pornhub18.idjplugin?v=1.0.0",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.0",
+   "description": ""
+  }
+ ],
+ "cms": []
+}

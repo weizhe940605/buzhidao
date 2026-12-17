@@ -1,0 +1,88 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.msxhm",
+    "name": "漫小肆韓漫",
+    "version": "1.0.6",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "comic",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "www.jjmhw9.top",
+        "www.jjmhw8.top",
+        "www.jjmhw6.top",
+        "www.jjmhw5.top",
+        "www.jjmhw4.top",
+        "www.jjmhw3.top",
+        "www.mxs13.cc"
+      ],
+      "media": [
+        "www.jjmhw9.top",
+        "www.jjmhw8.top",
+        "www.jjmhw6.top",
+        "www.jjmhw5.top",
+        "www.jjmhw4.top",
+        "www.jjmhw3.top",
+        "www.mxs13.cc",
+        "www.jjmhw13.one",
+        "*.jjmhw13.one",
+        "*.jjmhw9.top",
+        "*.mxs13.cc"
+      ],
+      "cloudflare": false,
+      "storage": true,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "pages"
+    ],
+    "settings": [
+      {
+        "key": "mirror",
+        "name": "镜像",
+        "type": "select",
+        "default": "自动",
+        "options": [
+          "自动",
+          "www.jjmhw9.top",
+          "www.jjmhw8.top",
+          "www.jjmhw6.top",
+          "www.jjmhw5.top",
+          "www.jjmhw4.top",
+          "www.jjmhw3.top",
+          "www.mxs13.cc"
+        ]
+      },
+      {
+        "key": "customBaseUrl",
+        "name": "自訂網址",
+        "type": "text",
+        "default": ""
+      }
+    ],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/manga/msxhm.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-OH/lXr67PwYlxZ156RPhk7kpdG0KjeA2yx5oMguNLq0="
+      }
+    }
+  },
+  "files": {
+    "main.js": "// 漫小肆韓漫 · i短剧 idj1 漫画插件（只用 host.* 能力）\n// 站点：jjmhw*.top / mxs13.cc 多镜像自动轮换；图片在 jjmhw13.one。\nconst MIRRORS = ['www.jjmhw9.top', 'www.jjmhw8.top', 'www.jjmhw6.top', 'www.jjmhw5.top', 'www.jjmhw4.top', 'www.jjmhw3.top', 'www.mxs13.cc'];\nconst UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36';\n\nfunction clean(t) { return String(t || '').replace(/\\s+/g, ' ').trim(); }\nfunction abs(base, u) {\n  if (!u) return '';\n  u = String(u).trim();\n  if (u.startsWith('//')) return 'https:' + u;\n  if (u.startsWith('/')) return base + u;\n  return u.replace(/^http:\\/\\//, 'https://');\n}\nfunction customBase() {\n  const v = clean(host.settings.customBaseUrl || '').replace(/\\/+$/, '');\n  if (!v) return '';\n  const url = /^https?:\\/\\//.test(v) ? v.replace(/^http:\\/\\//, 'https://') : 'https://' + v;\n  // 自定义域名也必须在 manifest 白名单内，宿主才会放行\n  return host.http.allowed(url + '/') ? url : '';\n}\nfunction candidates() {\n  const custom = customBase();\n  if (custom) return [custom];\n  const fixed = clean(host.settings.mirror || '');\n  if (fixed && fixed !== '自动') return ['https://' + fixed];\n  const last = host.storage.get('mirror');\n  const list = MIRRORS.map(d => 'https://' + d);\n  return (last ? [last] : []).concat(list.filter(d => d !== last));\n}\nfunction isSite(body) { return /mh-item|banner_detail_form|漫小肆|jjmhw/.test(String(body || '')); }\n\nasync function fetchPage(path) {\n  let lastErr = null;\n  for (const base of candidates()) {\n    try {\n      const res = await host.http.request({ url: base + path, headers: { Referer: base + '/', 'User-Agent': UA }, timeout: 15000 });\n      if (res.status === 404 && isSite(res.body)) throw host.error('E_NOT_FOUND', '页面不存在：' + path);\n      if (res.status >= 200 && res.status < 300 && isSite(res.body)) {\n        if (!customBase() && !clean(host.settings.mirror || '')) host.storage.set('mirror', base);\n        return { res, base };\n      }\n      lastErr = host.error('E_HTTP', base + ' 返回 HTTP ' + res.status);\n    } catch (e) {\n      if (e.code === 'E_NOT_FOUND') throw e;\n      lastErr = e;\n      host.log(base + ' 不可用：' + (e.code || '') + ' ' + e.message);\n    }\n  }\n  throw lastErr || host.error('E_HTTP', '所有镜像都不可用');\n}\nasync function getDoc(path) {\n  const { res, base } = await fetchPage(path);\n  return { doc: host.html.parse(res.body, res.url), body: res.body, base };\n}\n\nfunction coverOf(card, base) {\n  const cover = card.selectFirst('.mh-cover');\n  if (cover) {\n    const m = (cover.attr('style') || '').match(/url\\(([^)]+)\\)/);\n    if (m) return abs(base, m[1].replace(/['\"]/g, ''));\n    const img = cover.selectFirst('img');\n    if (img) return abs(base, img.attr('data-original') || img.attr('src'));\n  }\n  const img = card.selectFirst('img');\n  return img ? abs(base, img.attr('data-original') || img.attr('src')) : '';\n}\nfunction parseCards(doc, base) {\n  const items = [], seen = {};\n  for (const card of doc.select('.mh-item')) {\n    const a = card.selectFirst('a[href^=\"/book/\"]');\n    const m = a ? a.attr('href').match(/\\/book\\/(\\d+)/) : null;\n    if (!m || seen[m[1]]) continue;\n    seen[m[1]] = 1;\n    const titleA = card.selectFirst('a[title]');\n    const desc = card.selectFirst('p.chapter');\n    items.push({\n      id: m[1],\n      title: clean(titleA ? (titleA.attr('title') || titleA.text()) : a.text()),\n      cover: coverOf(card, base),\n      desc: desc ? clean(desc.text()) : '',\n      tags: card.select('.mh-label a').map(t => clean(t.text())).filter(Boolean)\n    });\n  }\n  return items.filter(i => i.title);\n}\nfunction hasNext(doc) { return !!doc.selectFirst('a#nextPage'); }\n\n\n// 榜单页每榜只有第 1 名是 .mh-item 卡片，2 名以后是 .mh-itme-top 文字行（站点类名拼写如此），需单独解析\nconst RANKS = [\n  ['rank:新书榜', '新书榜', '新书榜'], ['rank:总榜', '人气榜', '总榜'],\n  ['rank:完结榜', '完结榜', '完结榜'], ['rank:推荐', '推荐榜', '推荐']\n];\nfunction parseRank(doc, base, section) {\n  for (const li of doc.select('.top-cat li')) {\n    const head = li.selectFirst('div.title');\n    if (!head || clean(head.text()) !== section) continue;\n    const items = parseCards(li, base);\n    const seen = {};\n    items.forEach(i => { seen[i.id] = 1; });\n    for (const row of li.select('.mh-itme-top')) {\n      const a = row.selectFirst('a[title]');\n      const m = a ? (a.attr('href') || '').match(/\\/book\\/(\\d+)/) : null;\n      if (!m || seen[m[1]]) continue;\n      seen[m[1]] = 1;\n      const desc = row.selectFirst('.desc');\n      items.push({\n        id: m[1],\n        title: clean(a.attr('title') || a.text()),\n        cover: coverOf(row, base),\n        desc: desc ? clean(desc.text()) : '',\n        tags: []\n      });\n    }\n    return items.filter(i => i.title);\n  }\n  return [];\n}\n\nconst LISTINGS = [\n  ['update', '最近更新'], ['latest', '最新上架'], ['ongoing', '連載中'], ['completed', '已完結']\n];\nconst TAGS = ['都市', '青春', '性感', '长腿', '多人', '御姐', '巨乳', '新婚', '媳妇', '暧昧', '清纯', '调教', '少妇', '风骚', '同居', '淫乱', '好友', '女神', '诱惑', '偷情', '出轨', '正妹', '家教'];\nconst CATEGORIES = LISTINGS.map(([id, name]) => ({ id, name }))\n  .concat(RANKS.map(([id, name]) => ({ id, name, group: '榜单' })))\n  .concat(TAGS.map(t => ({ id: 'tag:' + t, name: t, group: '题材' })));\nexport default {\n  async home() {\n    const { doc, base } = await getDoc('/update?page=1');\n    return { categories: CATEGORIES, items: parseCards(doc, base), hasMore: hasNext(doc) };\n  },\n\n  async category({ id, page = 1 }) {\n    if (id.startsWith('rank:')) {\n      const { doc, base } = await getDoc('/rank');\n      return { items: parseRank(doc, base, id.slice(5)), page, hasMore: false };\n    }\n    let path;\n    if (id === 'update') path = '/update?page=' + page;\n    else if (id === 'ongoing') path = '/booklist?end=0&page=' + page;\n    else if (id === 'completed') path = '/booklist?end=1&page=' + page;\n    else if (id.startsWith('tag:')) path = '/booklist?tag=' + encodeURIComponent(id.slice(4)) + '&page=' + page;\n    else path = '/booklist?page=' + page; // latest 最新上架\n    const { doc, base } = await getDoc(path);\n    const items = parseCards(doc, base);\n    return { items, page, hasMore: items.length > 0 && hasNext(doc) };\n  },\n\n  async search({ keyword, page = 1 }) {\n    if (page > 1) return { items: [], page, hasMore: false };\n    const { doc, base } = await getDoc('/search?keyword=' + encodeURIComponent(keyword));\n    return { items: parseCards(doc, base), page, hasMore: false };\n  },\n\n  async detail({ id }) {\n    if (!/^\\d+$/.test(String(id))) throw host.error('E_NOT_FOUND', '无效的漫画 id');\n    const { doc, base } = await getDoc('/book/' + id);\n    const h1 = doc.selectFirst('.banner_detail_form .info h1') || doc.selectFirst('h1');\n    const img = doc.selectFirst('.banner_detail_form .cover img');\n    const desc = doc.selectFirst('.banner_detail_form p.content');\n    let author = '';\n    for (const p of doc.select('.banner_detail_form p.subtitle')) {\n      const t = clean(p.text());\n      if (t.startsWith('作者')) author = t.replace(/^作者[：:]/, '');\n    }\n    let status = '';\n    for (const span of doc.select('.banner_detail_form p.tip span.block')) {\n      const t = clean(span.text());\n      if (t.includes('连载')) status = 'ongoing';\n      else if (t.includes('完结')) status = 'completed';\n    }\n    const chapters = [], seen = {};\n    for (const a of doc.select('#detail-list-select a[href^=\"/chapter/\"]')) {\n      const m = a.attr('href').match(/\\/chapter\\/(\\d+)/);\n      if (!m || seen[m[1]]) continue;\n      seen[m[1]] = 1;\n      chapters.push({ id: m[1], name: clean(a.text()) || ('第' + (chapters.length + 1) + '話') });\n    }\n    // 站点章节为旧→新；若首章序号大于末章则反转兜底\n    const num = s => { const m = String(s).match(/第\\s*(\\d+)/); return m ? Number(m[1]) : 0; };\n    if (chapters.length > 1 && num(chapters[0].name) > num(chapters[chapters.length - 1].name)) chapters.reverse();\n    return {\n      title: h1 ? clean(h1.text()) : String(id),\n      cover: img ? abs(base, img.attr('data-original') || img.attr('src')) : '',\n      desc: desc ? clean(desc.text()) : '',\n      author,\n      tags: doc.select('.banner_detail_form p.tip a[href*=\"tag=\"]').map(a => clean(a.text())).filter(Boolean),\n      status,\n      chapters\n    };\n  },\n\n  async pages({ chapterId }) {\n    if (!/^\\d+$/.test(String(chapterId))) throw host.error('E_NOT_FOUND', '无效的章节 id');\n    const { doc, base } = await getDoc('/chapter/' + chapterId);\n    const seen = {};\n    const urls = doc.select('.comicpage img[data-original]')\n      .map(i => abs(base, i.attr('data-original')))\n      .filter(u => /^https:\\/\\//.test(u) && !seen[u] && (seen[u] = 1));\n    if (!urls.length) throw host.error('E_PARSE', '章节里没有找到图片：' + chapterId);\n    return { images: urls.map(url => ({ url })), headers: { Referer: base + '/' } };\n  }\n};\n"
+  }
+}

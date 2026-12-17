@@ -1,0 +1,672 @@
+{
+  "name": "官方源",
+  "plugins": [
+    {
+      "id": "com.pojiaai.subvod",
+      "name": "SUB影视",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/subvod.idjplugin?v=1.1.4",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.1.4",
+      "description": ""
+    },
+    {
+      "id": "com.pojiaai.duanjutv",
+      "name": "短剧TV",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/duanjutv.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.pojiaai.duanjujui",
+      "name": "短剧剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/duanjujui.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hongguo",
+      "name": "红果短剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hongguo.idjplugin?v=2.0.25",
+      "type": "shortdrama",
+      "adult": false,
+      "version": "2.0.25",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.drama91",
+      "name": "91短剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-drama91.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.fyptt",
+      "name": "Fyptt",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-fyptt.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.popkontv-shortvideo",
+      "name": "PopkonTV 短视频",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-popkontv-shortvideo.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.shorties",
+      "name": "Pornhub Shorties",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-shorties.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.redgifs",
+      "name": "RedGifs",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-redgifs.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.soop-shortvideo",
+      "name": "SOOP 短视频",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-soop-shortvideo.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.swag-shortvideo",
+      "name": "SWAG 短视频",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-swag-shortvideo.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.tikporn",
+      "name": "Tik.porn",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-tikporn.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.rouvideo-drama",
+      "name": "肉视频短剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-rouvideo-drama.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.shanekids",
+      "name": "超短剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/shanekids.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.huangguo",
+      "name": "黄果短剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/huangguo.idjplugin?v=1.1.8",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.1.8",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.huangdou",
+      "name": "黄豆短剧",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-huangdou.idjplugin?v=1.0.1",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.novel.fanqie",
+      "name": "番茄小说",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/fanqie.idjplugin?v=1.0.2",
+      "type": "novel",
+      "adult": false,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.music.qq",
+      "name": "QQ 音乐",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/music-qq.idjplugin?v=1.0.2",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.music.catalog",
+      "name": "全平台音乐目录（洛雪伴侣）",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/music-catalog.idjplugin?v=1.0.2",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.music.qishui",
+      "name": "汽水音乐",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/music-qishui.idjplugin?v=1.0.3",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.3",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.music.netease",
+      "name": "网易云音乐",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/music-netease.idjplugin?v=1.0.2",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.music.kugou",
+      "name": "酷狗音乐",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/music-kugou.idjplugin?v=1.0.1",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.video.kanju",
+      "name": "看剧AI",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/kanju.idjplugin?v=1.0.3",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.3",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.av123",
+      "name": "123AV",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-av123.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.tx634",
+      "name": "634影视",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/com.idj.bundled.tx634.idjplugin?v=1.1.3",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.3",
+      "description": ""
+    },
+    {
+      "id": "com.idj.911bl",
+      "name": "911爆料",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/911bl.idjplugin?v=1.0.13",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.13",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.91porn",
+      "name": "91Porn",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/91porn.idjplugin?v=1.0.19",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.19",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.cam4",
+      "name": "CAM4",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-cam4.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.camwhoresbay-recording",
+      "name": "CamwhoresBay 亚洲录播",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-camwhoresbay-recording.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.eporner",
+      "name": "Eporner",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/eporner.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.eroasmr",
+      "name": "EroASMR",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-eroasmr.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.hqporner",
+      "name": "HQPorner",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hqporner.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.hanime",
+      "name": "Hanime.tv",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-hanime.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.hanime1",
+      "name": "Hanime1",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hanime1.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.hentaihaven",
+      "name": "HentaiHaven",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-hentaihaven.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.iwara",
+      "name": "Iwara",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-iwara.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.jable",
+      "name": "Jable",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/jable.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.koreanbj-recording",
+      "name": "KoreanBJ.club 录播",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-koreanbj-recording.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.missav",
+      "name": "MissAV",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/missav.idjplugin?v=1.0.2",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.popkontv-recording",
+      "name": "PopkonTV 录播",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-popkontv-recording.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.pornhub",
+      "name": "Pornhub",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/pornhub.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.redtube",
+      "name": "RedTube",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/redtube.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.rule34video",
+      "name": "Rule34Video",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-rule34video.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.soop",
+      "name": "SOOP",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-soop.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.soop-recording",
+      "name": "SOOP 录播",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-soop-recording.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.spankbang",
+      "name": "SpankBang",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-spankbang.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.supjav",
+      "name": "SupJav",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-supjav.idjplugin?v=1.0.2",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.thumbzilla",
+      "name": "Thumbzilla",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-thumbzilla.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.tubesafari",
+      "name": "TubeSafari",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-tubesafari.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.xnxx",
+      "name": "XNXX",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/xnxx.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.xvideos",
+      "name": "XVideos",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/xvideos.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.xlovecam",
+      "name": "XloveCam",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-xlovecam.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.youporn",
+      "name": "YouPorn",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/youporn.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.ixxx",
+      "name": "iXXX",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-ixxx.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.xhamster",
+      "name": "xHamster",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-xhamster.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.video.thdh",
+      "name": "探花视频",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/thdh.idjplugin?v=1.0.2",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.video.kanju.adult",
+      "name": "看剧AI · 午夜剧场",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/kanju-adult.idjplugin?v=1.0.4",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.rouvideo",
+      "name": "肉视频",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-rouvideo.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.comic.mangadex",
+      "name": "MangaDex",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/mangadex.idjplugin?v=1.0.2",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.comic.baozimh",
+      "name": "包子漫画",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/baozimh.idjplugin?v=1.0.2",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.jm18comic",
+      "name": "18comic 禁漫",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/jm18comic.idjplugin?v=1.0.2",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.cosplaytele",
+      "name": "CosplayTele",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-cosplaytele.idjplugin?v=1.0.2",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.danbooru",
+      "name": "Danbooru",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-danbooru.idjplugin?v=1.0.1",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.ehentai",
+      "name": "E-Hentai",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-ehentai.idjplugin?v=1.0.1",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.gelbooru",
+      "name": "Gelbooru",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-gelbooru.idjplugin?v=1.0.1",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.komikindo",
+      "name": "Komikindo",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/komikindo.idjplugin?v=1.0.1",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.manga18fx",
+      "name": "Manga18fx",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/manga18fx.idjplugin?v=1.0.1",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.nudecosplay",
+      "name": "NudeCosplay",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-nudecosplay.idjplugin?v=1.0.2",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.pixibb",
+      "name": "PixiBB",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-pixibb.idjplugin?v=1.0.2",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.pornpics",
+      "name": "PornPics",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-pornpics.idjplugin?v=1.0.1",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.nhentai",
+      "name": "nhentai",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-nhentai.idjplugin?v=1.0.1",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.yandere",
+      "name": "yande.re",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-yandere.idjplugin?v=1.0.1",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.manwa",
+      "name": "漫蛙漫画",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/manwa.idjplugin?v=1.0.1",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.hp.wnacg",
+      "name": "绅士漫画",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/official74/hp-wnacg.idjplugin?v=1.0.2",
+      "type": "comic",
+      "adult": true,
+      "version": "1.0.2",
+      "description": ""
+    }
+  ],
+  "cms": []
+}

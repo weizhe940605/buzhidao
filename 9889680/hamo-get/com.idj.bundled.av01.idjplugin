@@ -1,0 +1,54 @@
+{
+ "manifest": {
+  "schema": 1,
+  "version": "1.0.2",
+  "author": {
+   "name": "大佬666"
+  },
+  "type": "video",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "av01.js",
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "settings": [],
+  "id": "com.idj.bundled.av01",
+  "name": "AV01",
+  "description": "",
+  "permissions": {
+   "http": [
+    "www.av01.media",
+    "files.iw01.xyz",
+    "customers.iw01.xyz"
+   ],
+   "media": [
+    "*.av01.media",
+    "*.av01.tv",
+    "customers.iw01.xyz",
+    "files.iw01.xyz"
+   ],
+   "cloudflare": false,
+   "storage": true,
+   "login": false
+  },
+  "integrity": {
+   "files": {
+    "av01.js": "sha256-ZwPj2qv2toMhxE+BbFhCLCDDc/BTdQ7kpSqxgOuGzug="
+   }
+  },
+  "update": {
+   "url": "https://cdn.jsdelivr.net/gh/9889680-pixel/iduanju-plugins@main/hamo-get/com.idj.bundled.av01.idjplugin"
+  }
+ },
+ "files": {
+  "av01.js": "'use strict';\n/* AV01 (av01.media) — i短剧插件 v1.0.0\n * 来源：AVPlay 静态逆向 (service/av01) + 站方公开接口实测。\n * App 内仅搜索/解析；本站接口本身支持最新/热门/标签/搜索/详情，插件做全量浏览。\n * 播放链：geo(files.iw01.xyz/edge/geo.js?json) -> cdn-access(customers.iw01.xyz)\n *   -> master.m3u8 选 <=1080p 变体 -> 变体 URL 带 access_token&segment_path=hls，\n *   变体清单内分片为 customers.iw01.xyz/hls/...?access_token=...（IP 绑定，手机同 IP 可用）。\n * 封面：static.av01.tv/media/videos/tmb/{id}/1.jpg/...?access_token=<geo JWT>。\n */\nvar BASE = 'https://www.av01.media';\nvar GEO_URL = 'https://files.iw01.xyz/edge/geo.js?json';\nvar UA = 'Mozilla/5.0 (Linux; Android 15; 22081212C) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36';\nfunction fail(code, message) {\n  if (typeof host !== 'undefined' && host && typeof host.error === 'function') throw host.error(code, message);\n  throw new Error((code ? code + ': ' : '') + message);\n}\nfunction headers(extra) {\n  var h = { 'Accept': 'application/json, text/plain, */*', 'Referer': BASE + '/', 'User-Agent': UA };\n  if (extra) for (var k in extra) h[k] = extra[k];\n  return h;\n}\nasync function httpReq(url, method, body, extraHeaders) {\n  var res = await host.http.request({ url: url, method: method || 'GET', headers: headers(extraHeaders), body: body });\n  var text = res && res.body != null ? String(res.body) : '';\n  return { status: (res && res.status) || 0, body: text };\n}\nasync function apiJson(url, method, bodyObj) {\n  var body = bodyObj ? JSON.stringify(bodyObj) : undefined;\n  var res = await httpReq(url, method, body, bodyObj ? { 'Content-Type': 'application/json' } : null);\n  if (res.status !== 200) fail('E_HTTP', 'AV01 接口 HTTP ' + res.status);\n  try { return JSON.parse(res.body); } catch (e) { fail('E_JSON', 'AV01 接口返回不是 JSON'); }\n}\nvar geoCache = null, geoAt = 0;\nasync function getGeo() {\n  if (geoCache && Date.now() - geoAt < 240000) return geoCache;\n  try {\n    var res = await httpReq(GEO_URL, 'GET');\n    if (res.status === 200) { geoCache = JSON.parse(res.body); geoAt = Date.now(); return geoCache; }\n  } catch (e) {}\n  return geoCache;\n}\nfunction cn(obj, fallback) {\n  if (!obj) return fallback || '';\n  if (typeof obj === 'string') return obj;\n  return obj.cn || obj.tw || obj.en || fallback || '';\n}\nfunction fmtDur(sec) {\n  sec = Number(sec) || 0; if (!sec) return '';\n  var h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;\n  function p(n) { return (n < 10 ? '0' : '') + n; }\n  return (h ? h + ':' + p(m) : m) + ':' + p(s);\n}\nasync function toItems(videos) {\n  var geo = await getGeo();\n  var token = geo && geo.access_token ? String(geo.access_token) : '';\n  return (videos || []).map(function (v) {\n    var title = cn(v.title_translations, v.title || '');\n    var actresses = (v.actresses || []).map(function (a) { return cn(a.name_translations, a.name || ''); }).filter(Boolean);\n    return {\n      id: String(v.id),\n      title: (v.dvd_id ? v.dvd_id + ' ' : '') + title,\n      cover: token ? 'https://static.av01.tv/media/videos/tmb/' + v.id + '/1.jpg/format=webp/wlv=480?access_token=' + encodeURIComponent(token) : '',\n      desc: cn(v.description_translations, v.description || ''),\n      remarks: [fmtDur(v.duration), actresses.join(' / ')].filter(Boolean).join(' · '),\n      total: 1\n    };\n  });\n}\nfunction hasMore(data, page) {\n  var p = (data && data.pagination) || {};\n  return !!(p.totalPages && page < p.totalPages);\n}\nasync function home() {\n  var data = await apiJson(BASE + '/api/v1/videos/types/latest?page=1&limit=24');\n  var cats = [{ id: 'latest', name: '最新' }, { id: 'hottest', name: '热门' }];\n  try {\n    var tags = await apiJson(BASE + '/api/v1/tags/by-score?page=1&limit=14');\n    (tags.tags || []).forEach(function (t) {\n      var name = cn(t.name_translations, t.name || '');\n      if (name) cats.push({ id: 'tag:' + t.id, name: name });\n    });\n  } catch (e) {}\n  return { categories: cats, items: await toItems(data.videos) };\n}\nasync function category(args) {\n  var id = String((args && args.id) || 'latest');\n  var page = Number((args && args.page) || 1) || 1;\n  var url;\n  if (id.indexOf('tag:') === 0) url = BASE + '/api/v1/videos/tag/' + encodeURIComponent(id.slice(4)) + '?page=' + page + '&limit=24';\n  else if (id === 'hottest') url = BASE + '/api/v1/videos/types/hottest?page=' + page + '&limit=24';\n  else url = BASE + '/api/v1/videos/types/latest?page=' + page + '&limit=24';\n  var data = await apiJson(url);\n  return { items: await toItems(data.videos), page: page, hasMore: hasMore(data, page) };\n}\nasync function search(args) {\n  var keyword = String((args && args.keyword) || '').trim();\n  if (!keyword) return { items: [], hasMore: false };\n  var page = Number((args && args.page) || 1) || 1;\n  var data = await apiJson(BASE + '/api/v1/videos/search?lang=cn&include_facets=true', 'POST',\n    { query: keyword, pagination: { page: page, limit: 24 } });\n  return { items: await toItems(data.videos), page: page, hasMore: hasMore(data, page) };\n}\nasync function detail(args) {\n  var id = String((args && args.id) || '').trim();\n  if (!id) fail('E_ARGS', '详情缺少视频 id');\n  var v = await apiJson(BASE + '/api/v1/videos/' + encodeURIComponent(id) + '?lang=cn');\n  var items = await toItems([v]);\n  var actresses = (v.actresses || []).map(function (a) { return cn(a.name_translations, a.name || ''); }).filter(Boolean);\n  var tags = (v.tags || []).map(function (t) { return cn(t.name_translations, t.name || ''); }).filter(Boolean);\n  var maker = cn(v.maker_translations, v.maker || '');\n  var director = cn(v.director_translations, v.director || '');\n  var info = [];\n  if (v.dvd_id) info.push('番号：' + v.dvd_id);\n  if (actresses.length) info.push('女优：' + actresses.join(' / '));\n  if (maker) info.push('片商：' + maker);\n  if (director) info.push('导演：' + director);\n  if (v.published_time) info.push('发行：' + String(v.published_time).slice(0, 10));\n  if (v.duration) info.push('时长：' + fmtDur(v.duration));\n  if (v.views) info.push('观看：' + v.views);\n  var summary = cn(v.description_translations, v.description || '');\n  return {\n    title: items[0].title,\n    cover: items[0].cover,\n    desc: (summary ? summary + '\\n\\n' : '') + info.join('\\n'),\n    tags: tags,\n    author: actresses.join(' / '),\n    category: maker,\n    remark: v.dvd_id || '',\n    lines: [{ name: 'AV01', episodes: [{ id: id, name: '正片' }] }]\n  };\n}\nasync function play(args) {\n  var id = String((args && (args.episodeId || args.id)) || '').trim();\n  if (!id) fail('E_ARGS', '播放缺少视频 id');\n  var geo = await getGeo();\n  if (!geo || !geo.token_v2) fail('E_GEO', 'AV01 geo 凭证获取失败');\n  var q = 'token_v2=' + encodeURIComponent(geo.token_v2) + '&expires=' + encodeURIComponent(geo.expires || '') + '&ip=' + encodeURIComponent(geo.ip || '');\n  var cdn = await apiJson('https://customers.iw01.xyz/api/v1/videos/' + encodeURIComponent(id) + '/cdn-access?' + q);\n  if (!cdn || !cdn.access_token) fail('E_CDN', 'AV01 CDN 凭证获取失败');\n  var master = await httpReq(BASE + '/api/v1/videos/' + encodeURIComponent(id) + '/manifest/master.m3u8', 'GET');\n  if (master.status !== 200 || master.body.indexOf('#EXTM3U') < 0) fail('E_MANIFEST', 'AV01 播放清单获取失败 HTTP ' + master.status);\n  var lines = master.body.split(/\\r?\\n/), best = '', bestH = -1;\n  for (var i = 0; i < lines.length; i++) {\n    var m = lines[i].match(/RESOLUTION=\\d+x(\\d+)/);\n    if (lines[i].indexOf('#EXT-X-STREAM-INF') >= 0 && m) {\n      var h = Number(m[1]) || 0;\n      var next = (lines[i + 1] || '').trim();\n      if (next && h <= 1080 && h > bestH) { bestH = h; best = next; }\n    }\n  }\n  if (!best) fail('E_MANIFEST', 'AV01 清单里没有可播放变体');\n  var file = best.split('?')[0];\n  var url = BASE + '/api/v1/videos/' + encodeURIComponent(id) + '/manifest/' + file +\n    '?access_token=' + encodeURIComponent(cdn.access_token) + '&segment_path=hls';\n  return { streams: [{ name: 'AV01 ' + (bestH ? bestH + 'p' : ''), url: url, format: 'hls',\n    headers: { 'Referer': BASE + '/', 'User-Agent': UA, 'cdn-access-token': String(cdn.access_token) } }] };\n}\nexport default { home: home, category: category, search: search, detail: detail, play: play };\n"
+ }
+}

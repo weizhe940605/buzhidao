@@ -1,0 +1,57 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.bundled.komikindo",
+    "name": "Komikindo",
+    "version": "1.1.3",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "comic",
+    "adult": true,
+    "language": [
+      "id",
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "komikindo.click"
+      ],
+      "media": [
+        "komikindo.click",
+        "linksaya.com",
+        "*.linksaya.com",
+        "i0.wp.com",
+        "i1.wp.com",
+        "i2.wp.com",
+        "i3.wp.com"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "pages",
+      "filterPanel"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/manga/komikindo.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-HtK5fFgcnr9JVndNy8IK0SK50Tsua0GPk6nC9+IcRfU="
+      }
+    }
+  },
+  "files": {
+    "main.js": "// Komikindo（komikindo.click，MangaThemesia 主题）· i短剧 idj1 漫画插件\nconst SITE = 'https://komikindo.click';\nconst REF = { Referer: SITE + '/' };\n\nfunction abs(u) {\n  if (!u) return '';\n  u = String(u).trim();\n  if (u.startsWith('//')) return 'https:' + u;\n  if (u.startsWith('/')) return SITE + u;\n  return u.replace(/^http:\\/\\//, 'https://'); // 图床同时支持 https；App 只允许 https\n}\nfunction slugOf(href) { const m = String(href || '').match(/\\/manga\\/([^/?#]+)/); return m ? m[1] : ''; }\n\nasync function getText(path) {\n  const res = await host.http.request({ url: abs(path), headers: REF, timeout: 15000 });\n  if (res.status === 404) throw host.error('E_NOT_FOUND', '页面不存在：' + path);\n  if (res.status < 200 || res.status >= 300) throw host.error('E_HTTP', 'HTTP ' + res.status + '：' + path);\n  return res;\n}\nasync function getDoc(path) { const r = await getText(path); return host.html.parse(r.body, r.url); }\n\nfunction parseCards(doc) {\n  const items = [], seen = {};\n  for (const a of doc.select('.bsx a[href*=\"/manga/\"]')) {\n    const id = slugOf(a.attr('href'));\n    if (!id || seen[id]) continue;\n    seen[id] = 1;\n    const img = a.selectFirst('img');\n    const tt = a.selectFirst('.tt');\n    const ep = a.selectFirst('.epxs');\n    const type = a.selectFirst('.typename');\n    items.push({\n      id,\n      title: (a.attr('title') || (tt ? tt.text() : '')).trim(),\n      cover: img ? abs(img.attr('src') || img.attr('data-src')) : '',\n      remarks: ep ? chapterName(ep.text()) : '',\n      tags: type && type.text().trim() ? [zhTag(type.text())] : []\n    });\n  }\n  return items;\n}\nfunction hasNext(doc, page) {\n  if (doc.selectFirst('.hpage a.r, a.next.page-numbers')) return true;\n  const n = page + 1;\n  return doc.select('a.page-numbers').some(a => { const h = a.attr('href'); return h.includes('page/' + n + '/') || h.includes('page=' + n); });\n}\n\nconst SORTS = [['update', '最近更新'], ['popular', '热门排行'], ['latest', '最新上架']];\nconst GENRES = [\n  ['manhwa', '韩漫'], ['manga', '日漫'], ['full-color', '全彩'], ['romance', '浪漫'], ['drama', '剧情'],\n  ['comedy', '喜剧'], ['harem', '后宫'], ['fantasy', '奇幻'], ['mature', '成熟'], ['milf', '熟女'], ['webtoon', '条漫']\n];\nconst CATEGORIES = SORTS.map(([id, name]) => ({ id, name, group: '推荐', isRank: id === 'popular' }))\n  .concat(GENRES.map(([id, name]) => ({ id: 'g:' + id, name, group: '题材' })));\nconst TAG_ZH = {\n  manhwa: '韩漫', manga: '日漫', manhua: '国漫', 'full color': '全彩', romance: '浪漫', drama: '剧情',\n  comedy: '喜剧', harem: '后宫', fantasy: '奇幻', mature: '成熟', milf: '熟女', webtoon: '条漫',\n  action: '动作', isekai: '异世界', seinen: '青年', mystery: '悬疑', psychological: '心理', supernatural: '超自然'\n};\nfunction zhTag(t) { const s = String(t || '').trim(); return TAG_ZH[s.toLowerCase()] || s; }\n// \"Chapter 12\" / \"Ch. 12.5 - 标题\" → \"第12话\" / \"第12.5话 · 标题\"；其它原样保留\nfunction chapterName(raw, i) {\n  const t = String(raw || '').replace(/\\s+/g, ' ').trim();\n  const m = t.match(/^(?:chapter|ch\\.?|episode|ep\\.?)\\s*([0-9]+(?:\\.[0-9]+)?)\\s*(?:[-–—:：]\\s*(.+))?$/i);\n  if (m) return '第' + m[1] + '话' + (m[2] ? ' · ' + m[2].trim() : '');\n  return t || (i == null ? '' : '第' + (i + 1) + '话');\n}\n\n\nexport default {\n  async home() {\n    const doc = await getDoc('/manga/?page=1&order=update');\n    return { categories: CATEGORIES, items: parseCards(doc), hasMore: hasNext(doc, 1) };\n  },\n\n  async filterPanel() {\n    return { rows: [\n      { type: 'genre', name: '题材', selectType: 'single',\n        items: [{ id: 'g:', name: '全部' }].concat(GENRES.map(g => ({ id: 'g:' + g[0], name: g[1] }))) },\n      { type: 'sort', name: '排序', selectType: 'single',\n        items: SORTS.map(s => ({ id: 'sort:' + s[0], name: s[1] })) },\n    ] };\n  },\n\n  async category({ id, page = 1, filters }) {\n    let path;\n    if (id === '__filter') {\n      const f = Array.isArray(filters) ? filters : [];\n      const genre = (f.find(x => String(x).startsWith('g:')) || 'g:').slice(2);\n      const sort = (f.find(x => String(x).startsWith('sort:')) || 'sort:update').slice(5);\n      const okSort = SORTS.some(s => s[0] === sort) ? sort : 'update';\n      if (genre && GENRES.some(g => g[0] === genre)) {\n        // 题材页沿用现有 /genres/ 路径；order 是列表页已有的排序参数，站点不认也会忽略\n        path = '/genres/' + genre + '/' + (page > 1 ? 'page/' + page + '/' : '')\n          + (okSort !== 'update' ? '?order=' + encodeURIComponent(okSort) : '');\n      } else {\n        path = '/manga/?page=' + page + '&order=' + encodeURIComponent(okSort);\n      }\n    } else {\n      path = id.startsWith('g:')\n        ? '/genres/' + id.slice(2) + '/' + (page > 1 ? 'page/' + page + '/' : '')\n        : '/manga/?page=' + page + '&order=' + encodeURIComponent(id);\n    }\n    const doc = await getDoc(path);\n    const items = parseCards(doc);\n    return { items, hasMore: items.length > 0 && hasNext(doc, page) };\n  },\n\n  async search({ keyword, page = 1 }) {\n    const doc = await getDoc((page > 1 ? '/page/' + page + '/' : '/') + '?s=' + encodeURIComponent(keyword));\n    const items = parseCards(doc);\n    return { items, hasMore: items.length > 0 && hasNext(doc, page) };\n  },\n\n  async detail({ id }) {\n    const doc = await getDoc('/manga/' + id + '/');\n    const h1 = doc.selectFirst('h1.entry-title');\n    const img = doc.selectFirst('.thumb img');\n    const desc = doc.selectFirst('.entry-content-single');\n    let status = '', typeTag = '';\n    const authors = [];\n    for (const tr of doc.select('.infotable tr')) {\n      const tds = tr.select('td');\n      if (tds.length < 2) continue;\n      const k = tds[0].text().trim().toLowerCase(), v = tds[1].text().replace(/\\s+/g, ' ').trim();\n      if (k === 'status' && v && v !== '-') status = /complete|tamat|finished/i.test(v) ? 'completed' : 'ongoing';\n      if ((k === 'author' || k === 'artist') && v && v !== 'N/A' && v !== '-' && authors.indexOf(v) < 0) authors.push(v);\n      if (k === 'type' && v) typeTag = zhTag(v);\n    }\n    const chapters = [], seen = {};\n    for (const a of doc.select('#chapterlist li a')) {\n      const href = a.attr('href');\n      const m = href.match(/^https:\\/\\/komikindo\\.click\\/([^/?#]+)\\/?$/);\n      if (!m || seen[m[1]] || !/chapter/i.test(m[1])) continue;\n      seen[m[1]] = 1;\n      const num = a.selectFirst('.chapternum');\n      chapters.push({ id: m[1], name: (num ? num.text() : a.text()).trim() });\n    }\n    chapters.reverse(); // 新→旧 改为 旧→新\n    chapters.forEach((c, i) => { c.name = chapterName(c.name, i); });\n    const tags = [...new Set(\n      doc.select('.seriestugenre a, .mgen a').map(a => zhTag(a.text())).filter(Boolean)\n        .concat(typeTag ? [typeTag] : [])\n    )];\n    return {\n      title: h1 ? h1.text().trim() : id,\n      cover: img ? abs(img.attr('src') || img.attr('data-src')) : '',\n      desc: desc ? desc.text().replace(/\\s+/g, ' ').trim() : '',\n      author: authors.join(' / '),\n      tags,\n      status,\n      chapters\n    };\n  },\n\n  async pages({ chapterId }) {\n    const r = await getText('/' + chapterId + '/');\n    const m = r.body.match(/ts_reader\\.run\\((\\{[\\s\\S]*?\\})\\);/);\n    let urls = [];\n    if (m) {\n      try {\n        const o = JSON.parse(m[1]);\n        const src = (o.sources || []).find(s => (s.images || []).length) || {};\n        urls = (src.images || []).map(abs);\n      } catch (e) { host.log('ts_reader JSON 解析失败', String(e)); }\n    }\n    if (!urls.length) urls = host.html.parse(r.body, r.url).select('#readerarea img').map(i => abs(i.attr('src') || i.attr('data-src')));\n    urls = urls.filter(u => /^https:\\/\\//.test(u));\n    if (!urls.length) throw host.error('E_PARSE', '章节里没有找到图片：' + chapterId);\n    return { images: urls.map(url => ({ url })), headers: REF };\n  }\n};\n"
+  }
+}

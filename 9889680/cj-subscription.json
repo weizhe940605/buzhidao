@@ -1,0 +1,159 @@
+{
+  "name": "蝴蝶影视合集",
+  "plugins": [
+    {
+      "id": "com.idj.ext.baofengzy",
+      "name": "暴风资源",
+      "manifest": "cj-hamo/baofengzy.idjplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.7",
+      "description": ""
+    },
+    {
+      "id": "com.zjuhe.video.dbku",
+      "name": "独播库",
+      "manifest": "cj-hamo/dbku.idjplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.3",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.feifanzy",
+      "name": "非凡资源",
+      "manifest": "cj-hamo/feifanzy.idjplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.6",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.yinghuazy",
+      "name": "樱花资源",
+      "manifest": "cj-hamo/yinghuazy.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.5",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.zy360",
+      "name": "360资源",
+      "manifest": "cj-hamo/zy360.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.5",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.zuidazy",
+      "name": "最大资源",
+      "manifest": "cj-hamo/zuidazy.idjplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.6",
+      "description": ""
+    },
+    {
+      "id": "com.idj.hope.libvio",
+      "name": "LibVIO",
+      "manifest": "cj-hamo/libvio.idjplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.300",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.hanxiaoquan",
+      "name": "韩小圈",
+      "manifest": "cj-hamo/hanxiaoquan.idjplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.18",
+      "description": ""
+    },
+    {
+      "id": "com.zjuhe.video.xianyu",
+      "name": "咸鱼影视",
+      "manifest": "cj-hamo/xianyu.idjplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.3",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.youtube",
+      "name": "YouTube",
+      "manifest": "cj-hamo/youtube.idjplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.5",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.xifan",
+      "name": "喜番短剧",
+      "manifest": "cj-hamo/xifan.idjplugin",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.23",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.qmdj",
+      "name": "七猫短剧",
+      "manifest": "cj-hamo/qmdj.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.17",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.aiduanju",
+      "name": "短剧大全",
+      "manifest": "cj-hamo/aiduanju.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.19",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.music.netease",
+      "name": "网易云音乐",
+      "manifest": "cj-hamo/netease.idjplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.3",
+      "description": ""
+    },
+    {
+      "id": "com.idj.baka.kw",
+      "name": "酷我音乐",
+      "manifest": "cj-hamo/kw.idjplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.1.8",
+      "description": ""
+    },
+    {
+      "id": "com.iduanju.music.kugou",
+      "name": "酷狗音乐",
+      "manifest": "cj-hamo/kugou.idjplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.idj.baka.mg",
+      "name": "咪咕音乐",
+      "manifest": "cj-hamo/mg.idjplugin",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.9",
+      "description": ""
+    }
+  ],
+  "cms": []
+}

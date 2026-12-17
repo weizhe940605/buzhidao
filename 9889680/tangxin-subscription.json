@@ -1,0 +1,33 @@
+{
+  "name": "糖心",
+  "plugins": [
+    {
+      "id": "com.idj.ext.zaketxfans",
+      "name": "糖心Fans",
+      "manifest": "https://cdn.jsdelivr.net/gh/9889680-pixel/iduanju-plugins@main/zjuhe/com.idj.ext.zaketxfans.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": ""
+    },
+    {
+      "id": "com.idj.bundled.tangxin",
+      "name": "糖心Vlog",
+      "manifest": "https://cdn.jsdelivr.net/gh/9889680-pixel/iduanju-plugins@main/zjuhe/com.idj.bundled.tangxin.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.17",
+      "description": ""
+    },
+    {
+      "id": "com.eric.idj.tangxin",
+      "name": "糖心Vlog",
+      "manifest": "https://cdn.jsdelivr.net/gh/9889680-pixel/iduanju-plugins@main/zjuhe/com.eric.idj.tangxin.idjplugin",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    }
+  ],
+  "cms": []
+}

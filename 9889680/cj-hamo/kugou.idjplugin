@@ -1,0 +1,73 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.iduanju.music.kugou",
+  "name": "酷狗音乐",
+  "version": "1.0.2",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "music",
+  "adult": false,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.6",
+  "entry": "main.js",
+  "loginUrl": "https://www.kugou.com/",
+  "permissions": {
+   "http": [
+    "www.kugou.com",
+    "m.kugou.com",
+    "mobilecdn.kugou.com",
+    "mobilecdnbj.kugou.com",
+    "lyrics.kugou.com",
+    "wwwapi.kugou.com"
+   ],
+   "media": [
+    "*.kugou.com",
+    "*.kgimg.com",
+    "*.kugou.net"
+   ],
+   "storage": false,
+   "login": true,
+   "cookieShare": [
+    {
+     "from": "www.kugou.com",
+     "to": [
+      "wwwapi.kugou.com",
+      "m.kugou.com"
+     ],
+     "names": [
+      "t",
+      "KugooID",
+      "kg_mid",
+      "kg_dfid"
+     ]
+    }
+   ],
+   "cloudflare": true
+  },
+  "capabilities": [
+   "play",
+   "search",
+   "charts",
+   "lyrics",
+   "accountProfile",
+   "accountLogout"
+  ],
+  "settings": [],
+  "integrity": {
+   "files": {
+    "main.js": "sha256-cWgOKHuqe9KYdJL6P0CldSpldNI5ITxXrLWiJ7yKjT8="
+   }
+  },
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/cj-hamo/kugou.idjplugin"
+  }
+ },
+ "files": {
+  "main.js": "\nconst __cf_real_host__ = globalThis.host;\nconst __cf_strip_ua__ = false;\nconst __cf_state__ = { challenged: {}, failedUntil: {} };\nfunction __cf_is_browser_ua__(v) {\n  const s = String(v || '');\n  return /^Mozilla\\/5\\.0/.test(s) && s.indexOf('AppleWebKit') >= 0 && !/(NeteaseMusic|QQMusic|Kugou|Kuwo|MusicFree|okhttp|Dalvik)/i.test(s);\n}\nfunction __cf_clean_headers__(headers, strip) {\n  const out = {};\n  for (const k of Object.keys(headers || {})) {\n    if (strip && k.toLowerCase() === 'user-agent' && __cf_is_browser_ua__(headers[k])) continue;\n    out[k] = headers[k];\n  }\n  return out;\n}\nfunction __cf_is_true_challenge__(r) {\n  if (!r) return false;\n  const h = r.headers || {};\n  for (const k of Object.keys(h)) {\n    if (k.toLowerCase() === 'cf-mitigated' && String(h[k]).trim().toLowerCase() === 'challenge') return true;\n  }\n  if (typeof r.body !== 'string') {\n    // JSON mode: HTML interstitial fails JSON parsing and comes back null.\n    let ct = '';\n    for (const k of Object.keys(h)) if (k.toLowerCase() === 'content-type') ct = String(h[k]).toLowerCase();\n    return (r.body == null) && ct.indexOf('text/html') >= 0 && [403, 503, 429].indexOf(Number(r.status)) >= 0;\n  }\n  const head = r.body.slice(0, 8000).toLowerCase();\n  const m = head.match(/<title[^>]*>([^<]*)<\\/title>/);\n  const title = m ? m[1] : '';\n  if (/just a moment|请稍候|請稍候|attention required|please wait|un instant|einen moment|しばらくお待ちください|잠시만 기다리/.test(title)) return true;\n  return head.indexOf('window._cf_chl_opt') >= 0 || head.indexOf('id=\"challenge-form\"') >= 0 ||\n    head.indexOf(\"id='challenge-form'\") >= 0 || head.indexOf('cf-browser-verification') >= 0 ||\n    head.indexOf('id=\"challenge-stage\"') >= 0;\n}\nasync function __cf_request__(o) {\n  o = o || {};\n  const url = String(o.url || '');\n  const hm = url.match(/^https?:\\/\\/([^\\/:?#]+)/i);\n  const hostName = hm ? hm[1].toLowerCase() : '';\n  const strip = __cf_strip_ua__ || !!__cf_state__.challenged[hostName];\n  const req = Object.assign({}, o, { headers: __cf_clean_headers__(o.headers, strip) });\n  if (o.cloudflare === false || String(o.cloudflare || '').toLowerCase() === 'off') {\n    return __cf_real_host__.http.request(req);\n  }\n  // First pass never pops: host also treats plain 403/503 from a Cloudflare-fronted\n  // API (small JSON/text error) as a challenge, which made verification sheets\n  // appear again and again for errors verification cannot fix.\n  const first = await __cf_real_host__.http.request(Object.assign({}, req, { cloudflare: 'off' }));\n  if (!__cf_is_true_challenge__(first)) return first;\n  if (hostName) __cf_state__.challenged[hostName] = 1;\n  const now = Date.now();\n  if (hostName && __cf_state__.failedUntil[hostName] > now) return first;\n  try {\n    // Real interstitial: one verification attempt, with browser UA removed so the\n    // clearance cookie (bound to the verification WebView UA) stays valid afterwards.\n    const second = await __cf_real_host__.http.request(Object.assign({}, req, {\n      headers: __cf_clean_headers__(o.headers, true), cloudflare: 'auto'\n    }));\n    if (__cf_is_true_challenge__(second) && hostName) __cf_state__.failedUntil[hostName] = now + 600000;\n    return second;\n  } catch (e) {\n    if (e && e.code === 'E_CF_REQUIRED' && hostName) __cf_state__.failedUntil[hostName] = now + 600000;\n    throw e;\n  }\n}\nconst __cf_host__ = Object.assign({}, __cf_real_host__, {\n  http: Object.assign({}, __cf_real_host__.http, {\n    request: __cf_request__,\n    get: (url, o) => __cf_request__(Object.assign({}, o || {}, { url: String(url) })),\n    post: (url, body, o) => __cf_request__(Object.assign({}, o || {}, { url: String(url), method: 'POST', body: body }))\n  })\n});\nfunction __cf_wrap__(host) {\n// 酷狗音乐 · iDuanJu idj1 外部音乐插件\nconst UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';\nconst CHARTS = [\n  [8888, '酷狗 TOP500', '每天更新'],\n  [6666, '酷狗飙升榜', '每天更新'],\n  [31308, '华语新歌榜', '每天更新']\n];\n\nasync function getJson(url, headers) {\n  const r = await host.http.request({\n    url,\n    direct: true,\n    headers: Object.assign({ 'User-Agent': UA }, headers || {}),\n    responseType: 'json',\n    timeout: 15000\n  });\n  return (r.body && typeof r.body === 'object') ? r.body : {};\n}\n\nfunction httpsUrl(u) {\n  return String(u || '').trim().replace('{size}', '400').replace(/^http:\\/\\//i, 'https://');\n}\n\nreturn {\n  async search({ keyword = '', limit = 15 }) {\n    const q = String(keyword || '').trim();\n    if (!q) return { items: [] };\n    const o = await getJson(`https://mobilecdn.kugou.com/api/v3/search/song?format=json&keyword=${encodeURIComponent(q)}&page=1&pagesize=${Math.min(limit, 25)}`);\n    const info = (o.data && Array.isArray(o.data.info)) ? o.data.info : [];\n    return {\n      items: info.map(s => {\n        const hash = String(s.hash || '').trim();\n        const title = String(s.songname || '').trim();\n        if (!hash || !title) return null;\n        return {\n          id: hash,\n          title,\n          artist: String(s.singername || '未知歌手'),\n          album: String(s.album_name || ''),\n          cover: '',\n          duration: Math.max(30, Number(s.duration || 210)),\n          quality: 'HQ / 换源',\n          entitlement: 'full',\n          extraHash: hash,\n          albumId: String(s.album_id || ''),\n          lxPlatform: 'kg'\n        };\n      }).filter(Boolean)\n    };\n  },\n\n  async charts() {\n    const items = [];\n    for (const [rankId, name, freq] of CHARTS) {\n      try {\n        const o = await getJson(`https://mobilecdnbj.kugou.com/api/v3/rank/song?rankid=${rankId}&page=1&pagesize=30&plat=0&version=9108`);\n        const info = (o.data && Array.isArray(o.data.info)) ? o.data.info : [];\n        const tracks = info.map(s => {\n          const hash = String(s.hash || '').trim();\n          const fn = String(s.filename || '').trim();\n          if (!hash || !fn) return null;\n          const parts = fn.split(' - ');\n          const artist = parts.length >= 2 ? parts[0].trim() : '未知歌手';\n          const title = parts.length >= 2 ? parts.slice(1).join(' - ').trim() : fn;\n          return {\n            id: hash,\n            title,\n            artist,\n            album: String(s.remark || ''),\n            cover: httpsUrl(s.album_sizable_cover || ''),\n            duration: Math.max(30, Number(s.duration || 210)),\n            quality: 'HQ',\n            entitlement: 'full',\n            extraHash: hash,\n            albumId: String(s.album_id || ''),\n            lxPlatform: 'kg'\n          };\n        }).filter(Boolean);\n        if (!tracks.length) continue;\n        items.push({\n          id: String(rankId),\n          name,\n          subtitle: freq,\n          updatedLabel: '每日更新 · ' + freq,\n          cover: (tracks[0] && tracks[0].cover) || '',\n          tracks\n        });\n      } catch (_) {}\n    }\n    return { items };\n  },\n\n  async lyrics({ id, title = '', artist = '', extraHash = '' }) {\n    const hash = String(extraHash || id || '').trim();\n    const kw = encodeURIComponent(`${artist}-${title}`);\n    const url = hash\n      ? `https://lyrics.kugou.com/search?ver=1&man=yes&client=pc&hash=${encodeURIComponent(hash)}&keyword=${kw}`\n      : `https://lyrics.kugou.com/search?ver=1&man=yes&client=pc&keyword=${kw}`;\n    const s = await getJson(url);\n    const cand = Array.isArray(s.candidates) ? s.candidates[0] : null;\n    if (!cand || !cand.id || !cand.accesskey) return { lrc: '' };\n    const dl = await getJson(`https://lyrics.kugou.com/download?ver=1&client=pc&id=${encodeURIComponent(cand.id)}&accesskey=${encodeURIComponent(cand.accesskey)}&fmt=lrc&charset=utf8`);\n    const content = String(dl.content || '').trim();\n    if (!content) return { lrc: '' };\n    return { lrc: host.codec.base64Decode(content) };\n  },\n\n  async play({ id, extraHash = '' }) {\n    const hash = String(extraHash || id || '').trim();\n    if (!hash) return {};\n    try {\n      const o = await getJson(`https://m.kugou.com/app/i/getSongInfo.php?cmd=playInfo&hash=${encodeURIComponent(hash)}`, { Referer: 'https://m.kugou.com/' });\n      const u = String(o.url || (Array.isArray(o.backup_url) && o.backup_url[0]) || '').trim();\n      if (u) {\n        return {\n          url: u.replace(/^http:\\/\\//i, 'https://'),\n          quality: 'MP3 128k',\n          entitlement: Number(o.privilege || 0) >= 8 ? 'preview' : 'full'\n        };\n      }\n    } catch (_) {}\n    return {};\n  },\n\n  async accountProfile() {\n    try {\n      const o = await getJson('https://wwwapi.kugou.com/yy/index.php?r=user/getinfo', { Referer: 'https://www.kugou.com/' });\n      const d = o.data || {};\n      if (d.nickname) {\n        return {\n          loggedIn: true,\n          id: String(d.userid || ''),\n          nickname: String(d.nickname),\n          avatar: httpsUrl(d.pic || ''),\n          subtitle: '已登录'\n        };\n      }\n    } catch (_) {}\n    return { loggedIn: false };\n  },\n\n  async accountLogout() {\n    return { ok: true };\n  }\n};\n\n}\nexport default __cf_wrap__(__cf_host__);\n"
+ }
+}

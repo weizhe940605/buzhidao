@@ -1,0 +1,51 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.zjuhe.video.xianyu",
+  "name": "咸鱼影视",
+  "version": "1.0.3",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": false,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "www.jxw888.cn"
+   ],
+   "media": [
+    "*.tvapp.eu.org",
+    "*.bfikuncdn.com",
+    "*.modujx13.com",
+    "*.wsyzym3u8.com",
+    "*.wsyzy.org"
+   ],
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/cj-hamo/xianyu.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-dZmzstEblQYv+pcUXeXtTIfpIs5r4tneTIFIB6rgmpE="
+   }
+  }
+ },
+ "files": {
+  "main.js": "/**\n * 咸鱼影视（idj1 · type: \"video\"）\n * 站点：www.jxw888.cn\n * 列表：/ 与 /list/{分类}-{页}.html → a.card[href=/detail/{id}.html]，img 走 /pic.php?u=<编码>\n * 搜索：/?wd=<关键词>\n * 详情：/detail/{id}.html → 内嵌 JSON {\"id\":..,\"name\":..,\"pic\":..,\"content\":..,\"lines\":[{\"name\":..,\"eps\":[{\"t\":..,\"u\":..}]}]}\n * 播放：eps[].u = /fenzhu/play.m3u8?sk=..&v=..&ep=..&line=..&code=..，带详情页 Referer 会 302 到真 m3u8\n */\n\nconst BASE = 'https://www.jxw888.cn';\nconst UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 16_6 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/16.6 Mobile/15E148 Safari/604.1';\nconst HEADERS = { 'User-Agent': UA, 'Referer': BASE + '/' };\n\nconst CATS = [\n  { id: '1', name: '电影' },\n  { id: '2', name: '连续剧' },\n  { id: '3', name: '综艺' },\n  { id: '4', name: '动漫' },\n  { id: '46', name: '短剧' },\n  { id: '35', name: '电影解说' },\n  { id: '36', name: '体育' },\n];\n\nfunction abs(u) {\n  if (!u) return '';\n  if (/^https?:\\/\\//i.test(u)) return u;\n  if (u.indexOf('//') === 0) return 'https:' + u;\n  return BASE + (u.charAt(0) === '/' ? u : '/' + u);\n}\n\nfunction clean(s) {\n  return String(s || '')\n    .replace(/<[^>]+>/g, '')\n    .replace(/&nbsp;/g, ' ')\n    .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\")\n    .replace(/\\s+/g, ' ')\n    .trim();\n}\n\nfunction unesc(s) {\n  return String(s || '').replace(/\\\\u0026/g, '&').replace(/\\\\\\//g, '/').replace(/\\\\\"/g, '\"');\n}\n\nasync function page(url, referer) {\n  const headers = Object.assign({}, HEADERS);\n  if (referer) headers.Referer = referer;\n  const res = await host.http.request({ url, method: 'GET', headers, timeout: 20000 });\n  if (res.status !== 200 || !res.body) throw host.error('E_HTTP', '站点返回 HTTP ' + res.status);\n  return res.body;\n}\n\nfunction parseList(html) {\n  const doc = host.html.parse(html);\n  const out = [];\n  const seen = {};\n  const cards = doc.select('a.card');\n  for (let i = 0; i < cards.length; i++) {\n    const a = cards[i];\n    const href = a.attr('href') || '';\n    const m = /\\/detail\\/(\\d+)\\.html/.exec(href);\n    if (!m || seen[m[1]]) continue;\n    const nm = a.selectFirst('.nm');\n    let title = clean(nm ? nm.text() : '') || clean(a.attr('title'));\n    if (!title) continue;\n    seen[m[1]] = 1;\n    const img = a.selectFirst('img');\n    let cover = img ? (img.attr('src') || img.attr('data-src') || '') : '';\n    cover = abs(cover);\n    const rm = a.selectFirst('.rm');\n    const remark = clean(rm ? rm.text() : '');\n    out.push({ id: m[1], title, cover, desc: remark });\n  }\n  return out;\n}\n\n/** 从详情页里抠出那个内嵌 JSON（按花括号配平） */\nfunction extractJson(html) {\n  const key = '\"lines\":[';\n  const idx = html.indexOf(key);\n  if (idx < 0) return null;\n  let start = html.lastIndexOf('{\"id\":', idx);\n  if (start < 0) start = html.lastIndexOf('{', idx);\n  let depth = 0, inStr = false, esc = false;\n  for (let i = start; i < html.length; i++) {\n    const c = html.charAt(i);\n    if (inStr) {\n      if (esc) { esc = false; continue; }\n      if (c === '\\\\') { esc = true; continue; }\n      if (c === '\"') inStr = false;\n      continue;\n    }\n    if (c === '\"') { inStr = true; continue; }\n    if (c === '{') depth++;\n    else if (c === '}') {\n      depth--;\n      if (depth === 0) {\n        const raw = html.slice(start, i + 1);\n        try { return JSON.parse(raw); } catch (e) { return null; }\n      }\n    }\n  }\n  return null;\n}\n\nexport default {\n  async home() {\n    let items = [];\n    try { items = parseList(await page(BASE + '/')); } catch (e) { items = []; }\n    return { categories: CATS.map((c) => ({ id: c.id, name: c.name })), items };\n  },\n\n  async category({ id, page: pg }) {\n    const p = Math.max(1, parseInt(pg || 1, 10) || 1);\n    const cat = String(id || '1').replace(/[^0-9]/g, '') || '1';\n    const url = BASE + '/list/' + cat + (p > 1 ? '-' + p : '') + '.html';\n    const list = parseList(await page(url));\n    return { items: list, page: p, hasMore: list.length > 0 };\n  },\n\n  async search({ keyword, page: pg }) {\n    const p = Math.max(1, parseInt(pg || 1, 10) || 1);\n    const kw = String(keyword || '').trim();\n    if (!kw) return { items: [], page: p, hasMore: false };\n    const url = BASE + '/?wd=' + encodeURIComponent(kw) + (p > 1 ? '&page=' + p : '');\n    const list = parseList(await page(url));\n    return { items: list, page: p, hasMore: list.length > 0 };\n  },\n\n  async detail({ id }) {\n    const vid = String(id || '').replace(/[^0-9]/g, '');\n    if (!vid) throw host.error('E_ARGS', '缺少影片 id');\n    // 播放数据（lines/eps）只在带集数的详情页里，先取第 1 集页\n    let d = null;\n    try { d = extractJson(await page(BASE + '/detail/' + vid + '-1-0.html')); } catch (e) { d = null; }\n    if (!d) {\n      try { d = extractJson(await page(BASE + '/detail/' + vid + '.html')); } catch (e) { d = null; }\n    }\n    if (!d) throw host.error('E_PARSE', '详情数据解析失败');\n    const lines = [];\n    (d.lines || []).forEach((ln, li) => {\n      const eps = [];\n      (ln.eps || []).forEach((e) => {\n        const u = unesc(e.u || '');\n        if (!u) return;\n        eps.push({ id: u, name: clean(e.t) || ('第' + (eps.length + 1) + '集') });\n      });\n      if (eps.length) lines.push({ name: clean(ln.name) || ('线路' + (li + 1)), episodes: eps });\n    });\n    return {\n      id: vid,\n      title: clean(d.name) || ('影片 ' + vid),\n      cover: abs(d.pic || ''),\n      desc: clean(d.content || '') || clean(d.remarks || ''),\n      lines,\n    };\n  },\n\n  /** 同集换线：按集序找到其它线路里的直链 m3u8 */\n  async altFor(vid, u) {\n    if (!vid) return '';\n    let d = null;\n    try { d = extractJson(await page(BASE + '/detail/' + vid + '-1-0.html')); } catch (e) { return ''; }\n    const lines = (d && d.lines) || [];\n    let li = -1, ei = -1;\n    lines.forEach((ln, i) => {\n      (ln.eps || []).forEach((e, j) => {\n        if (unesc(e.u) === u) { li = i; ei = j; }\n      });\n    });\n    if (ei < 0) return '';\n    for (let i = 0; i < lines.length; i++) {\n      if (i === li) continue;\n      const ep = (lines[i].eps || [])[ei];\n      const cu = ep ? unesc(ep.u) : '';\n      if (!/\\.m3u8(\\?|$)/i.test(cu)) continue;\n      try {\n        const r = await host.http.request({ url: cu, method: 'GET', headers: { 'User-Agent': UA, 'Referer': BASE + '/' }, timeout: 20000 });\n        if (r.status === 200 && String(r.body || '').indexOf('#EXTM3U') >= 0) return cu;\n      } catch (e) { /* 试下一条 */ }\n    }\n    return '';\n  },\n\n  async play({ episodeId, id }) {\n    let u = unesc(episodeId || '');\n    if (!/^https?:\\/\\//i.test(u)) {\n      // 兼容只给影片 id 的调用：取第 1 集\n      const vid = String(id || episodeId || '').replace(/[^0-9]/g, '');\n      if (!vid) throw host.error('E_ARGS', '缺少播放地址');\n      const d = extractJson(await page(BASE + '/detail/' + vid + '-1-0.html'));\n      const ln = d && d.lines && d.lines[0];\n      const ep = ln && ln.eps && ln.eps[0];\n      u = unesc(ep && ep.u);\n      if (!u) throw host.error('E_PARSE', '未取到播放地址');\n    }\n    // 播放地址要带「对应影片的详情页」Referer，否则站点回 {\"code\":0,\"msg\":\"解析失败\"}\n    let vid = String(id || '').replace(/[^0-9]/g, '');\n    if (!vid) { const m = /[?&]v=(\\d+)/.exec(u); if (m) vid = m[1]; }\n    const referer = vid ? BASE + '/detail/' + vid + '-1-0.html' : BASE + '/';\n    const res = await host.http.request({\n      url: u,\n      method: 'GET',\n      headers: { 'User-Agent': UA, 'Referer': referer },\n      timeout: 25000,\n    });\n    if (res.status !== 200 && res.status !== 206) {\n      throw host.error('E_HTTP', '播放地址返回 HTTP ' + res.status);\n    }\n    const body = String(res.body || '');\n    if (body.indexOf('#EXTM3U') >= 0) {\n      return { streams: [{ name: '默认', url: res.url && /\\.m3u8/i.test(res.url) ? res.url : u, format: 'hls', headers: { 'User-Agent': UA, 'Referer': referer } }] };\n    }\n    // 这条线路挂了（常见于 fenzhu 的 youzi 线），去同集的其它线路找直链 m3u8\n    const alt = await this.altFor(vid, u);\n    if (alt) {\n      return { streams: [{ name: '备用线路', url: alt, format: 'hls', headers: { 'User-Agent': UA, 'Referer': BASE + '/' } }] };\n    }\n    throw host.error('E_PLAY', '站点解析失败：' + body.slice(0, 80));\n    return {\n      streams: [{\n        name: '默认',\n        url: finalUrl,\n        format: 'hls',\n        headers: { 'User-Agent': UA, 'Referer': BASE + '/' },\n      }],\n    };\n  },\n};\n"
+ }
+}

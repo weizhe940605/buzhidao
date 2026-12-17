@@ -1,0 +1,15 @@
+{
+ "name": "FreeOK",
+ "plugins": [
+  {
+   "id": "com.idj.freeok",
+   "name": "FreeOK",
+   "manifest": "freeok.idjplugin",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.0",
+   "description": ""
+  }
+ ],
+ "cms": []
+}

@@ -1,0 +1,52 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.bundled.manga18fx",
+    "name": "Manga18fx",
+    "version": "1.1.3",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "comic",
+    "adult": true,
+    "language": [
+      "en",
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "manga18fx.com"
+      ],
+      "media": [
+        "manga18fx.com",
+        "*.manga18fx.com"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "pages",
+      "filterPanel"
+    ],
+    "settings": [],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/manga/manga18fx.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-O4k90+YaICTXY9sHNrLwV1oGsouQiA6UwAJJ+YUWzeU="
+      }
+    }
+  },
+  "files": {
+    "main.js": "// Manga18fx · i短剧 idj1 漫画插件（单文件，只用 host.* 能力）\nconst SITE = 'https://manga18fx.com';\n\nfunction abs(u) {\n  if (!u) return '';\n  u = String(u).trim();\n  if (u.startsWith('//')) return 'https:' + u;\n  if (u.startsWith('/')) return SITE + u;\n  return u.replace(/^http:\\/\\//, 'https://');\n}\nfunction slugOf(href) { const m = String(href || '').match(/\\/manga\\/([^/?#]+)/); return m ? m[1] : ''; }\n\nasync function getDoc(path) {\n  const res = await host.http.request({ url: abs(path), headers: { Referer: SITE + '/' }, timeout: 15000 });\n  if (res.status === 404) throw host.error('E_NOT_FOUND', '页面不存在：' + path);\n  if (res.status < 200 || res.status >= 300) throw host.error('E_HTTP', 'HTTP ' + res.status + '：' + path);\n  return host.html.parse(res.body, res.url);\n}\n\nfunction parseCards(doc) {\n  const items = [], seen = {};\n  for (const card of doc.select('.bsx-item')) {\n    const a = card.selectFirst('.bigor-manga h3 a') || card.selectFirst('a[href*=\"/manga/\"]');\n    const id = a ? slugOf(a.attr('href')) : '';\n    if (!id || seen[id]) continue;\n    seen[id] = 1;\n    const img = card.selectFirst('img');\n    const latest = card.selectFirst('.list-chapter a, .chapter-item a, .chapter a');\n    items.push({\n      id,\n      title: (a.attr('title') || a.text()).trim(),\n      cover: img ? abs(img.attr('data-src') || img.attr('src')) : '',\n      remarks: latest ? chapterName(latest.text()) : ''\n    });\n  }\n  return items;\n}\nfunction hasNext(doc, page) { return doc.select('a[href$=\"/' + (page + 1) + '\"]').length > 0; }\n\nconst GENRES = [\n  ['manhwa', '韩漫', '类型'], ['uncensored-manhwa', '无码', '类型'], ['manhua', '国漫', '类型'],\n  ['romance', '浪漫', '题材'], ['drama', '剧情', '题材'], ['comedy', '喜剧', '题材'], ['harem', '后宫', '题材'],\n  ['fantasy', '奇幻', '题材'], ['isekai', '异世界', '题材'], ['mature', '成熟', '题材'], ['seinen', '青年', '题材'],\n  ['action', '动作', '题材'], ['mystery', '悬疑', '题材'], ['psychological', '心理', '题材'], ['supernatural', '超自然', '题材']\n];\nconst CATEGORIES = [{ id: 'latest', name: '最新更新', group: '推荐' }]\n  .concat(GENRES.map(([id, name, group]) => ({ id, name, group })));\nconst TAG_ZH = {\n  manhwa: '韩漫', manga: '日漫', manhua: '国漫', uncensored: '无码', romance: '浪漫', drama: '剧情',\n  comedy: '喜剧', harem: '后宫', fantasy: '奇幻', isekai: '异世界', mature: '成熟', seinen: '青年',\n  action: '动作', mystery: '悬疑', psychological: '心理', supernatural: '超自然', webtoon: '条漫', milf: '熟女'\n};\nfunction zhTag(t) { const s = String(t || '').trim(); return TAG_ZH[s.toLowerCase()] || s; }\n// \"Chapter 12\" / \"Ch. 12.5 - 标题\" → \"第12话\" / \"第12.5话 · 标题\"；其它原样保留\nfunction chapterName(raw, i) {\n  const t = String(raw || '').replace(/\\s+/g, ' ').trim();\n  const m = t.match(/^(?:chapter|ch\\.?|episode|ep\\.?)\\s*([0-9]+(?:\\.[0-9]+)?)\\s*(?:[-–—:：]\\s*(.+))?$/i);\n  if (m) return '第' + m[1] + '话' + (m[2] ? ' · ' + m[2].trim() : '');\n  return t || (i == null ? '' : '第' + (i + 1) + '话');\n}\nfunction genrePath(id, page) {\n  return id === 'latest' ? (page > 1 ? '/page/' + page : '/') : '/manga-genre/' + id + (page > 1 ? '/' + page : '');\n}\n\nexport default {\n  async home() {\n    const doc = await getDoc('/');\n    return { categories: CATEGORIES, items: parseCards(doc), hasMore: true };\n  },\n\n  async filterPanel() {\n    // 站点现有 URL 模式只有题材维度（无排序参数），面板只给题材一行\n    return { rows: [\n      { type: 'genre', name: '题材', selectType: 'single',\n        items: [{ id: 'g:', name: '全部' }].concat(GENRES.map(g => ({ id: 'g:' + g[0], name: g[1] }))) },\n    ] };\n  },\n\n  async category({ id, page = 1, filters }) {\n    let catId = id;\n    if (id === '__filter') {\n      const f = Array.isArray(filters) ? filters : [];\n      const genre = (f.find(x => String(x).startsWith('g:')) || 'g:').slice(2);\n      catId = GENRES.some(g => g[0] === genre) ? genre : 'latest';\n    }\n    const path = genrePath(catId, page);\n    const doc = await getDoc(path);\n    const items = parseCards(doc);\n    return { items, hasMore: items.length > 0 && hasNext(doc, page) };\n  },\n\n  async search({ keyword, page = 1 }) {\n    if (page > 1) return { items: [], hasMore: false };\n    const doc = await getDoc('/search?q=' + encodeURIComponent(keyword));\n    return { items: parseCards(doc), hasMore: false };\n  },\n\n  async detail({ id }) {\n    const doc = await getDoc('/manga/' + id);\n    const h1 = doc.selectFirst('.post-title h1') || doc.selectFirst('h1');\n    const img = doc.selectFirst('.summary_image img');\n    const desc = doc.selectFirst('.dsct');\n    const chapters = [], seen = {};\n    for (const a of doc.select('ul.row-content-chapter li a.chapter-name')) {\n      const m = a.attr('href').match(/\\/manga\\/[^/]+\\/([^/?#]+)/);\n      if (m && !seen[m[1]]) { seen[m[1]] = 1; chapters.push({ id: id + '/' + m[1], name: a.text().trim() }); }\n    }\n    chapters.reverse(); // 站点新→旧，统一成旧→新\n    chapters.forEach((c, i) => { c.name = chapterName(c.name, i); });\n    let status = '';\n    for (const it of doc.select('.post-status .summary-content, .post-content_item')) {\n      const t = it.text().toLowerCase();\n      if (t.includes('completed')) status = 'completed'; else if (t.includes('ongoing')) status = 'ongoing';\n    }\n    const authors = [...new Set(\n      doc.select('.author-content a, .artist-content a').map(a => a.text().trim())\n        .filter(t => t && t !== 'N/A' && t !== '-')\n    )];\n    return {\n      title: h1 ? h1.text().trim() : id,\n      cover: img ? abs(img.attr('data-src') || img.attr('src')) : '',\n      desc: desc ? desc.text().replace(/\\s+/g, ' ').trim() : '',\n      author: authors.join(' / '),\n      tags: [...new Set(doc.select('.genres-content a').map(a => zhTag(a.text())).filter(Boolean))],\n      status,\n      chapters\n    };\n  },\n\n  async pages({ chapterId }) {\n    const doc = await getDoc('/manga/' + chapterId);\n    const urls = doc.select('.read-content img')\n      .map(img => abs(img.attr('data-src') || img.attr('src')))\n      .filter(u => /^https:\\/\\/img\\d*\\.manga18fx\\.com\\//.test(u));\n    if (!urls.length) throw host.error('E_PARSE', '章节里没有找到图片：' + chapterId);\n    return { images: urls.map(url => ({ url })), headers: { Referer: SITE + '/' } };\n  }\n};\n"
+  }
+}

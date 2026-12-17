@@ -1,0 +1,124 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.bundled.bulun",
+  "name": "海角乱伦",
+  "version": "1.0.23",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "bulun.js",
+  "permissions": {
+   "http": [
+    "4tw3gy653a.bulunhufait.buzz",
+    "*.bulunhufait.buzz",
+    "qiyou-idx-z4k8.web.zaka.live",
+    "*.web.zaka.live",
+    "2609.lbsl2026.com",
+    "*.lbsl2026.com",
+    "vostrely.com",
+    "*.vostrely.com",
+    "kjbwhcnao.com",
+    "*.kjbwhcnao.com",
+    "bulun-hls.duoapps.workers.dev",
+    "*.duoapps.workers.dev",
+    "tv.mengvpn.xyz"
+   ],
+   "media": [
+    "thm3u8.co",
+    "*.thm3u8.co",
+    "hsm3.fhu3hh.com",
+    "fhu3hh.com",
+    "*.fhu3hh.com",
+    "t27.cdn2020.com",
+    "cdn2020.com",
+    "*.cdn2020.com",
+    "hsm3.hwzcfz.com",
+    "hwzcfz.com",
+    "*.hwzcfz.com",
+    "2609.dadi2026.com",
+    "dadi2026.com",
+    "*.dadi2026.com",
+    "m2.jipinvipplay.com",
+    "jipinvipplay.com",
+    "*.jipinvipplay.com",
+    "2608.xbv2608.com",
+    "xbv2608.com",
+    "*.xbv2608.com",
+    "qiyou-idx-z4k8.web.zaka.live",
+    "*.web.zaka.live",
+    "thjpg16.vip",
+    "*.thjpg16.vip",
+    "picmeta2026.xyz",
+    "*.picmeta2026.xyz",
+    "1111.fhp261111.top",
+    "*.fhp261111.top",
+    "aoskkaxxz.com",
+    "*.aoskkaxxz.com",
+    "img.uyjthen.com",
+    "*.uyjthen.com",
+    "guzwiayz.com",
+    "*.guzwiayz.com",
+    "sl260908.top",
+    "*.sl260908.top",
+    "pp2.xbp261018.top",
+    "*.xbp261018.top",
+    "lbp261028.top",
+    "*.lbp261028.top",
+    "tphsck.com",
+    "*.tphsck.com",
+    "souavzyw.vip",
+    "*.souavzyw.vip",
+    "qzxvmbktywpf.com",
+    "*.qzxvmbktywpf.com",
+    "pp2.xbp261111.top",
+    "xbp261111.top",
+    "*.xbp261111.top",
+    "1111.lbp261111.top",
+    "lbp261111.top",
+    "*.lbp261111.top",
+    "ki.dadi260522.top",
+    "dadi260522.top",
+    "*.dadi260522.top",
+    "jp1009.vip",
+    "*.jp1009.vip",
+    "2609.lbsl2026.com",
+    "*.lbsl2026.com",
+    "vostrely.com",
+    "*.vostrely.com",
+    "kjbwhcnao.com",
+    "*.kjbwhcnao.com",
+    "bulun-hls.duoapps.workers.dev",
+    "*.duoapps.workers.dev"
+   ],
+   "cloudflare": true,
+   "storage": true,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play"
+  ],
+  "integrity": {
+   "files": {
+    "bulun.js": "sha256-0luT+XxKnUnOA2/GW6CF8/XEfKOfimbmPWPhbUezpf8="
+   }
+  },
+  "update": {
+   "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/chigua-hamo/haijiaoluanlun.idjplugin"
+  }
+ },
+ "files": {
+  "bulun.js": "const _0x4ece16=_0x305e;(function(_0x2b42b5,_0x3fb2b0){const _0x3a9c26=_0x305e,_0x21c825=_0x2b42b5();while(!![]){try{const _0x5f5275=-parseInt(_0x3a9c26(0x1a5))/0x1*(parseInt(_0x3a9c26(0x14c))/0x2)+parseInt(_0x3a9c26(0x192))/0x3*(-parseInt(_0x3a9c26(0x14a))/0x4)+-parseInt(_0x3a9c26(0x151))/0x5+parseInt(_0x3a9c26(0x147))/0x6*(parseInt(_0x3a9c26(0x191))/0x7)+-parseInt(_0x3a9c26(0x1b6))/0x8*(-parseInt(_0x3a9c26(0x13e))/0x9)+-parseInt(_0x3a9c26(0x152))/0xa+parseInt(_0x3a9c26(0x17e))/0xb*(parseInt(_0x3a9c26(0x1bf))/0xc);if(_0x5f5275===_0x3fb2b0)break;else _0x21c825['push'](_0x21c825['shift']());}catch(_0x283e23){_0x21c825['push'](_0x21c825['shift']());}}}(_0x8637,0x7e92b));const BASE=_0x4ece16(0x187),PAGE_SIZE=0x14,PLAYER_UA=_0x4ece16(0x195),PROMO=_0x4ece16(0x16d);function withPromo(_0x33e7cb){const _0x504939=_0x4ece16,_0x179881=String(_0x33e7cb||'')[_0x504939(0x1d0)]();return _0x179881?PROMO+'\\x0a'+_0x179881:PROMO;}const H={'Accept':_0x4ece16(0x14b),'Accept-Language':_0x4ece16(0x18d),'Sec-Fetch-Dest':_0x4ece16(0x178),'Sec-Fetch-Mode':_0x4ece16(0x1cf),'Sec-Fetch-Site':_0x4ece16(0x196),'Sec-Fetch-User':'?1','Upgrade-Insecure-Requests':'1'},CF_MSG=_0x4ece16(0x174),HLS_PROXY=_0x4ece16(0x19a),CATS=[{'id':'49','name':_0x4ece16(0x1d1)},{'id':'20','name':_0x4ece16(0x1ab)},{'id':'21','name':_0x4ece16(0x197)},{'id':'22','name':_0x4ece16(0x170)},{'id':'25','name':_0x4ece16(0x1b5)},{'id':'76','name':_0x4ece16(0x19b)},{'id':_0x4ece16(0x1b7),'name':_0x4ece16(0x153)},{'id':_0x4ece16(0x1c9),'name':_0x4ece16(0x19c)},{'id':_0x4ece16(0x148),'name':_0x4ece16(0x13f)},{'id':_0x4ece16(0x1a7),'name':_0x4ece16(0x163)},{'id':_0x4ece16(0x1af),'name':_0x4ece16(0x1b3)},{'id':_0x4ece16(0x18b),'name':_0x4ece16(0x1b0)},{'id':_0x4ece16(0x1c0),'name':_0x4ece16(0x194)},{'id':_0x4ece16(0x1a1),'name':_0x4ece16(0x193)},{'id':_0x4ece16(0x19d),'name':_0x4ece16(0x16a)},{'id':_0x4ece16(0x17b),'name':_0x4ece16(0x17c)},{'id':_0x4ece16(0x15f),'name':_0x4ece16(0x14f)},{'id':_0x4ece16(0x16b),'name':_0x4ece16(0x13c)},{'id':_0x4ece16(0x156),'name':_0x4ece16(0x166)},{'id':_0x4ece16(0x150),'name':_0x4ece16(0x180)},{'id':_0x4ece16(0x1cb),'name':_0x4ece16(0x198)},{'id':_0x4ece16(0x142),'name':_0x4ece16(0x14e)},{'id':_0x4ece16(0x17f),'name':_0x4ece16(0x159)},{'id':_0x4ece16(0x1a8),'name':_0x4ece16(0x1c8)},{'id':_0x4ece16(0x188),'name':_0x4ece16(0x13d)},{'id':_0x4ece16(0x1b4),'name':_0x4ece16(0x13b)},{'id':_0x4ece16(0x1a6),'name':_0x4ece16(0x164)}];function clean(_0x2fcd2f){const _0x1762a9=_0x4ece16;return String(_0x2fcd2f||'')[_0x1762a9(0x157)](/\\s+/g,'\\x20')[_0x1762a9(0x1d0)]();}function abs(_0x4ec5ee,_0x151089){const _0x512d48=_0x4ece16;if(!_0x151089)return'';_0x151089=String(_0x151089)[_0x512d48(0x1d0)]();if(_0x151089[_0x512d48(0x165)]('//'))return _0x512d48(0x182)+_0x151089;if(_0x151089[_0x512d48(0x165)]('/'))return _0x4ec5ee+_0x151089;return _0x151089[_0x512d48(0x157)](/^http:\\/\\//,_0x512d48(0x1cc));}function pathOf(_0xb4ed6c){const _0x2e1274=_0x4ece16;return String(_0xb4ed6c||'')[_0x2e1274(0x157)](/^https?:\\/\\/[^\\/]+/,'')[_0x2e1274(0x157)](/^\\/+|\\/+$/g,'');}function looksCF(_0x50959c){const _0x484241=_0x4ece16,_0x575a25=String(_0x50959c||'');return _0x575a25[_0x484241(0x16c)](_0x484241(0x1c1))>=0x0||_0x575a25[_0x484241(0x16c)](_0x484241(0x155))>=0x0||_0x575a25[_0x484241(0x16c)](_0x484241(0x1cd))>=0x0;}function isBadCover(_0x360377){const _0x3a5f89=_0x4ece16;if(!_0x360377)return!![];const _0xf2c2f4=String(_0x360377)[_0x3a5f89(0x1d0)]()[_0x3a5f89(0x184)]();if(!_0xf2c2f4||_0xf2c2f4[_0x3a5f89(0x165)](_0x3a5f89(0x186))||_0xf2c2f4[_0x3a5f89(0x165)](_0x3a5f89(0x1b2)))return!![];if(_0xf2c2f4[_0x3a5f89(0x16c)](_0x3a5f89(0x1be))>=0x0||_0xf2c2f4[_0x3a5f89(0x16c)](_0x3a5f89(0x18e))>=0x0||_0xf2c2f4[_0x3a5f89(0x16c)](_0x3a5f89(0x146))>=0x0)return!![];if(_0xf2c2f4[_0x3a5f89(0x16c)](_0x3a5f89(0x15a))>=0x0)return!![];if(_0xf2c2f4[_0x3a5f89(0x16c)](_0x3a5f89(0x15d))>=0x0||_0xf2c2f4[_0x3a5f89(0x16c)](_0x3a5f89(0x1a0))>=0x0||_0xf2c2f4[_0x3a5f89(0x16c)](_0x3a5f89(0x1a4))>=0x0||_0xf2c2f4[_0x3a5f89(0x16c)](_0x3a5f89(0x139))>=0x0||_0xf2c2f4[_0x3a5f89(0x16c)](_0x3a5f89(0x189))>=0x0)return!![];const _0x24b083=_0xf2c2f4[_0x3a5f89(0x15e)]('?')[0x0][_0x3a5f89(0x15e)]('#')[0x0];if(!/\\.(?:jpg|jpeg|png|webp|avif|gif)$/i[_0x3a5f89(0x1c2)](_0x24b083))return!![];return![];}function _0x305e(_0x3f3b6a,_0x24e79d){_0x3f3b6a=_0x3f3b6a-0x139;const _0x86375d=_0x8637();let _0x305e12=_0x86375d[_0x3f3b6a];if(_0x305e['ulJOuM']===undefined){var _0x55ce51=function(_0x532149){const _0x53596a='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x2f6ea7='',_0x33e7cb='';for(let _0x179881=0x0,_0x2fcd2f,_0x4ec5ee,_0x151089=0x0;_0x4ec5ee=_0x532149['charAt'](_0x151089++);~_0x4ec5ee&&(_0x2fcd2f=_0x179881%0x4?_0x2fcd2f*0x40+_0x4ec5ee:_0x4ec5ee,_0x179881++%0x4)?_0x2f6ea7+=String['fromCharCode'](0xff&_0x2fcd2f>>(-0x2*_0x179881&0x6)):0x0){_0x4ec5ee=_0x53596a['indexOf'](_0x4ec5ee);}for(let _0xb4ed6c=0x0,_0x50959c=_0x2f6ea7['length'];_0xb4ed6c<_0x50959c;_0xb4ed6c++){_0x33e7cb+='%'+('00'+_0x2f6ea7['charCodeAt'](_0xb4ed6c)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0x33e7cb);};_0x305e['FJiSWV']=_0x55ce51,_0x305e['HpsIcf']={},_0x305e['ulJOuM']=!![];}const _0x377d3d=_0x86375d[0x0];_0x305e['JAHcSG']!==_0x377d3d&&(_0x305e['HpsIcf']={},_0x305e['JAHcSG']=_0x377d3d);const _0x52d357=_0x305e['HpsIcf'][_0x3f3b6a];return _0x52d357===undefined?(_0x305e12=_0x305e['FJiSWV'](_0x305e12),_0x305e['HpsIcf'][_0x3f3b6a]=_0x305e12):_0x305e12=_0x52d357,_0x305e12;}async function fetchPage(_0x2a92a6){const _0x281c3a=_0x4ece16,_0x540c4b=BASE+'/'+String(_0x2a92a6)[_0x281c3a(0x157)](/^\\/+/,'');let _0x1e7131=null,_0x4bc561=null;for(let _0x8ab392=0x0;_0x8ab392<0x2;_0x8ab392++){try{_0x1e7131=await host[_0x281c3a(0x19f)][_0x281c3a(0x1b9)]({'url':_0x540c4b,'headers':Object[_0x281c3a(0x185)]({'Referer':BASE+'/'},H),'timeout':0x7530}),_0x4bc561=null;break;}catch(_0x5a4007){_0x4bc561=_0x5a4007;if(_0x5a4007&&_0x5a4007[_0x281c3a(0x154)]===_0x281c3a(0x1c5))break;}}if(_0x4bc561)throw _0x4bc561;if(_0x1e7131[_0x281c3a(0x1ad)]===0x194)return{'doc':null,'body':'','url':_0x1e7131[_0x281c3a(0x158)]||_0x540c4b,'base':BASE,'status':0x194};if(_0x1e7131[_0x281c3a(0x1ad)]===0x193||looksCF(_0x1e7131[_0x281c3a(0x18c)]))throw host[_0x281c3a(0x143)](_0x281c3a(0x167),CF_MSG);if(_0x1e7131[_0x281c3a(0x1ad)]>=0x1f4)throw host[_0x281c3a(0x143)](_0x281c3a(0x1c5),_0x281c3a(0x14d));if(_0x1e7131[_0x281c3a(0x1ad)]>=0xc8&&_0x1e7131[_0x281c3a(0x1ad)]<0x12c)return{'doc':host[_0x281c3a(0x1bc)][_0x281c3a(0x183)](_0x1e7131[_0x281c3a(0x18c)],_0x1e7131[_0x281c3a(0x158)]),'body':_0x1e7131[_0x281c3a(0x18c)],'url':_0x1e7131[_0x281c3a(0x158)]||_0x540c4b,'base':BASE,'status':_0x1e7131[_0x281c3a(0x1ad)]};throw host[_0x281c3a(0x143)](_0x281c3a(0x1c5),_0x281c3a(0x160)+_0x1e7131[_0x281c3a(0x1ad)]);}function coverFromImg(_0x4ba390,_0x374e94){const _0x59d566=_0x4ece16;if(!_0x4ba390)return'';for(const _0x534471 of[_0x59d566(0x141),_0x59d566(0x162),_0x59d566(0x1ce),_0x59d566(0x1bb)]){const _0x5e3727=_0x4ba390[_0x59d566(0x140)](_0x534471)||'';if(!_0x5e3727)continue;const _0x271b8c=abs(_0x374e94,_0x5e3727);if(!isBadCover(_0x271b8c))return _0x271b8c;}const _0x3db8ab=_0x4ba390[_0x59d566(0x140)](_0x59d566(0x1a3))||'',_0x55ff0a=_0x3db8ab[_0x59d566(0x17a)](/url\\(['\"]?(https?:[^)'\"]+)['\"]?\\)/i);if(_0x55ff0a){const _0x3f11e8=abs(_0x374e94,_0x55ff0a[0x1]);if(!isBadCover(_0x3f11e8))return _0x3f11e8;}return'';}function parseCards(_0x571c9a,_0x43f67b){const _0xe64bc9=_0x4ece16,_0x73660d=[],_0x403f82={};for(const _0x23501a of _0x571c9a[_0xe64bc9(0x177)]('dl')){let _0x4ac256='';try{for(const _0x45a19f of _0x23501a[_0xe64bc9(0x177)]('a')){const _0x19982a=pathOf(_0x45a19f[_0xe64bc9(0x140)](_0xe64bc9(0x15c))||'')[_0xe64bc9(0x17a)](/^voddetail\\/(\\d+)$/);if(_0x19982a){_0x4ac256=_0x19982a[0x1];break;}}}catch(_0x5bed0b){}if(!_0x4ac256)continue;let _0x57ea0a='';try{const _0x5e73e6=_0x23501a[_0xe64bc9(0x1ae)]('h3');if(_0x5e73e6)_0x57ea0a=clean(_0x5e73e6[_0xe64bc9(0x171)]());}catch(_0x6d718f){}if(!_0x57ea0a)continue;let _0xad3ae6='';try{const _0x325359=_0x23501a[_0xe64bc9(0x1ae)](_0xe64bc9(0x1c3));if(_0x325359)_0xad3ae6=coverFromImg(_0x325359,_0x43f67b);}catch(_0x2679a0){}const _0x275578=_0x403f82[_0x4ac256];if(_0x275578){if(!_0x275578[_0xe64bc9(0x17d)]&&_0xad3ae6)_0x275578[_0xe64bc9(0x17d)]=_0xad3ae6;continue;}const _0x33fc99={'id':_0x4ac256,'title':_0x57ea0a,'cover':_0xad3ae6,'tags':[]};_0x403f82[_0x4ac256]=_0x33fc99,_0x73660d[_0xe64bc9(0x168)](_0x33fc99);}return _0x73660d;}function _0x8637(){const _0x5d90c1=['C3zN','l20/Dt0','AhjLzG','Bg9NBW','C3bSAxq','mJGW','56Uz54k56l+u5zUEieHuvfaG','6kEg6Akr5lIn5A2y5zYO77YA','zgf0ys1ZCMm','qvBMMi7MMj8','5PIF56M65lYG5AQs','C3rHCNrZv2L0Aa','5zU95lQN5lI75PkT','rv9drG','ChvZAa','BwvZC2fNzq','5y+J54Ig6AkC5Bce','mZe2','Aw5KzxHpzG','44cq5PYS5O+s5lU255sXveFPOPhPGzpJGjBLPjRLPjRNUQ/LH4dOVA/KU7BLIiBKUQVJGjFMJ5dKVPVVViZPOPhPGzpLJ7DaExLKC3LZ44cr','ls0Tls0Tls0Tlq','BgvUz3rO','5lQ65AA757o75yIx','Dgv4Da','ls0TlW','rv9qtefzqKfdsW','56Uz54k55BYa5lQgienSB3vKzMXHCMuG5lQ65PY66AQm6k+b77Ym5O+s5lU26l+h5lIn5lQg6AQm6k+b77YB5O2I5lIQ572r57UC5yAn6l+B5lIa5QYH','lMrLDgfPBf9Szwz0igLTzW','y2HHChrLCKLK','C2vSzwn0','zg9JDw1LBNq','lZ9WywDLpq','Bwf0y2G','mJC2','5O6I6iQX57QM54kU','y292zxi','mJi0nti2nu5JvvjUwq','mZCZ','54AF5AwZ5lQ65AA7','5y+w5PkT5Ps+6Ag15AsX6lsL77YA','Ahr0Chm6','CgfYC2u','Dg9mB3DLCKnHC2u','yxnZAwDU','yMXVyJO','Ahr0Chm6lY80DhCZz3K2ntnHlMj1BhvUAhvMywL0lMj1ENO','ndiY','l2fKCY8','lNrLEhrSAw5R','mtq4','yM9KEq','EMGTq04SEMG7Ct0WlJKSzw47Ct0WlJC','yMXHBMS','lteTms8','5Rw36kEs5lMX5lYM','n3n6sxDwBG','mJfxzMvdEKq','5PEL5PYS57sG5lQ6','qvBOP6pOR7q','tw96AwXSys81lJaGkgLqAg9UztSGq1bvigLqAg9UzsbpuYaXn18WigXPA2uGtwfJie9tifGPiefWCgXLv2vIs2L0lZyWns4XlJe1icHlsfrntcWGBgLRzsbhzwnRBYKGvMvYC2LVBI8XnY4Wie1VyMLSzs8XnuuXndGGu2fMyxjPlZyWnc4X','C2fTzs1VCMLNAw4','5QYN576o57k+5zob','5lIT5PAh5A2x5BMv','l3zVzhbSyxKV','Ahr0Chm6lY9IDwX1BI1OBhmUzhvVyxbWCY53B3jRzxjZlMrLDG','5yI25PYn5lID6kkC','6iEQ5OUn5yg35OUn','mty3','5PEG5Pwi55Qe6kEg6AkrigLK','Ahr0Ca','AwnVBG','mtyX','l3zVzhnLyxjJAc8Tls0Tls0Tls0Tls0TlMH0BwW/D2q9','C3r5Bgu','yMfUBMvY','odKWnZe3yKnMtgnj','ndi5','mtq0','mZK3','l3zVzhr5CguV','C3rYAw5N','5BY65Aw45lMX5lYM','zg9J','C3rHDhvZ','C2vSzwn0rMLYC3q','mtq1','5y+J5lQK6kEg6Akr','zxbPC29KzuLK','zgf0ytO','u03PH43LKBm','ndi1','5PEL6z+P57k+5zob','mZjuAujLwhC','mtaZ','CgfNzq','CMvXDwvZDa','5PYQ5OM+5yIW5y+V5PkT5Ps+5zYW5z2a77Yi5PkT5Ps+6Ag15PEGihbSyxLLCL9KyxrHioEBToMtVU+8Iq','C3jJ','AhrTBa','zgv0ywLSswq','CgXHy2vOB2XKzxi','mtiWtgzKvKL4','mtuZ','sNvZDcbHig1VBwvUDa','DgvZDa','Aw1N','yMfZzq','rv9ivfrq','C29Tzq','AgXZ','5A625BQT5lMX5lYM','mtm4','rv9ot1rFrK9vtKq','mZu2','Ahr0Chm6lY8','y2HHBgXLBMDLCY5JBg91zgzSyxjLlMnVBq','zgf0ys1SyxP5lxnYyW','BMf2AwDHDgu','DhjPBq','5zU95lQN57k+5zob','ywr2zxj0','l3zVzhnLyxjJAc8','othLIlBNIyFLJOi','5AwZ5zcm5OcN5Ogl','t25SEuzHBNm','mtq5otC2swnTsvbV','5yI25PYn6k+X5Oor','yxr0CG','zgf0ys1VCMLNAw5HBa','mZy3','zxjYB3i','l3zVzgrLDgfPBc8','l3zVzc8','Bg9HzgLUzW','mteWnZeWmMT5D1jTAa','mtqY','A2v5D29Yza','mty0nJy4Dxb0zuvK','Dgv4Dc9ODg1SlgfWCgXPy2f0Aw9Ul3HODg1Sk3HTBcXHChbSAwnHDgLVBI94BwW7Ct0WlJKSAw1Hz2uVyxzPzIXPBwfNzs93zwjWlgLTywDLl2fWBMCSkI8Qo3e9mc44','mLzwDuPeAa','56Uz54k56l+z5lYA5ys/5RkH5zon5BQu77Ym56In562j5y2b5yEG56Es5yAn6l+B5lIa5QYH','576K5lQK5RER5lMX','5lYG5AQs5yMN5Oof','mZuZ','oty5nJuWse5fELbt','ndaXmdy0mgfHrfP3Ba','55s35zcm5OcN5Ogl','y29Kzq','x2nMx2nOBf9VChq','mZq5','CMvWBgfJzq','DxjS','5BEO5lMZ576o5lMZ'];_0x8637=function(){return _0x5d90c1;};return _0x8637();}function numIdOf(_0x1646d3){const _0xd01152=_0x4ece16,_0x59d11a=_0x1646d3||{};for(const _0x1ba5ba of['id',_0xd01152(0x1b1),_0xd01152(0x176),_0xd01152(0x1bd)]){const _0x15f27e=String(_0x59d11a[_0x1ba5ba]==null?'':_0x59d11a[_0x1ba5ba]);if(!_0x15f27e)continue;const _0x5c749f=_0x15f27e[_0xd01152(0x17a)](/\\/voddetail\\/(\\d+)\\//)||_0x15f27e[_0xd01152(0x17a)](/(\\d+)/);if(_0x5c749f&&/^\\d+$/[_0xd01152(0x1c2)](_0x5c749f[0x1]))return _0x5c749f[0x1];}return'';}\n\n\n;const __jfOrig = {async 'home'(){const _0x7c271f=_0x4ece16,_0x49f883=await fetchPage(_0x7c271f(0x145)),_0x1de288=_0x49f883[_0x7c271f(0x1ac)]?parseCards(_0x49f883[_0x7c271f(0x1ac)],_0x49f883[_0x7c271f(0x1c4)]):[];return{'categories':CATS,'items':_0x1de288,'hasMore':![]};},async 'category'(_0x4ab6e8){const _0x3312f1=_0x4ece16,_0x3290f0=_0x4ab6e8||{},_0x2fe28e=String(_0x3290f0['id']||'49');if(!CATS[_0x3312f1(0x1c6)](_0x9d0e68=>_0x9d0e68['id']===_0x2fe28e))return{'items':[],'hasMore':![]};const _0x50fa5f=Number(_0x3290f0[_0x3312f1(0x1b8)])||0x1,_0x4e2e3a=_0x50fa5f<=0x1?_0x3312f1(0x1a9)+_0x2fe28e+'/':_0x3312f1(0x1a9)+_0x2fe28e+_0x3312f1(0x179)+_0x50fa5f,_0x5a606a=await fetchPage(_0x4e2e3a),_0x1d9a86=_0x5a606a[_0x3312f1(0x1ac)]?parseCards(_0x5a606a[_0x3312f1(0x1ac)],_0x5a606a[_0x3312f1(0x1c4)]):[];return{'items':_0x1d9a86,'hasMore':_0x1d9a86[_0x3312f1(0x16f)]>=PAGE_SIZE};},async 'search'(_0x25f4c1){const _0xb5055b=_0x4ece16,_0x8c52ba=_0x25f4c1||{},_0xbb859f=String(_0x8c52ba[_0xb5055b(0x149)]||_0x8c52ba['q']||'')[_0xb5055b(0x1d0)]();if(!_0xbb859f)return{'items':[],'hasMore':![]};const _0x5465cb=Number(_0x8c52ba[_0xb5055b(0x1b8)])||0x1,_0xfc64db=_0x5465cb<=0x1?_0xb5055b(0x1a2)+encodeURIComponent(_0xbb859f):_0xb5055b(0x13a)+encodeURIComponent(_0xbb859f)+_0xb5055b(0x16e)+_0x5465cb+_0xb5055b(0x172),_0x373933=await fetchPage(_0xfc64db),_0x29b253=_0x373933[_0xb5055b(0x1ac)]?parseCards(_0x373933[_0xb5055b(0x1ac)],_0x373933[_0xb5055b(0x1c4)]):[];return{'items':_0x29b253,'hasMore':_0x29b253[_0xb5055b(0x16f)]>=PAGE_SIZE};},async 'detail'(_0x4a57a8){const _0x541e97=_0x4ece16,_0x224551=numIdOf(_0x4a57a8);if(!_0x224551)throw host[_0x541e97(0x143)](_0x541e97(0x1ca),_0x541e97(0x19e));const {doc:_0x1073d1,body:_0x4a00c8,url:_0x3bed3b,status:_0x4d7741}=await fetchPage(_0x541e97(0x144)+_0x224551+'/');if(_0x4d7741===0x194||!_0x1073d1)throw host[_0x541e97(0x143)](_0x541e97(0x1ca),_0x541e97(0x161)+_0x224551);let _0xf4fcac='';try{const _0x44fa6a=_0x1073d1[_0x541e97(0x1ae)]('h1');if(_0x44fa6a)_0xf4fcac=clean(_0x44fa6a[_0x541e97(0x171)]());}catch(_0x3b0532){}if(!_0xf4fcac)_0xf4fcac=_0x224551;let _0x223cb3='';try{const _0xeda032=_0x1073d1[_0x541e97(0x1ae)](_0x541e97(0x175));if(_0xeda032)_0x223cb3=coverFromImg(_0xeda032,BASE);}catch(_0x346039){}if(!_0x223cb3){const _0xd639cb=String(_0x4a00c8||'')[_0x541e97(0x17a)](/<div[^>]*class=\"[^\"]*detail_left[^\"]*\"[^>]*>[\\s\\S]{0,300}?<img[^>]+src=[\"']([^\"']+)[\"']/i);if(_0xd639cb){const _0x5392fd=abs(BASE,_0xd639cb[0x1]);if(!isBadCover(_0x5392fd))_0x223cb3=_0x5392fd;}}const _0x39480c=[];try{const _0x1d7e5d=_0x1073d1[_0x541e97(0x1ae)](_0x541e97(0x18a));if(_0x1d7e5d)for(const _0x10f0bd of _0x1d7e5d[_0x541e97(0x177)]('a')){const _0x40776d=pathOf(_0x10f0bd[_0x541e97(0x140)](_0x541e97(0x15c))||'')[_0x541e97(0x17a)](/^vodtype\\/(\\d+)$/);if(_0x40776d){const _0x7249bf=clean(_0x10f0bd[_0x541e97(0x171)]());if(_0x7249bf)_0x39480c[_0x541e97(0x168)](_0x7249bf);break;}}}catch(_0x3f84a4){}if(!_0x39480c[_0x541e97(0x16f)]){const _0x1713af=String(_0x4a00c8||'')[_0x541e97(0x17a)](/位置：[\\s\\S]{0,600}?\\/vodtype\\/\\d+\\/[\"'][^>]*>([^<]+)</);if(_0x1713af&&clean(_0x1713af[0x1]))_0x39480c[_0x541e97(0x168)](clean(_0x1713af[0x1]));}const _0x3f2404={'id':_0x224551,'name':'正片'};return{'id':_0x224551,'title':_0xf4fcac,'cover':_0x223cb3,'desc':withPromo(''),'author':'','tags':_0x39480c,'status':'','chapters':[_0x3f2404],'episodes':[_0x3f2404],'lines':[{'name':'正片','episodes':[_0x3f2404]}]};},async 'play'(_0x41f877){const _0x253c7e=_0x4ece16,_0x18d9b8=numIdOf(_0x41f877);if(!_0x18d9b8)throw host[_0x253c7e(0x143)](_0x253c7e(0x1ca),_0x253c7e(0x19e));const _0x464cbb=BASE+_0x253c7e(0x199)+_0x18d9b8+_0x253c7e(0x18f);let _0x389be0='';try{const _0x518ac9=await fetchPage(_0x253c7e(0x199)+_0x18d9b8+_0x253c7e(0x18f));if(_0x518ac9[_0x253c7e(0x1ad)]===0x194)throw host[_0x253c7e(0x143)](_0x253c7e(0x1ca),_0x253c7e(0x161)+_0x18d9b8);_0x389be0=_0x518ac9[_0x253c7e(0x18c)]||'';}catch(_0x1ed770){if(_0x1ed770[_0x253c7e(0x154)]===_0x253c7e(0x1ca)||_0x1ed770[_0x253c7e(0x154)]===_0x253c7e(0x167))throw _0x1ed770;throw host[_0x253c7e(0x143)](_0x253c7e(0x173),_0x253c7e(0x181)+(_0x1ed770[_0x253c7e(0x169)]||''));}const _0x301134=String(_0x389be0)[_0x253c7e(0x157)](/\\\\\\//g,'/');let _0x42d2a5='';const _0x2e43ef=_0x301134[_0x253c7e(0x17a)](/player_data\\s*=\\s*(\\{.*?\\})\\s*(?:<\\/script>|;)/s);if(_0x2e43ef)try{const _0x479c9d=JSON[_0x253c7e(0x183)](_0x2e43ef[0x1]);if(_0x479c9d&&typeof _0x479c9d[_0x253c7e(0x158)]===_0x253c7e(0x1aa)&&/\\.m3u8/i[_0x253c7e(0x1c2)](_0x479c9d[_0x253c7e(0x158)]))_0x42d2a5=_0x479c9d[_0x253c7e(0x158)];}catch(_0x52ccc8){}if(!_0x42d2a5){const _0x327fd6=_0x301134[_0x253c7e(0x17a)](/\"url\"\\s*:\\s*\"(https?:[^\"]+\\.m3u8[^\"]*)\"/i);if(_0x327fd6)_0x42d2a5=_0x327fd6[0x1];}if(!_0x42d2a5)throw host[_0x253c7e(0x143)](_0x253c7e(0x173),_0x253c7e(0x1ba));const _0x371d46=HLS_PROXY+_0x253c7e(0x15b)+encodeURIComponent(_0x42d2a5);return{'streams':[{'url':_0x371d46,'format':_0x253c7e(0x1c7),'name':_0x253c7e(0x190),'headers':{'Referer':_0x464cbb,'User-Agent':PLAYER_UA}}]};}};\n\n;const __jfText=\"\";\n\n/* 清洗源站数据里的引流文案 */\nconst __jfNoise = [\n  /【[^】]{0,120}(?:yydsys|bbroot|TG\\s*频道|频道号|纯净软件|多多)[^】]{0,120}】/gi,\n  /(?:更多片源|插件更新|资源更新|获取更多).{0,40}(?:@\\w+|TG\\s*频道|频道)/gi,\n  /@yydsys\\w*/gi,\n  /(?:\\r?\\n){3,}/g\n];\nconst __jfClean = function (v, depth) {\n  depth = depth || 0;\n  if (depth > 6 || v == null) return v;\n  if (typeof v === 'string') {\n    let s = v;\n    for (const re of __jfNoise) s = s.replace(re, '');\n    return s.replace(/^\\s+|\\s+$/g, '');\n  }\n  if (Array.isArray(v)) return v.map(function (x) { return __jfClean(x, depth + 1); });\n  if (typeof v === 'object') {\n    const o = {};\n    for (const k in v) {\n      try { o[k] = __jfClean(v[k], depth + 1); } catch (e) { o[k] = v[k]; }\n    }\n    return o;\n  }\n  return v;\n};\n\nconst __jfPromoIn = function (r, key) {\n  if (!/detail/i.test(String(key)) || r == null || typeof r !== 'object') return r;\n  const put = function (o) {\n    if (o && typeof o === 'object' && !Array.isArray(o) && typeof o.desc === 'string' && o.desc.indexOf('Z聚合') < 0) {\n      o.desc = __jfText + '\\n' + o.desc; return true;\n    }\n    return false;\n  };\n  if (put(r)) return r;\n  for (const k in r) { if (put(r[k])) return r; }\n  return r;\n};\n\nconst __jfWrap = function (fn, key) {\n  if (typeof fn !== 'function') return fn;\n  return async function (...a) {\n    const r = await fn.apply(this, a);\n    try { return __jfPromoIn(__jfClean(r), key); } catch (e) { return r; }\n  };\n};\n\n;const __jfWrapped = {};\nfor (const __k in __jfOrig) {\n  __jfWrapped[__k] = __jfWrap(__jfOrig[__k], __k);\n}\n__jfWrapped.__orig = __jfOrig;\nexport default __jfWrapped;\n"
+ }
+}

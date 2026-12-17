@@ -1,0 +1,51 @@
+{
+  "manifest": {
+    "schema": 1,
+    "id": "com.idj.rouman",
+    "name": "肉漫屋",
+    "version": "1.0.3",
+    "author": {
+      "name": "大佬666"
+    },
+    "description": "",
+    "type": "comic",
+    "adult": true,
+    "language": [
+      "zh"
+    ],
+    "minAppVersion": "1.5",
+    "entry": "main.js",
+    "permissions": {
+      "http": [
+        "rouman5.com"
+      ],
+      "media": [
+        "rouman5.com",
+        "*.towm85.xyz",
+        "towm85.xyz",
+        "*.rn252.xyz"
+      ],
+      "cloudflare": true,
+      "storage": false,
+      "login": false
+    },
+    "capabilities": [
+      "home",
+      "category",
+      "search",
+      "detail",
+      "pages"
+    ],
+    "update": {
+      "url": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/manga/rouman.idjplugin"
+    },
+    "integrity": {
+      "files": {
+        "main.js": "sha256-rsRgXpcR7GdsQaLeOCVxpTGOm5RmVMmN6cnKmQU6kIE="
+      }
+    }
+  },
+  "files": {
+    "main.js": "// 肉漫屋 rouman5.com · i短剧漫画插件（SSR 解析）\nconst BASE = 'https://rouman5.com';\nconst UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';\nconst COVER_HEADERS = { Referer: BASE + '/', 'User-Agent': UA };\n\nfunction clean(t) {\n  return String(t || '').replace(/<!--[\\s\\S]*?-->/g, '').replace(/<[^>]+>/g, ' ')\n    .replace(/&quot;/g, '\"').replace(/&#39;|&apos;/g, \"'\").replace(/&lt;/g, '<').replace(/&gt;/g, '>')\n    .replace(/&amp;/g, '&').replace(/\\s+/g, ' ').trim();\n}\nasync function fetchHtml(path) {\n  const res = await host.http.request({\n    url: BASE + path,\n    headers: { Referer: BASE + '/', 'User-Agent': UA, Accept: 'text/html' },\n    timeout: 20000\n  });\n  if (res.status === 403 || res.status === 503) throw host.error('E_CF_REQUIRED', '站点需要人机验证 ' + BASE + '/');\n  if (res.status < 200 || res.status >= 300) throw host.error('E_HTTP', '站点返回 HTTP ' + res.status);\n  return String(res.body || '');\n}\nfunction parseCards(html) {\n  const items = []; const seen = {};\n  const re = /<a class=\"site-comic\" href=\"\\/books\\/([A-Za-z0-9-]+)\">([\\s\\S]*?)<\\/a>/g;\n  let m;\n  while ((m = re.exec(html)) !== null) {\n    const id = m[1]; if (seen[id]) continue; seen[id] = 1;\n    const body = m[2];\n    const img = body.match(/<img src=\"([^\"]+)\"/);\n    const title = body.match(/<h3 title=\"([^\"]*)\"/) || body.match(/alt=\"([^\"]*)\"/);\n    const chapter = body.match(/site-comic-chapter\" title=\"([^\"]*)\"/);\n    const metas = [...body.matchAll(/<div class=\"site-comic-meta\">([\\s\\S]*?)<\\/div>/g)].map(x => clean(x[1]));\n    items.push({\n      id,\n      title: clean(title && title[1]),\n      cover: img ? img[1].replace(/&amp;/g, '&') : '',\n      coverHeaders: COVER_HEADERS,\n      desc: clean(chapter && chapter[1]),\n      tags: metas[1] ? [metas[1].split(' ')[0]].filter(Boolean) : []\n    });\n  }\n  return items.filter(i => i.title);\n}\nfunction b64decode(s) {\n  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';\n  s = String(s).replace(/-/g, '+').replace(/_/g, '/').replace(/[^A-Za-z0-9+/=]/g, '');\n  let out = '';\n  for (let i = 0; i + 3 < s.length + 3 && i < s.length; i += 4) {\n    const a = chars.indexOf(s[i]), b = chars.indexOf(s[i + 1]);\n    const c = s[i + 2] === '=' ? -1 : chars.indexOf(s[i + 2]);\n    const d = s[i + 3] === '=' ? -1 : chars.indexOf(s[i + 3]);\n    if (a < 0 || b < 0) break;\n    out += String.fromCharCode((a << 2) | (b >> 4));\n    if (c >= 0) out += String.fromCharCode(((b & 15) << 4) | (c >> 2));\n    if (d >= 0) out += String.fromCharCode(((c & 3) << 6) | d);\n  }\n  return out;\n}\nfunction paged(html, page, full) {\n  const items = parseCards(html);\n  return { items, page, hasMore: items.length >= full };\n}\nconst CATEGORIES = [\n  { id: 'continued', name: '連載中', group: '推薦' },\n  { id: 'new', name: '最新上架', group: '推薦' },\n  { id: 'all', name: '全部漫畫', group: '推薦' },\n  { id: 'finished', name: '已完結', group: '推薦' }\n];\nfunction listPath(id, page) {\n  const p = page > 1 ? '&page=' + (page - 1) : '';\n  if (id === 'finished') return '/books?continued=false' + p;\n  if (id === 'all') return '/books' + (page > 1 ? '?page=' + (page - 1) : '');\n  if (id === 'new') return '/books/new' + (page > 1 ? '?page=' + (page - 1) : '');\n  return '/books?continued=true' + p;\n}\n\nexport default {\n  async home() {\n    const html = await fetchHtml(listPath('continued', 1));\n    const r = paged(html, 1, 24);\n    return { categories: CATEGORIES, items: r.items, hasMore: r.hasMore };\n  },\n  async category({ id, page = 1 }) {\n    const html = await fetchHtml(listPath(id, page));\n    return paged(html, page, 24);\n  },\n  async search({ keyword, page = 1 }) {\n    const html = await fetchHtml('/search?term=' + encodeURIComponent(keyword) + (page > 1 ? '&page=' + (page - 1) : ''));\n    return paged(html, page, 18);\n  },\n  async detail({ id }) {\n    if (!/^[A-Za-z0-9-]+$/.test(String(id))) throw host.error('E_NOT_FOUND', '无效的漫画 id');\n    const html = await fetchHtml('/books/' + id);\n    const title = html.match(/<h1>([\\s\\S]*?)<\\/h1>/);\n    if (!title) throw host.error('E_NOT_FOUND', '漫画不存在：' + id);\n    const cover = html.match(/site-detail-cover\" src=\"([^\"]+)\"/);\n    const author = html.match(/<dt>作者<\\/dt><dd>([\\s\\S]*?)<\\/dd>/);\n    const status = html.match(/<dt>狀態<\\/dt><dd>([\\s\\S]*?)<\\/dd>/);\n    const desc = html.match(/site-book-synopsis[^>]*><p>([\\s\\S]*?)<\\/p>/);\n    const tags = [...new Set([...html.matchAll(/site-chip\" href=\"\\/tags\\/[^\"]+\">([^<]+)<\\/a>/g)].map(x => clean(x[1])))];\n    const chapters = []; const seen = {};\n    const re = new RegExp('href=\"/books/' + id + '/(\\\\d+)\" class=\"site-chapter-link[^\"]*\"><span title=\"([^\"]*)\"', 'g');\n    let m;\n    while ((m = re.exec(html)) !== null) {\n      const cid = id + '/' + m[1]; if (seen[cid]) continue; seen[cid] = 1;\n      chapters.push({ id: cid, name: clean(m[2]) || ('第' + (Number(m[1]) + 1) + '話') });\n    }\n    const st = clean(status && status[1]);\n    return {\n      title: clean(title[1]),\n      cover: cover ? cover[1].replace(/&amp;/g, '&') : '',\n      coverHeaders: COVER_HEADERS,\n      desc: clean(desc && desc[1]).slice(0, 600),\n      author: clean(author && author[1]),\n      tags,\n      status: /完結/.test(st) ? 'completed' : (/連載/.test(st) ? 'ongoing' : ''),\n      chapters\n    };\n  },\n  async pages({ chapterId }) {\n    if (!/^[A-Za-z0-9-]+\\/\\d+$/.test(String(chapterId))) throw host.error('E_NOT_FOUND', '无效的章节 id');\n    const html = await fetchHtml('/books/' + chapterId);\n    const bookId = String(chapterId).split('/')[0];\n    const byIndex = {};\n    const re = /https:\\/\\/[a-z0-9.-]+\\/m\\/[^\\s\"\\\\<>]+/g;\n    let m;\n    while ((m = re.exec(html)) !== null) {\n      const url = m[0].replace(/&amp;/g, '&');\n      const tail = url.match(/\\/images\\/[^/]+\\/[^/]+\\/[^/]+\\/(\\d+)(?:\\.|$)/) || url.match(new RegExp('/images/' + bookId + '/[^\"]*?(\\\\d{4})'));\n      // 页图尾段 base64 解码后形如 .../0000.jpg，同一页有 v1-v4 四个镜像，只取第一个\n      let key = null;\n      const b64 = url.split('/').pop().replace(/\\.[a-z]+$/, '');\n      const dec = b64decode(b64);\n      const mm = dec.match(/\\/(\\d+)\\.[a-z]+$/);\n      if (mm && dec.indexOf('/images/') >= 0) key = mm[1];\n      if (key === null) continue;\n      if (!(key in byIndex)) byIndex[key] = url;\n    }\n    const urls = Object.keys(byIndex).sort((a, b) => Number(a) - Number(b)).map(k => byIndex[k]);\n    if (!urls.length) throw host.error('E_PARSE', '章节里没有找到图片（可能需登录）：' + chapterId);\n    return { images: urls.map(url => ({ url })), headers: COVER_HEADERS };\n  }\n};\n"
+  }
+}

@@ -1,0 +1,57 @@
+{
+ "manifest": {
+  "schema": 1,
+  "id": "com.idj.avtoday",
+  "name": "avtoday",
+  "version": "1.0.2",
+  "author": {
+   "name": "大佬666"
+  },
+  "description": "",
+  "type": "video",
+  "adult": true,
+  "language": [
+   "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "permissions": {
+   "http": [
+    "avtoday.io",
+    "*.avtoday.io",
+    "video.xdmm.workers.dev",
+    "preview.xdmm.workers.dev",
+    "*.xdmm.workers.dev"
+   ],
+   "media": [
+    "avtoday.io",
+    "*.avtoday.io",
+    "video.xdmm.workers.dev",
+    "*.xdmm.workers.dev"
+   ],
+   "cloudflare": true,
+   "storage": false,
+   "login": false
+  },
+  "capabilities": [
+   "home",
+   "category",
+   "search",
+   "detail",
+   "play",
+   "filterPanel"
+  ],
+  "settings": [],
+  "update": {
+   "url": "https://cdn.jsdelivr.net/gh/9889680-pixel/iduanju-plugins@main/hamo-get/avtoday.idjplugin"
+  },
+  "integrity": {
+   "files": {
+    "main.js": "sha256-xvaiMIKENECu3fTXGIjJHsHldjvj4IRrF3daKTqhsTE="
+   }
+  }
+ },
+ "files": {
+  "main.js": "const SITE = 'https://avtoday.io';\nconst UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Mobile/15E148 Safari/604.1';\nconst HDR = { 'Referer': SITE + '/', 'User-Agent': UA };\nconst CATS = [\n  { id: 'new', name: '新片上架', group: '推荐', path: '/chs/new.html' },\n  { id: 'hot', name: '热门', group: '排行', path: '/chs/hot.html', isRank: true },\n  { id: 'no-mosaic', name: '无码', group: '分类', path: '/chs/no-mosaic.html' },\n].concat(['中文字幕','FC2','無碼','人妻','制服','多人','巨乳','泡泡浴','潮吹','熟女','痴女','素人','絲襪','自慰','足交','長腿'].map(n => ({\n  id: 'cat:' + n, name: n, group: '分类', path: '/chs/catalog/' + encodeURIComponent(n) + '.html'\n})));\nfunction unescapeHtml(s){return String(s||'').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'\"').replace(/&#0?39;/g,\"'\").replace(/&nbsp;/g,' ');}\nfunction cleanText(s){return unescapeHtml(String(s||'').replace(/<[^>]*>/g,' ')).replace(/\\s+/g,' ').trim();}\nfunction pageNum(p){const n=Number(p);return Number.isFinite(n)&&n>0?Math.floor(n):1;}\nasync function get(path){\n  const url=/^https?:\\/\\//i.test(path)?path:SITE+path;\n  const res=await host.http.request({url,headers:Object.assign({'Accept-Language':'zh-CN,zh;q=0.9'},HDR),timeout:20000});\n  if(res.status<200||res.status>=300) throw host.error('E_HTTP','HTTP '+res.status);\n  return res.body||'';\n}\nfunction parseList(h,page){\n  const items=[];const seen={};\n  const blocks=h.split('album block');\n  for(const b of blocks){\n    const cm=b.match(/data-spcode=\"([^\"]+)\"/); if(!cm) continue;\n    const code=cm[1]; if(seen[code]) continue;\n    const tm=b.match(new RegExp('video-title[^>]*>\\\\s*<a href=\"/chs/video/'+code.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\$&')+'\\\\.html\">([\\\\s\\\\S]*?)</a>'));\n    const title=tm?cleanText(tm[1]):code;\n    const cov=b.match(/background:\\s*url\\('([^']+)'\\)/)||b.match(/\\/pic\\/[^'\")\\s]+\\.jpg/);\n    let cover=cov?(cov[1]||cov[0]):'';\n    if(cover&&cover[0]==='/') cover=SITE+cover;\n    const dm=b.match(/video-duration\">\\s*([0-9:]+)/);\n    const dt=b.match(/video-date[^>]*>\\s*([0-9-]+)/);\n    seen[code]=1;\n    items.push({id:code,title,cover,coverHeaders:HDR,remarks:dm?dm[1]:(dt?dt[1]:'')});\n  }\n  return {items,page,hasMore:items.length>0&&h.indexOf('page='+(page+1))>=0};\n}\nexport default {\n  async home(){\n    const h=await get(CATS[0].path);const p=parseList(h,1);\n    return {categories:CATS.map(c=>({id:c.id,name:c.name,group:c.group,isRank:!!c.isRank})),items:p.items,hasMore:p.hasMore};\n  },\n  async filterPanel(){\n    return {rows:[{type:'category',name:'分类',selectType:'single',items:CATS.map(c=>({id:c.id,name:c.name}))}]};\n  },\n  async category({id,page,filters}){\n    const p=pageNum(page);\n    let cid=id;\n    if(id==='__filter'){const f=Array.isArray(filters)?filters:[];cid=f[0]||'new';}\n    const cat=CATS.find(c=>c.id===cid)||CATS[0];\n    const h=await get(cat.path+(p>1?'?page='+p:''));\n    return parseList(h,p);\n  },\n  async search({keyword,page}){\n    const p=pageNum(page),q=encodeURIComponent(String(keyword||'').trim());\n    const h=await get('/search?s='+q+(p>1?'&page='+p:''));\n    const r=parseList(h,p);\n    if(!r.items.length&&p===1) throw host.error('E_PARSE','没有搜到，或站点验证拦截，请稍后再试');\n    return r;\n  },\n  async detail({id}){\n    const h=await get('/chs/video/'+encodeURIComponent(id)+'.html');\n    const tm=h.match(/property=\"og:title\"[^>]*content=\"([^\"]+)\"/i);\n    const om=h.match(/property=\"og:image\"[^>]*content=\"([^\"]+)\"/i);\n    const dm=h.match(/property=\"og:description\"[^>]*content=\"([^\"]+)\"/i);\n    const title=tm?unescapeHtml(tm[1]).trim():id;\n    const actors=[];const tags=[];const seen={};\n    const re=/href=\"\\/chs\\/(actor|catalog)\\/[^\"]*\"[^>]*>([^<]{1,30})</g;let m;\n    while((m=re.exec(h))!==null){const n=cleanText(m[2]);if(!n||seen[n])continue;seen[n]=1;(m[1]==='actor'?actors:tags).push(n);}\n    return {title,cover:om?unescapeHtml(om[1]):'',coverHeaders:HDR,\n      description:dm?unescapeHtml(dm[1]).trim():'',\n      actors:actors.slice(0,12),tags:tags.slice(0,16),\n      lines:[{name:'AVToday',episodes:[{id,name:title}]}]};\n  },\n  async play({episodeId,id}){\n    const code=episodeId||id;\n    const h=await get('/player?s='+encodeURIComponent(code));\n    const streams=[];\n    const m3=h.match(/m3u8_url\\s*=\\s*'([^']+)'/);\n    if(m3&&m3[1]) streams.push({name:'HLS',url:unescapeHtml(m3[1]),format:'hls',headers:HDR});\n    const mp=h.match(/video_link\\s*=\\s*'([^']+)'/);\n    if(mp&&mp[1]) streams.push({name:'MP4',url:unescapeHtml(mp[1]),format:'mp4',headers:HDR});\n    if(!streams.length) throw host.error('E_PARSE','AVToday 播放页没有找到播放源');\n    return {streams};\n  }\n};\n"
+ }
+}
