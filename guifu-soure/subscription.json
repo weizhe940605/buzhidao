@@ -1,0 +1,1284 @@
+{
+  "name": "咱聚合源",
+  "plugins": [
+    {
+      "id": "com.dong.hope.getav",
+      "name": "GetAV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/getav.idjplugin?v=1.2.4",
+      "type": "video",
+      "adult": true,
+      "version": "1.2.4",
+      "description": "GetAV：置顶11档+固定6档+题材407档+演员/片商/系列/番号/导演索引，女同分类与卡片过滤，详情走/api/movies接口取流全档。"
+    },
+    {
+      "id": "com.dong.hope.bainian",
+      "name": "百年直播18",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/bainian.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "百年直播18，dong直播123种子频道229个"
+    },
+    {
+      "id": "com.dong.hope.banana",
+      "name": "香蕉直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/banana.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "香蕉直播，dong直播123种子频道1862个"
+    },
+    {
+      "id": "com.dong.hope.cam4",
+      "name": "Cam4直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/cam4.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "Cam4直播，dong直播123种子频道198个"
+    },
+    {
+      "id": "com.dong.hope.chaturbate",
+      "name": "Chaturbate直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/chaturbate.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "Chaturbate直播，dong直播123种子频道565个"
+    },
+    {
+      "id": "com.dong.hope.hochu",
+      "name": "霍楚直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/hochu.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "霍楚直播，dong直播123种子频道61个"
+    },
+    {
+      "id": "com.dong.hope.honghaier",
+      "name": "红孩儿直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/honghaier.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "红孩儿直播，dong直播123种子频道41个"
+    },
+    {
+      "id": "com.dong.hope.myfreecams",
+      "name": "MyFreeCams直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/myfreecams.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "MyFreeCams直播，dong直播123种子频道300个"
+    },
+    {
+      "id": "com.dong.hope.oxax",
+      "name": "OXAX直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/oxax.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "OXAX直播，dong直播123种子频道38个"
+    },
+    {
+      "id": "com.dong.hope.stripchat",
+      "name": "Stripchat直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/stripchat.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "Stripchat直播，dong直播123种子频道669个"
+    },
+    {
+      "id": "com.dong.hope.xlivetv",
+      "name": "XLiveTV直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xlivetv.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "XLiveTV直播，dong直播123种子频道53个"
+    },
+    {
+      "id": "com.dong.hope.xxxp",
+      "name": "XXXP直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xxxp.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "XXXP直播，dong直播123种子频道118个"
+    },
+    {
+      "id": "com.dong.hope.pandalive",
+      "name": "韩国Pandalive直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/pandalive.idjplugin?v=1.1.1",
+      "type": "live",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "韩国Pandalive直播：连刷、人气与19+专区主播。"
+    },
+    {
+      "id": "com.dong.hope.sezhibo",
+      "name": "色直播聚合",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/sezhibo.idjplugin?v=1.1.1",
+      "type": "live",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "色直播聚合：连刷模式与多平台主播房间。"
+    },
+    {
+      "id": "com.dong.hope.yuhuo",
+      "name": "欲火聚合直播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/yuhuo.idjplugin?v=1.1.1",
+      "type": "live",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "欲火聚合直播：连刷模式与多平台主播房间。"
+    },
+    {
+      "id": "com.dong.hope.155",
+      "name": "一五五资源",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/155.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "一五五资源：采集接口分类与播放，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.24porn",
+      "name": "24porn",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/24porn.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "24porn：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.591av",
+      "name": "591AV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/591av.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "591AV：中国、日本、台湾、韩国、素人自拍，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.5x5x",
+      "name": "5x5x影院",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/5x5x.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "5x5x影院：大陆、日韩、欧美、动漫，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.720video",
+      "name": "720video",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/720video.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "720video：成人点播，置顶11档在前，分类248档。"
+    },
+    {
+      "id": "com.dong.hope.91crdjai",
+      "name": "91crdjai",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/91crdjai.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "91crdjai：成人短剧、漫剧、真人剧与标签，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.abmilf",
+      "name": "abmilf",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/abmilf.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "abmilf：妈妈熟女、高清等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.asiansporn",
+      "name": "asiansporn",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/asiansporn.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "asiansporn：成人点播，置顶11档在前，分类250档。"
+    },
+    {
+      "id": "com.dong.hope.avxingqiu",
+      "name": "AV星球",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/avxingqiu.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "AV星球：日本AV、国产传媒、中文字幕等，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.beabox",
+      "name": "beabox",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/beabox.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "beabox：专题与标签分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.bilibili18",
+      "name": "B里B里",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/bilibili18.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "B里B里：国产、日韩、中文字幕等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.chaoliu",
+      "name": "chaoliu",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/chaoliu.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "chaoliu：中文字幕、有码无码等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.chengrenkatong",
+      "name": "成人卡通",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/chengrenkatong.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "成人卡通：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.chinaxs",
+      "name": "中国X站精选",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/chinaxs.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "中国X站精选：国产传媒、日本AV、无码与中文字幕，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.clips4sale",
+      "name": "clips4sale",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/clips4sale.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "clips4sale：成人点播，置顶11档在前，分类250档。仅免费预览流，正片付费。"
+    },
+    {
+      "id": "com.dong.hope.doudou",
+      "name": "豆豆资源",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/doudou.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "豆豆资源：采集接口分类与播放，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.dreammovies",
+      "name": "dreammovies",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/dreammovies.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "dreammovies：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.dsav",
+      "name": "DSAV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/dsav.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "DSAV：国产、日本、韩国、欧美、无码、动漫，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.eporner",
+      "name": "eporner",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/eporner.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "eporner：成人点播，置顶11档在前，分类250档。"
+    },
+    {
+      "id": "com.dong.hope.faapy",
+      "name": "faapy",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/faapy.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "faapy：成人点播，置顶11档在前，分类216档。"
+    },
+    {
+      "id": "com.dong.hope.fengmaoav",
+      "name": "疯猫AV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/fengmaoav.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "疯猫AV：91加精、国产自拍、日韩系列等，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.forest",
+      "name": "森林资源",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/forest.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "森林资源：采集接口分类与播放，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.fuchouzhe",
+      "name": "妇愁者联盟",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/fuchouzhe.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "妇愁者联盟：禁忌母子、乱伦精选等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.gonzo",
+      "name": "gonzo-movies",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/gonzo.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "gonzo-movies：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.grannyhub",
+      "name": "grannyhub",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/grannyhub.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "grannyhub：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.hanime",
+      "name": "Hanime",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/hanime.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "Hanime（dongTVBox代表源）：里番、泡面番、3DCG，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.hellmoms",
+      "name": "hellmoms",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/hellmoms.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "hellmoms：成人点播，置顶11档在前，分类250档。"
+    },
+    {
+      "id": "com.dong.hope.huangsecangku",
+      "name": "黄色仓库",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/huangsecangku.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "黄色仓库：麻豆、中字、国产、欧美、日韩，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.imilfs",
+      "name": "imilfs",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/imilfs.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "imilfs：成人点播，置顶11档在前，分类250档。"
+    },
+    {
+      "id": "com.dong.hope.indiangirlsclub",
+      "name": "印度女孩俱乐部",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/indiangirlsclub.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "印度女孩俱乐部：印度女孩、女演员、成人视频，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.ipornbase",
+      "name": "AV空投军团",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/ipornbase.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "AV空投军团：成人点播，置顶11档在前，分类180档。"
+    },
+    {
+      "id": "com.dong.hope.jable",
+      "name": "Jable",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/jable.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "Jable：置顶11档在前，站方分类117档。"
+    },
+    {
+      "id": "com.dong.hope.japanwhores",
+      "name": "japan-whores",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/japanwhores.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "japan-whores：置顶11档在前，站方分类94档。"
+    },
+    {
+      "id": "com.dong.hope.javtiful",
+      "name": "Javtiful",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/javtiful.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "Javtiful：有码、无码、减码与中文分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.lajia",
+      "name": "辣椒资源",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/lajia.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "辣椒资源：采集接口分类与播放，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.lenkino",
+      "name": "lenkino",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/lenkino.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "lenkino：成人点播，置顶11档在前，分类145档。"
+    },
+    {
+      "id": "com.dong.hope.lifeselector",
+      "name": "lifeselector",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/lifeselector.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "lifeselector：置顶11档在前，站方分类122档。"
+    },
+    {
+      "id": "com.dong.hope.lunlunyidianyuan",
+      "name": "乱伦伊甸园",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/lunlunyidianyuan.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "乱伦伊甸园：国产精品、亚洲有码无码、人妻熟女，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.magicmovies",
+      "name": "magicmovies",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/magicmovies.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "magicmovies：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.matureporn",
+      "name": "matureporn",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/matureporn.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "matureporn：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.milffox",
+      "name": "milffox",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/milffox.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "milffox：成人点播，置顶11档在前，分类151档。"
+    },
+    {
+      "id": "com.dong.hope.milfnut",
+      "name": "milfnut",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/milfnut.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "milfnut：成人点播，置顶11档在前，分类191档。"
+    },
+    {
+      "id": "com.dong.hope.missav",
+      "name": "MissAV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/missav.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "MissAV：最近更新、无码流出、中文字幕、女优与类型，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.momlover",
+      "name": "momlover",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/momlover.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "momlover：妈妈爱人等频道，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.nubay",
+      "name": "nu-bay",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/nubay.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "nu-bay：成人点播，置顶11档在前，分类226档。"
+    },
+    {
+      "id": "com.dong.hope.okxxx",
+      "name": "OKXXX",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/okxxx.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "OKXXX：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.pornhub",
+      "name": "Pornhub",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/pornhub.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "Pornhub：置顶11档在前，站方分类100档。"
+    },
+    {
+      "id": "com.dong.hope.pornid",
+      "name": "pornid",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/pornid.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "pornid：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.prostoporno",
+      "name": "prostoporno",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/prostoporno.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "prostoporno：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.redtube",
+      "name": "redtube",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/redtube.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "redtube：成人点播，置顶11档在前，分类250档。"
+    },
+    {
+      "id": "com.dong.hope.redtubebr",
+      "name": "redtube巴西",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/redtubebr.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "redtube巴西：成人点播，置顶11档在前，分类250档。"
+    },
+    {
+      "id": "com.dong.hope.senioras",
+      "name": "senioras",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/senioras.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "senioras：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.sexo123",
+      "name": "sexo123",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/sexo123.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "sexo123：熟女、亚洲、日本、内射等分类，置顶11档在前。站内无搜索，置顶档走分类。"
+    },
+    {
+      "id": "com.dong.hope.shooshtime",
+      "name": "shooshtime",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/shooshtime.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "shooshtime：成人点播，置顶11档在前，分类159档。"
+    },
+    {
+      "id": "com.dong.hope.superporn",
+      "name": "SuperPorn",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/superporn.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "SuperPorn：日本、熟女、成人动漫等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.tacamateurs",
+      "name": "tacamateurs",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/tacamateurs.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "tacamateurs：成熟、熟女站点目录，置顶11档在前。站内无搜索，置顶档走分类。"
+    },
+    {
+      "id": "com.dong.hope.thumbzilla",
+      "name": "thumbzilla",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/thumbzilla.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "thumbzilla：成人点播，置顶11档在前，分类189档。"
+    },
+    {
+      "id": "com.dong.hope.tube8",
+      "name": "tube8",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/tube8.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "tube8：置顶11档在前，站方分类64档。"
+    },
+    {
+      "id": "com.dong.hope.tubev",
+      "name": "tubev",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/tubev.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "tubev：置顶11档在前，站方分类109档。"
+    },
+    {
+      "id": "com.dong.hope.twister",
+      "name": "twister",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/twister.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "twister：成人点播，置顶11档在前，分类159档。"
+    },
+    {
+      "id": "com.dong.hope.uuhuang",
+      "name": "UU黄站",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/uuhuang.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "UU黄站：国产、日韩、中文字幕等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.vikiporn",
+      "name": "vikiporn",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/vikiporn.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "vikiporn：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.vrsmash",
+      "name": "vrsmash",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/vrsmash.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "vrsmash：成人点播，置顶11档在前，分类250档。"
+    },
+    {
+      "id": "com.dong.hope.vrsumo",
+      "name": "vrsumo",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/vrsumo.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "vrsumo：置顶11档在前，站方分类87档。"
+    },
+    {
+      "id": "com.dong.hope.wanwu",
+      "name": "玩物社区",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/wanwu.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "玩物社区：最近更新、热门、调教等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.watchmygf",
+      "name": "watchmygf",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/watchmygf.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "watchmygf：成人点播，置顶11档在前，分类250档。"
+    },
+    {
+      "id": "com.dong.hope.xanimu",
+      "name": "Xanimu卡通",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xanimu.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "Xanimu卡通：2D、3D、AI色情与角色分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.xhamster",
+      "name": "xhamster",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xhamster.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "xhamster：成人点播，置顶11档在前，分类229档。"
+    },
+    {
+      "id": "com.dong.hope.xmilf",
+      "name": "xmilf",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xmilf.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "xmilf：妈妈熟女、高清等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.xnxx",
+      "name": "XNXX",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xnxx.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "XNXX：今日精选、热门、家庭、熟女等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.xnxxmovies",
+      "name": "xnxxmovies",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xnxxmovies.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "xnxxmovies：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.xvideojp",
+      "name": "xvideo-jp",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xvideojp.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "xvideo-jp：置顶11档在前，站方分类97档。"
+    },
+    {
+      "id": "com.dong.hope.xvideos",
+      "name": "XVIDEOS",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xvideos.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "XVIDEOS：最新、熟女、亚洲等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.xvideosample",
+      "name": "XVideos样本",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xvideosample.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "XVideos样本：最新、成熟、家庭乱搞等分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.xxxvogue",
+      "name": "XXXVogue",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/xxxvogue.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "XXXVogue：分类置顶11档在前，其余为站方分类中文名。"
+    },
+    {
+      "id": "com.dong.hope.yeshe",
+      "name": "yeshe",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/yeshe.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "yeshe：置顶11档在前，站方分类73档。"
+    },
+    {
+      "id": "com.dong.hope.youporn",
+      "name": "youporn",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/youporn.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "youporn：成人点播，置顶11档在前，分类228档。"
+    },
+    {
+      "id": "com.dong.hope.youpornru",
+      "name": "youpornru",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/youpornru.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "youpornru：成人点播，置顶11档在前，分类247档。"
+    },
+    {
+      "id": "com.dong.hope.yueshi",
+      "name": "月色视频",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/yueshi.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "月色视频：最新、热门与站内分类，置顶11档在前。封面为加密图未展示，VIP专享不播。"
+    },
+    {
+      "id": "com.dong.hope.yuhub",
+      "name": "欲Hub",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/yuhub.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "欲Hub：国产、欧美等标签分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.yutu",
+      "name": "玉兔资源",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/yutu.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "玉兔资源：采集接口分类与播放，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.zbporn",
+      "name": "zbporn",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/zbporn.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "zbporn：置顶11档在前，站方分类112档。"
+    },
+    {
+      "id": "com.dong.hope.zzcartoon",
+      "name": "zzcartoon",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/zzcartoon.idjplugin?v=1.0.9",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.9",
+      "description": "zzcartoon：置顶11档在前，站方分类93档。"
+    },
+    {
+      "id": "com.dong.hope.girigiri",
+      "name": "GiriGiri爱动漫",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/girigiri.idjplugin?v=1.1.0",
+      "type": "video",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "GiriGiri爱动漫（OK影视初忆84代表源）：日番、国漫、剧场版。"
+    },
+    {
+      "id": "com.dong.hope.oktiyu",
+      "name": "OK体育",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/oktiyu.idjplugin?v=1.0.9",
+      "type": "live",
+      "adult": false,
+      "version": "1.0.9",
+      "description": "OK体育：足球、篮球排最前，免费公开体育直播频道。"
+    },
+    {
+      "id": "com.dong.hope.dbku",
+      "name": "独播库",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/dbku.idjplugin?v=1.1.0",
+      "type": "video",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "独播库（OK影视初忆84代表源）：连续剧、电影、综艺、动漫。"
+    },
+    {
+      "id": "com.dong.hope.123av",
+      "name": "123AV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/123av.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "123AV：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.91dasai",
+      "name": "91大赛",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/91dasai.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "91大赛：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.adultav",
+      "name": "AdultAV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/adultav.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "AdultAV：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.beeg",
+      "name": "Beeg",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/beeg.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "Beeg：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.haosetv",
+      "name": "好色TV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/haosetv.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "好色TV：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.lissav",
+      "name": "LissAV国产区",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/lissav.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "LissAV国产区：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.nuditok",
+      "name": "NudiTok",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/nuditok.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "NudiTok：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.porntok",
+      "name": "PornTok短视频",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/porntok.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "PornTok短视频：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.pttyingyuan",
+      "name": "影院",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/pttyingyuan.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": false,
+      "version": "1.1.1",
+      "description": "影院：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.rouav",
+      "name": "rouAV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/rouav.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "rouAV：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.sweetporn",
+      "name": "SweetPorn",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/sweetporn.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "SweetPorn：分类、搜索、详情与播放。"
+    },
+    {
+      "id": "com.dong.hope.aiguo",
+      "name": "爱果短剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/aiguo.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "爱果短剧：黄果短剧、爱果原创、魔改短剧（只播免费集）。"
+    },
+    {
+      "id": "com.dong.hope.aiwei",
+      "name": "爱微社区",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/aiwei.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "爱微社区：推荐、最新、专享与分类浏览，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.chengguo",
+      "name": "橙果短剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/chengguo.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "橙果短剧：原创、魔改、漫剧、真人、AI短剧与片库索引。"
+    },
+    {
+      "id": "com.dong.hope.duanju2048",
+      "name": "2048成人短剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/duanju2048.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "2048成人短剧：AI短剧与AV分类（无码流出保留）。"
+    },
+    {
+      "id": "com.dong.hope.hongguohuangju",
+      "name": "红果黄剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/hongguohuangju.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "红果黄剧：全部、成人、都市、穿越等题材分类。"
+    },
+    {
+      "id": "com.dong.hope.huadu",
+      "name": "花都影视",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/huadu.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "花都影视：中文字幕、无码、国产、动漫等最新分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.huangguo",
+      "name": "黄果短剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/huangguo.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "黄果短剧：AI短剧、AI漫剧、榜单、吃瓜与专题分类。"
+    },
+    {
+      "id": "com.dong.hope.jinguo",
+      "name": "禁果短剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/jinguo.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "禁果短剧：最新、热度、精选与导航分类（只播免费集）。"
+    },
+    {
+      "id": "com.dong.hope.juheduanju",
+      "name": "聚合短剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/juheduanju.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "聚合短剧：七猫、围观、星芽、好看、禁果、野果六源聚合（只播免费集）。"
+    },
+    {
+      "id": "com.dong.hope.lvguo",
+      "name": "绿果短剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/lvguo.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "绿果短剧：魔创、魔改、午夜、漫剧与题材分类（只播免费集）。"
+    },
+    {
+      "id": "com.dong.hope.madoushe",
+      "name": "麻豆社",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/madoushe.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "麻豆社：最新推荐、排行、标签与厂牌分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.mifanshe",
+      "name": "觅番社动漫",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/mifanshe.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "觅番社动漫：最新更新、热门、2D/3D动画、同人、里番。"
+    },
+    {
+      "id": "com.dong.hope.qimao",
+      "name": "七猫短剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/qimao.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "七猫短剧：热门、原创、真人、擦边、AI短剧等分类（只播免费集）。"
+    },
+    {
+      "id": "com.dong.hope.roushipin",
+      "name": "肉视频",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/roushipin.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "肉视频：国产、日本与厂牌分类，置顶11档在前。"
+    },
+    {
+      "id": "com.dong.hope.yeguo",
+      "name": "野果短剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/yeguo.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "野果短剧：发现、排行榜与背景/设定/主题分类。"
+    },
+    {
+      "id": "com.dong.hope.zhiboluping",
+      "name": "直播录屏",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/zhiboluping.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "直播录屏：最新、热门、抖音快手与博主分类录屏。"
+    },
+    {
+      "id": "com.dong.hope.zhuboshipin",
+      "name": "主播视频",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/zhuboshipin.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "主播视频：国产、日韩、欧美、动漫分类点播。"
+    },
+    {
+      "id": "com.dong.hope.8x8x",
+      "name": "8X8X",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/8x8x.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "8X8X：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.9g8xx",
+      "name": "9G8XX",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/9g8xx.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "9G8XX：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.bbyingsubo",
+      "name": "BB影速播",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/bbyingsubo.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "BB影速播：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.fushengyingyuan",
+      "name": "浮生影院",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/fushengyingyuan.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "浮生影院：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.huajieyingyuan",
+      "name": "花街影院",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/huajieyingyuan.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "花街影院：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.ikanx",
+      "name": "iKanX",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/ikanx.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "iKanX：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.jiuheyi",
+      "name": "九合一",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/jiuheyi.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "九合一：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.jiujiuwang",
+      "name": "久久网",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/jiujiuwang.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "久久网：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.kuaiganyanjiusuo",
+      "name": "快感研究所",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/kuaiganyanjiusuo.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "快感研究所：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.liuliu66",
+      "name": "66在线",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/liuliu66.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "66在线：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.onejp",
+      "name": "Onejp",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/onejp.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "Onejp：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.taoluyingshi",
+      "name": "套路影视",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/taoluyingshi.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "套路影视：置顶11档在前，分类简体中文。"
+    },
+    {
+      "id": "com.dong.hope.wuyeyingyuan",
+      "name": "午夜影院",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/wuyeyingyuan.idjplugin?v=1.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.1",
+      "description": "午夜影院：置顶11档在前，分类简体中文。"
+    }
+  ],
+  "cms": []
+}
