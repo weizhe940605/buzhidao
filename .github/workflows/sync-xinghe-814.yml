@@ -1,0 +1,46 @@
+name: Sync xinghe-814 upstream
+
+on:
+  schedule:
+    # GitHub Actions schedules use UTC; 19:00 UTC is 03:00 China Standard Time.
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-xinghe-814-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out destination
+        uses: actions/checkout@v4
+
+      - name: Check out upstream
+        uses: actions/checkout@v4
+        with:
+          repository: xinghe-814/chajian-cangku
+          ref: main
+          path: upstream
+          persist-credentials: false
+
+      - name: Mirror upstream into xinghe-814
+        run: |
+          mkdir -p xinghe-814
+          rsync -a --delete --exclude='.git/' upstream/ xinghe-814/
+
+      - name: Commit changes
+        run: |
+          git add -- xinghe-814
+          if git diff --cached --quiet -- xinghe-814; then
+            echo "Upstream is unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync xinghe-814/chajian-cangku upstream"
+          git push origin HEAD:main
