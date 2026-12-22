@@ -1516,10 +1516,10 @@
     {
       "id": "com.idj.hope.duanjuhe",
       "name": "短剧合集",
-      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.duanjuhe.idjplugin?v=1.0.335",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.duanjuhe.idjplugin?v=1.0.336",
       "type": "shortdrama",
       "adult": false,
-      "version": "1.0.335",
+      "version": "1.0.336",
       "description": ""
     },
     {
@@ -1624,10 +1624,10 @@
     {
       "id": "com.idj.hope.guoguo",
       "name": "果果短剧",
-      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.guoguo.idjplugin?v=1.0.322",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.guoguo.idjplugin?v=1.0.323",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.322",
+      "version": "1.0.323",
       "description": ""
     },
     {
@@ -1822,10 +1822,10 @@
     {
       "id": "com.idj.hope.lizhi",
       "name": "荔枝短剧",
-      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.lizhi.idjplugin?v=1.0.337",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.lizhi.idjplugin?v=1.0.338",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.337",
+      "version": "1.0.338",
       "description": ""
     },
     {
@@ -2029,10 +2029,10 @@
     {
       "id": "com.idj.hope.qishui",
       "name": "汽水短剧",
-      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.qishui.idjplugin?v=1.0.339",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.qishui.idjplugin?v=1.0.340",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.339",
+      "version": "1.0.340",
       "description": ""
     },
     {
@@ -2056,10 +2056,10 @@
     {
       "id": "com.idj.hope.shenye",
       "name": "深夜短剧",
-      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.shenye.idjplugin?v=1.0.332",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.shenye.idjplugin?v=1.0.333",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.332",
+      "version": "1.0.333",
       "description": ""
     },
     {
@@ -2182,19 +2182,19 @@
     {
       "id": "com.idj.hope.xiaokonglong",
       "name": "恐龙短剧",
-      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.xiaokonglong.idjplugin?v=1.0.324",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.xiaokonglong.idjplugin?v=1.0.325",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.324",
+      "version": "1.0.325",
       "description": ""
     },
     {
       "id": "com.idj.hope.xiaotang",
       "name": "小唐短剧",
-      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.xiaotang.idjplugin?v=1.0.320",
+      "manifest": "https://raw.githubusercontent.com/9889680-pixel/iduanju-plugins/main/hope/com.idj.hope.xiaotang.idjplugin?v=1.0.321",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.320",
+      "version": "1.0.321",
       "description": ""
     },
     {
@@ -2329,7 +2329,7 @@
       "manifest": "https://my-name-is-alan.github.io/idj-plugins/packages/hp-drama91.idjplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "AI短剧、漫剧与视频，支持推荐、分类、搜索和分集播放 ｜ 来源：github.com/twobirdsfly/Hentai-Park"
     },
     {
@@ -2383,7 +2383,7 @@
       "manifest": "https://my-name-is-alan.github.io/idj-plugins/packages/shanekids.idjplugin",
       "type": "shortdrama",
       "adult": true,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "description": "超短剧 · 短剧聚合站：explore/标签/搜索/详情/播放。POST /api/play 取链，从分片反推公开 CDN 目录免鉴权播放。"
     },
     {
