@@ -3096,6 +3096,258 @@
       "adult": true,
       "version": "1.0.0",
       "description": "AI污短剧：置顶13档+合集+AI成人短剧/漫剧与标签共165档，详情集令牌走黄果加密通道取流，底线与女同过滤。"
+    },
+    {
+      "id": "com.custom.badnews",
+      "name": "BadNews视频",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/badnews.idjplugin?v=1.0.4",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": "BadNews（bad.news）iDuanJu 视频源插件 v1.0.4：移除 H 动漫栏目，精简为热门/最新/精选/高分/长视频 5 个栏目；修复详情页标题误显示「欢迎访问 Bad.news」的问题，并支持直连 MP4 / X 线路 / HLS 多线路切换与内置登录。"
+    },
+    {
+      "id": "com.doubao.plugin.lyxiqu",
+      "name": "梨园戏曲",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/lyxiqu.idjplugin?v=0.0.2",
+      "type": "video",
+      "adult": false,
+      "version": "0.0.2",
+      "description": ""
+    },
+    {
+      "id": "com.doubao.plugin.tingyou",
+      "name": "听友听书",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/tingyou.idjplugin?v=1.0.0",
+      "type": "music",
+      "adult": false,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.haopianwang.plugin.haopian",
+      "name": "好片严选",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/haopian.idjplugin?v=1.0.0",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.101movies",
+      "name": "101Movies",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/101movies.idjplugin?v=1.1.0",
+      "type": "video",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "101Movies（101movies.cc）影视插件：热门电影/剧集、按年份与类型发现、搜索、多线路详情、播放与弹幕；封面走 TMDB 图片 CDN 直连主机，改善国内网络封面白板/加载不全"
+    },
+    {
+      "id": "com.idj.dmjd",
+      "name": "樱之空动漫",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/dmjd.idjplugin?v=1.0.0",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "樱之空动漫基地（dmjd.com，与 skr.cc / skr.skr1.cc:666 同站）插件：动漫、日漫、国漫、美漫、电影、大陆剧、日剧、港台剧、海外剧、短剧、综艺，分类分页、搜索、多线路详情与播放"
+    },
+    {
+      "id": "com.idj.dsp91.auto",
+      "name": "91短视频",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/auto.idjplugin?v=1.1.4",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.4",
+      "description": ""
+    },
+    {
+      "id": "com.idj.dsp91.manual",
+      "name": "91短视频（手填tk）",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/manual.idjplugin?v=1.0.0",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ext.oumeijuhe",
+      "name": "欧美聚合",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/com-idj-ext-oumeijuhe.idjplugin?v=1.0.0",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "欧美聚合 v1.0.0：7个采集源欧美分类聚合（鲨鱼·欧美情色/BF·欧美精品/番茄·欧美精品/湿乐园·欧美/大地·欧美精品/嘿嘿·欧美AV/麻豆·欧美性爱），分类保留各源原名加前缀，标题全中文（纯英文自动机翻、原标题保留详情），带跨源搜索/详情/相关/双线路播放，已过滤换脸/未成年/强奸/乱伦/偷拍。含成人内容，请确认已满18岁"
+    },
+    {
+      "id": "com.idj.freeok",
+      "name": "FreeOK",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/freeok.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "com.idj.insav.auto",
+      "name": "INSAV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/com-idj-insav-auto.idjplugin?v=1.1.4",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.4",
+      "description": ""
+    },
+    {
+      "id": "com.idj.insav.manual",
+      "name": "INSAV（手填tk）",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/com-idj-insav-manual.idjplugin?v=1.1.0",
+      "type": "video",
+      "adult": true,
+      "version": "1.1.0",
+      "description": ""
+    },
+    {
+      "id": "com.idj.qysq.auto",
+      "name": "妻友社区",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/com-idj-qysq-auto.idjplugin?v=1.0.7",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.7",
+      "description": ""
+    },
+    {
+      "id": "com.idj.qysq.manual",
+      "name": "妻友社区（手填tk）",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/com-idj-qysq-manual.idjplugin?v=1.0.4",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.4",
+      "description": ""
+    },
+    {
+      "id": "com.idj.tangxin.official",
+      "name": "糖心Vlog",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/official.idjplugin?v=1.0.10",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.10",
+      "description": ""
+    },
+    {
+      "id": "com.idj.ysplive",
+      "name": "央视频直播 ysp-live",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/ysplive.idjplugin?v=1.1.0",
+      "type": "video",
+      "adult": false,
+      "version": "1.1.0",
+      "description": "ysp-live 虚拟库：内置 BK 直连解析，导入后无需网关/令牌即可播放；64 个频道、XMLTV 节目单、近 7 天回看。可选备用网关或 TgtoDrive STRM 地址。type=video 兼容仅放行视频插件的 App。"
+    },
+    {
+      "id": "com.iduanju.comic.baozimh",
+      "name": "包子漫画",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/baozimh.idjplugin?v=1.0.1",
+      "type": "comic",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退）"
+    },
+    {
+      "id": "com.iduanju.shortdrama.huangua",
+      "name": "黄瓜短剧",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/huangua.idjplugin?v=0.1.0",
+      "type": "shortdrama",
+      "adult": true,
+      "version": "0.1.0",
+      "description": "黄瓜短剧（hgaihub.com）：最新、原创、短剧、漫剧、排行榜、标签、搜索、详情选集、直连 m3u8 播放"
+    },
+    {
+      "id": "com.iduanju.video.missavt",
+      "name": "MissAVt",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/missavt.idjplugin?v=0.1.1",
+      "type": "video",
+      "adult": true,
+      "version": "0.1.1",
+      "description": "MissAVt（missavt.com）：最新、热门、37 个分类、热门人物、AI短剧、搜索，带排序/分类/标签筛选，m3u8 播放"
+    },
+    {
+      "id": "com.xiaowu.plugin.iysdq2",
+      "name": "影视大全",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/iysdq2.idjplugin?v=1.0.0",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": ""
+    },
+    {
+      "id": "jp.twisave.video",
+      "name": "TwiSave排行榜",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/video.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "X(Twitter)動画ダウンロードランキング（DL/閲覧/いいね・新着・ランダム・検索）"
+    },
+    {
+      "id": "local.minis.idj.banshanren.preview",
+      "name": "搬山人小说",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/preview.idjplugin?v=1.0.0",
+      "type": "novel",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "搬山人公开小说书库：分类、搜索、详情、分章目录与访客可读正文。需登录或验证时由原站决定。"
+    },
+    {
+      "id": "local.minis.idj.cg51",
+      "name": "51吃瓜 · 分类版",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/cg51.idjplugin?v=1.0.7",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.7",
+      "description": "首页、站点分类、搜索与图文详情。列表展示更新日期；页码限制、线路回退与详情截断提示优化。"
+    },
+    {
+      "id": "local.minis.idj.vvtv",
+      "name": "VV视频",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/vvtv.idjplugin?v=1.0.1",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": ""
+    },
+    {
+      "id": "net.madouvide.madou",
+      "name": "麻豆视频",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/madou.idjplugin?v=1.0.0",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "麻豆视频/糖心Vlog 等分类，madou.io 接口源"
+    },
+    {
+      "id": "com.dong.4kav",
+      "name": "4KAV",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/4kav.idjplugin?v=1.0.0",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "4KAV：4K超清电影电视剧，分类23档（精选/电视剧/电影/12标签/2019-2026年份，AV空页已删），中文标题，详情选集，1080P优先HLS直链播放。站点有Cloudflare，真机导入播放待验。"
+    },
+    {
+      "id": "com.dong.guazi",
+      "name": "瓜子影视",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/guazi.idjplugin?v=1.0.0",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "瓜子影视：电影/连续剧/综艺/动漫/短剧/解说/音乐分类爬全（删同性档与AI漫剧），简体中文，详情选集，APP接口现签1080直链播放。自测通过，真机播放待验。"
+    },
+    {
+      "id": "com.dong.guanfangjuhe",
+      "name": "官方聚合",
+      "manifest": "https://raw.githubusercontent.com/guifu-source/dong-plugins/main/plugins/guanfangjuhe.idjplugin?v=1.0.0",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "爱奇艺/腾讯/优酷/芒果/B站官方目录聚合（24个频道），详情选集，官方线/789备线/云库备线三线解析自动兜底，1080靠前，去广告分片。自测直链通过，真机播放待验。"
     }
   ],
   "cms": []
