@@ -21,15 +21,9 @@ sub.json / duo.json        # 订阅文件，manifest 指向本仓库 raw 链接
 plugins/<slug>/            # 每个插件一个目录
   <slug>-manifest.json
   <slug>.js
-9889680/                   # iduanju-plugins 上游镜像
 ```
-
-`9889680/` 每天北京时间 03:00 自动同步上游
-[`9889680-pixel/iduanju-plugins`](https://github.com/9889680-pixel/iduanju-plugins)，也可在
-GitHub Actions 中手动运行 `Sync 9889680 upstream`。
 
 ## 注意
 
 - 本仓库为公开仓库，订阅链接无需登录即可访问。
 - 插件为第三方作品，仅作自用备份；上游更新后需重新同步。
-
