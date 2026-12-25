@@ -1,0 +1,46 @@
+{
+  "schema": 1,
+  "id": "com.idj.hsck",
+  "name": "黄色仓库",
+  "version": "1.0.0",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "黄色仓库（黄色仓库 MacCMS 公开采集接口（hsckzy.xyz））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "*.hwzcfz.com",
+      "*.omutf.com",
+      "*.yeffpe.com",
+      "hsckzy.xyz"
+    ],
+    "media": [
+      "*.hwzcfz.com",
+      "*.omutf.com",
+      "*.yeffpe.com",
+      "hsckzy.xyz"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-RY5z63pv2fwXjIuZokgeHO/qny7icxWO3KmLXyg11yg="
+    }
+  }
+}
