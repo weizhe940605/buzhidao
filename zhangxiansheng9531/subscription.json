@@ -1,0 +1,797 @@
+{
+  "name": "源广场全转（Muse转换）",
+  "plugins": [
+    {
+      "id": "com.idj.zip0",
+      "name": "ZIP0影视",
+      "manifest": "src-zip0/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "ZIP0（zip0.com）公开影视聚合：电影/短剧/电视剧/综艺/纪录片/体育 6 分类，站内 10 源聚合、多线路选集，列表每次打开实时拉取天天更新（v1.0.0，详情线路名带 v1.0.0 才是新版；播放内核保持自动）"
+    },
+    {
+      "id": "com.idj.jianpian",
+      "name": "荐片影视",
+      "manifest": "src-jianpian/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "荐片影视（jianpian.tv 公开站）：今日更新/电影/电视剧/动漫/综艺/纪录片/排行榜，列表实时拉取天天更新，多线路选集（集数最全线路优先），搜索。只播公开内容，需权益内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.juchangtv",
+      "name": "剧场TV",
+      "manifest": "src-juchangtv/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "剧场TV 公开站直连（电影/电视剧/综艺/动漫/纪录片/短剧/体育，列表搜索详情每次打开实时拉取、天天更新；只移植直出线路，解析线路不移植。详情线路名带 v1.0.0 才是新版，播放内核保持自动）"
+    },
+    {
+      "id": "com.idj.tangxin",
+      "name": "糖心Vlog",
+      "manifest": "src-tangxin/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "糖心Vlog（https://tangxinvlog.app 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.xiaohuangya",
+      "name": "小黄鸭",
+      "manifest": "src-xiaohuangya/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "小黄鸭（https://xhytv955.biz 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.cg51",
+      "name": "51吃瓜",
+      "manifest": "src-cg51/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "51吃瓜（https://51cg1.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.chaoduan",
+      "name": "超短剧",
+      "manifest": "src-chaoduan/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "超短剧（https://chaoduan.net 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。游客每位访客免费看前2集，第3集起需登录，插件只列游客免费集不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.aggregateadult",
+      "name": "🔞采集站聚合成人版",
+      "manifest": "src-aggregateadult/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "采集站聚合成人版（https://pz.v88.qzz.io 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。聚合16个成人采集站，分类即站点，搜索跨站合并。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.laosepzy",
+      "name": "老色P资源",
+      "manifest": "src-laosepzy/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "老色P资源（https://apilsbzy1.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.yutu",
+      "name": "玉兔片场",
+      "manifest": "src-yutu/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "玉兔片场（https://apiyutu.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.cbduanju",
+      "name": "擦边搬运网",
+      "manifest": "src-cbduanju/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "擦边搬运网（https://www.cbduanju.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.acfan",
+      "name": "AcFan 动漫",
+      "manifest": "src-acfan/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AcFan 动漫（https://sdp2.o7foi1ui.work 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.dadi",
+      "name": "大地资源",
+      "manifest": "src-dadi/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "大地资源（https://dadiapi.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.shayu",
+      "name": "色花资源",
+      "manifest": "src-shayu/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "色花资源（https://shayuapi.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.madou",
+      "name": "麻豆视频",
+      "manifest": "src-madou/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "麻豆视频（https://madou.io 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.kankux",
+      "name": "精东影业",
+      "manifest": "src-kankux/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "精东影业（https://kankux.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.ttt520",
+      "name": "汤头条",
+      "manifest": "src-ttt520/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "汤头条（https://ttt520.com 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.tv18j",
+      "name": "18J.TV",
+      "manifest": "src-tv18j/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "18J.TV（https://18j.tv 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.avgle",
+      "name": "Avgle",
+      "manifest": "src-avgle/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Avgle（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.tubepornclassic",
+      "name": "TubePornClassic · 复古影片（18+）",
+      "manifest": "src-tubepornclassic/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "TubePornClassic · 复古影片（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.heiliao",
+      "name": "黑料网",
+      "manifest": "src-heiliao/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "黑料网（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.ooxxx",
+      "name": "OOXXX · 情侣与浪漫（18+）",
+      "manifest": "src-ooxxx/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "OOXXX · 情侣与浪漫（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.youporn",
+      "name": "YouPorn · 自拍与情侣（18+）",
+      "manifest": "src-youporn/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "YouPorn · 自拍与情侣（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.tangxinvlog",
+      "name": "糖心Vlog",
+      "manifest": "src-tangxinvlog/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "糖心Vlog（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.upornia",
+      "name": "Upornia · 裙装与丝袜（18+）",
+      "manifest": "src-upornia/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Upornia · 裙装与丝袜（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.hclips",
+      "name": "HClips · 舞蹈与时装（18+）",
+      "manifest": "src-hclips/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "HClips · 舞蹈与时装（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.hotmovs",
+      "name": "HotMovs · 变装与制服（18+）",
+      "manifest": "src-hotmovs/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "HotMovs · 变装与制服（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.pornhat",
+      "name": "PornHat · 丝袜与连体衣（18+）",
+      "manifest": "src-pornhat/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "PornHat · 丝袜与连体衣（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.txxx",
+      "name": "Txxx · 紧身服饰与试衣（18+）",
+      "manifest": "src-txxx/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Txxx · 紧身服饰与试衣（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.tnaflix",
+      "name": "TNAFlix · 情景表演与自拍（18+）",
+      "manifest": "src-tnaflix/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "TNAFlix · 情景表演与自拍（18+）（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.haijiao",
+      "name": "海角网",
+      "manifest": "src-haijiao/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "海角网（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。站点域名轮换，失效时需更新插件。"
+    },
+    {
+      "id": "com.idj.fljpark",
+      "name": "福利姬Park X视频",
+      "manifest": "src-fljpark/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "福利姬Park X视频（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.twixive",
+      "name": "TwiXive榜单",
+      "manifest": "src-twixive/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "TwiXive榜单（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.rip17",
+      "name": "17RIP",
+      "manifest": "src-rip17/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "17RIP（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。详情页无直链时插件自动进播放页取流。"
+    },
+    {
+      "id": "com.idj.xingba",
+      "name": "杏吧资源",
+      "manifest": "src-xingba/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "杏吧资源（杏吧 MacCMS 公开采集接口（xingba111.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.hddj",
+      "name": "黄豆短剧",
+      "manifest": "src-hddj/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "黄豆短剧（黄豆短剧公开站（hddj.tv）SSR 页面与 /play 直连 HLS）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.missav",
+      "name": "MissAV",
+      "manifest": "src-missav/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "MissAV（MissAV 公开站（missav 镜像）页面与详情页公开 HLS）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.chengguo",
+      "name": "橙果短剧",
+      "manifest": "src-chengguo/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "橙果短剧（橙果短剧公开站（chengguodj.com）SSR 页面与播放页直连 HLS）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.hsck",
+      "name": "🔞黄色仓库",
+      "manifest": "src-hsck/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "黄色仓库（黄色仓库 MacCMS 公开采集接口（hsckzy.xyz））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.fapxx",
+      "name": "FAPXX",
+      "manifest": "src-fapxx/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "FAPXX（FAPXX 公开站（fapxx.net）页面与 X 直链 MP4）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.jingpinx",
+      "name": "AV-精品资源",
+      "manifest": "src-jingpinx/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AV-精品资源（精品资源 MacCMS 公开采集接口（jingpinx.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.md91",
+      "name": "AV-91麻豆",
+      "manifest": "src-md91/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AV-91麻豆（91麻豆 MacCMS 公开采集接口（91md.me））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.doudouzy",
+      "name": "稀有猎奇资源",
+      "manifest": "src-doudouzy/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "稀有猎奇资源（豆豆资源 MacCMS 公开采集接口（doudouzy.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.lebo",
+      "name": "乐播资源",
+      "manifest": "src-lebo/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "乐播资源（乐播资源 MacCMS 公开采集接口（lbapi9.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.naixx",
+      "name": "AV-奶香香",
+      "manifest": "src-naixx/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AV-奶香香（奶香香 MacCMS 公开采集接口（naixxzy.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.redtube",
+      "name": "RedTube 適配源",
+      "manifest": "src-redtube/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "RedTube（RedTube 公开站页面与站内 media 定义接口 HLS/MP4）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.aggrmissav",
+      "name": "Aggrcine 成人 · MissAV",
+      "manifest": "src-aggrmissav/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Aggrcine 成人 · MissAV（Aggrcine 公开 JSON 接口 MissAV 线路（avca.uazstup.com））：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.languo",
+      "name": "蓝果短剧",
+      "manifest": "src-languo/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "蓝果短剧（蓝果短剧公开站（languodrama.com）SSR 页面与详情页直连 HLS）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.xvideos",
+      "name": "XVideos",
+      "manifest": "src-xvideos/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "XVideos（XVideos 公开站页面与详情页 HLS/MP4）：分类/搜索/详情选集，列表实时拉取天天更新，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.dramasq",
+      "name": "DramasQ 韓劇",
+      "manifest": "src-dramasq/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "DramasQ（dramasq.io 公开站）：最近更新/最新上架/韩剧/台剧/陆剧/日剧/美剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.movies101",
+      "name": "101Movies",
+      "manifest": "src-movies101/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.anime1",
+      "name": "Anime1.cc 動畫線上看",
+      "manifest": "src-anime1/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "Anime1.cc（anime1.cc 公开站）：全部动漫/历年新番，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.modu",
+      "name": "TV-魔都动漫",
+      "manifest": "src-modu/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "魔都资源（caiji.moduapi.cc 公开采集接口）：今日更新及全部分类，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.netflixgc",
+      "name": "奈飞工厂",
+      "manifest": "src-netflixgc/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "奈飞工厂（netflixgc.tv 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.yinhuadm",
+      "name": "樱花动漫",
+      "manifest": "src-yinhuadm/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "樱花动漫（yinhuadm.xyz 公开采集接口）：今日更新/国产/日本/欧美动漫，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.ikanbot",
+      "name": "爱看机器人",
+      "manifest": "src-ikanbot/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "爱看机器人（ikanbot.com 公开站）：全部/电影/剧集/动漫/综艺/纪录片/榜单，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.pandflix",
+      "name": "PandFlix",
+      "manifest": "src-pandflix/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "PandFlix（pandflix.com 公开采集接口）：今日更新/电影/电视剧/综艺/动漫/短剧，列表实时拉取天天更新，多线路选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.cmsaggregate",
+      "name": "采集站聚合",
+      "manifest": "src-cmsaggregate/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "采集站聚合（魔都/非凡/暴风公开采集接口合并）：今日更新及全部分类多站合并去重，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.huangguo",
+      "name": "黄果短剧",
+      "manifest": "src-huangguo/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "黄果短剧（huangguodrama.io 公开站）：最新短剧/黄果原创/AI短剧/AI漫剧，列表实时拉取天天更新，多集选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.pianyes",
+      "name": "好片大全",
+      "manifest": "src-pianyes/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "好片大全（pianyes.com 公开站）：今日更新/排行榜/电影/电视剧/动漫/综艺/短剧，列表实时拉取天天更新，多线路选集；站内搜索需验证码，插件内可能搜不到。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.cctvpianku",
+      "name": "央视网片库",
+      "manifest": "src-cctvpianku/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "央视网片库（tv.cctv.com/yxg 公开站）：电视剧/动画片/纪录片/特别节目专辑，列表实时拉取，央视明文 HLS 选集播放，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.bilibili",
+      "name": "哔哩哔哩",
+      "manifest": "src-bilibili/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "哔哩哔哩（bilibili.com 公开接口）：热门及全部分区，列表实时拉取，分P选集，搜索，免登录公开清晰度 MP4 播放（不解锁会员画质）。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.sevenitv",
+      "name": "飘花播播 7itv",
+      "manifest": "src-sevenitv/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "飘花播播（7itv.com 公开站）：今日更新/电影/剧集/综艺/动漫/短剧，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.movies101web",
+      "name": "101Movies",
+      "manifest": "src-movies101web/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.1",
+      "description": "101Movies（101movies.pages.dev 公开站）：热门电影/热门剧集/电影库/剧集库，TMDB 列表实时拉取，多源聚合选集（集数最全优先），搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。"
+    },
+    {
+      "id": "com.idj.hg18j",
+      "name": "18j.tv",
+      "manifest": "src-hg18j/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "18j.tv 公开站 MacCMS 接口：全部/伦理等频道实时拉取、搜索、多线路选集。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.fanvide",
+      "name": "fanvide",
+      "manifest": "src-fanvide/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "fans-video.com 公开站：热门/最新频道、搜索、Twitter CDN MP4 直连。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.lx5tv",
+      "name": "5lxtv",
+      "manifest": "src-lx5tv/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "5lxtv.com 公开站：最新/排行频道、搜索、详情页签名接口取 HLS。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.av01",
+      "name": "AV01",
+      "manifest": "src-av01/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "AV01 公开 JSON 接口：最新/热门频道、搜索、HLS 清单直连（字幕需站方验证，不接入）。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.xindongcm",
+      "name": "心动传媒",
+      "manifest": "src-xindongcm/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "心动传媒公开接口：电影/电视剧/综艺/动漫、搜索、选集；仅免费集可播，付费集不解锁。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.bsextv",
+      "name": "本色TV",
+      "manifest": "src-bsextv/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "本色TV 公开 JSON 接口：最新列表、搜索、HLS 直连，无需登录。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.hdzog",
+      "name": "HDZog · 健身与运动穿搭（18+）",
+      "manifest": "src-hdzog/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "hdzog.com 公开 KVS 接口：最新/热门/评分排序、搜索、MP4 直连。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.redditall",
+      "name": "Reddit · 高赞原片",
+      "manifest": "src-redditall/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "精选合集公开站版：txxx.com 公开 KVS 接口最新/热门/评分与搜索，MP4 直连（Reddit/RedGifs/Eporner 原精选未全量复刻，Eporner 直链云端 403）。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.twiclip",
+      "name": "TwiClip 推特视频榜",
+      "manifest": "src-twiclip/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "twiclip.app 公开榜单：热度/最新、MP4 直连（/media/video 302 到 Twitter CDN）。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.ntrworld",
+      "name": "NTR 绿帽 · 全球剧情片库（18+）",
+      "manifest": "src-ntrworld/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "精选合集公开站版：xHamster 主题搜索频道与关键词搜索，页面 HLS 直连（XNXX/Bellesa 部分未复刻）。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.pornhubcn",
+      "name": "cn.pornhub.com",
+      "manifest": "src-pornhubcn/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Pornhub 中文站公开页：最新/热门/最多观看、搜索、详情多清晰度 HLS。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.vjav",
+      "name": "VJAV · 日系服饰与职场（18+）",
+      "manifest": "src-vjav/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "vjav.com 公开 KVS 接口：最新/热门/评分排序、搜索、MP4 直连。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.kissjav",
+      "name": "KissJAV",
+      "manifest": "src-kissjav/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "KissJAV 公开站：最新/热门频道、搜索、详情 MP4 直连。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.empflix",
+      "name": "EMPFlix · 时装与运动长片（18+）",
+      "manifest": "src-empflix/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "empflix.com 公开站：精选/最新频道、搜索、详情多清晰度 MP4。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.xnxxeast",
+      "name": "XNXX · 亚洲穿搭（18+）",
+      "manifest": "src-xnxxeast/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "XNXX 公开站主题频道：亚洲/职场等搜索频道与关键词搜索，详情 HLS/MP4 直连。列表实时拉取天天更新，搜索，只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.haijiao2",
+      "name": "海角网（另一版）",
+      "manifest": "src-haijiao2/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.1",
+      "description": "海角网（成人源，公开站）：分类/搜索/详情，列表实时拉取天天更新，公开直连播放。只播公开内容，需登录/付费内容不破解。播放内核保持自动；详情线路名带 v1.0.1 才是新版。站点域名轮换，失效时需更新插件。"
+    },
+    {
+      "id": "com.idj.javnoni",
+      "name": "JAVNONI",
+      "manifest": "src-javnoni/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "JAVNONI（javnoni.net 公开站）：最新/JAV/有码/无码/FC2/素人等分类、搜索、标签，解析页面公开的 Lulustream HLS，列表实时拉取天天更新。只播公开内容，不绕登录、不破解付费。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.taiav",
+      "name": "Taiav",
+      "manifest": "src-taiav/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "Taiav（taiav.com 公开站及官方镜像）：最新更新/热门/国产AV/AI短剧/无码/有码/网红主播、搜索、标签，免登录 HLS 播放，列表实时拉取天天更新。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.chengguo2",
+      "name": "橙果短剧",
+      "manifest": "src-chengguo2/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "橙果短剧（love-with-regret.duibai.xin 公开站，与 chengguodj.com 的橙果是不同站）：全部/橙果原创/AI短剧/真人短剧/AI魔改/AI漫剧、搜索、选集 HLS，列表实时拉取天天更新。超前点播集需站点会员，不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.missjav",
+      "name": "MissJav（LTX资源库）",
+      "manifest": "src-missjav/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "MissJav（api.missjav.one 公开接口）：在线可播/最新/精选/演员，番号搜索，列表实时拉取天天更新，HLS 直连播放（带同源 Referer）。只播公开内容，未上线作品无片源。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.jiuse",
+      "name": "九色",
+      "manifest": "src-jiuse/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "九色（jiuse.ai 公开站）：精品全部/原创/赞助/转发为公开全长 HLS，列表实时拉取天天更新；站内搜索只查自拍区、游客仅 6 秒试看，全长需登录的内容不绕。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.huangtao",
+      "name": "黄桃短剧",
+      "manifest": "src-huangtao/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "黄桃短剧（多线路域名公开站）：最新推荐/AI短剧/AI漫剧/AI魔改/AI美女/排行榜/最近更新，列表实时拉取天天更新，多集选集，搜索，HLS 播放。只播公开内容，不绕登录。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.javozu",
+      "name": "javozu",
+      "manifest": "src-javozu/manifest.json",
+      "type": "video",
+      "adult": true,
+      "version": "1.0.0",
+      "description": "javozu（javozu.com 公开站）：最新添加/最多观看/时长最长及热门标签分类，列表实时拉取天天更新，番号/关键词搜索，MP4 720p 直链播放。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    },
+    {
+      "id": "com.idj.netflixgc2",
+      "name": "奈飞工厂（com站）",
+      "manifest": "src-netflixgc2/manifest.json",
+      "type": "video",
+      "adult": false,
+      "version": "1.0.0",
+      "description": "奈飞工厂（www.netflixgc.com 公开站）：电影/连续剧/漫剧/综艺/纪录片，列表实时拉取天天更新，多线路选集，搜索。只播公开内容。播放内核保持自动；详情线路名带 v1.0.0 才是新版。"
+    }
+  ]
+}

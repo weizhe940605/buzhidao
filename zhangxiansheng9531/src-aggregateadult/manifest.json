@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "id": "com.idj.aggregateadult",
+  "name": "采集站聚合成人版",
+  "version": "1.0.0",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "采集站聚合成人版（https://pz.v88.qzz.io 公开站，成人源）：分类/搜索/详情选集，列表实时拉取天天更新。只播公开内容，需登录/付费/VIP 不破解。聚合16个成人采集站，分类即站点，搜索跨站合并。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "*.cdn2020.com",
+      "*.lbp261111.top",
+      "*.lj261214.top",
+      "*.lsbbf12.com",
+      "*.sbzytpimg12.com",
+      "*.shayu260522.top",
+      "*.slp261111.top",
+      "*.sysl2026.com",
+      "155api.com",
+      "155p261018.com",
+      "155p261111.com",
+      "91md.me",
+      "api.ddapi.cc",
+      "apidanaizi.com",
+      "apilj.com",
+      "apilsbzy1.com",
+      "apiyutu.com",
+      "beiyong.slapibf.com",
+      "hsckzy.xyz",
+      "jkunzyapi.com",
+      "lbapi9.com",
+      "naixxzy.com",
+      "pz.v88.qzz.io",
+      "shayuapi.com",
+      "thzy1.me",
+      "www.heiliaozyapi.com",
+      "www.jingpinx.com"
+    ],
+    "media": [
+      "*.cdn2020.com",
+      "*.lbp261111.top",
+      "*.lj261214.top",
+      "*.lsbbf12.com",
+      "*.sbzytpimg12.com",
+      "*.shayu260522.top",
+      "*.slp261111.top",
+      "*.sysl2026.com",
+      "155api.com",
+      "155p261018.com",
+      "155p261111.com",
+      "91md.me",
+      "api.ddapi.cc",
+      "apidanaizi.com",
+      "apilj.com",
+      "apilsbzy1.com",
+      "apiyutu.com",
+      "beiyong.slapibf.com",
+      "hsckzy.xyz",
+      "jkunzyapi.com",
+      "lbapi9.com",
+      "naixxzy.com",
+      "pz.v88.qzz.io",
+      "shayuapi.com",
+      "thzy1.me",
+      "www.heiliaozyapi.com",
+      "www.jingpinx.com"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-rzbMGR8asSKtNa1PmxJ0MupRKAeqRRFxjCjiq0vIefI="
+    }
+  }
+}

@@ -1,0 +1,247 @@
+// XVideos v1.0.0（i短剧 idj1 版，天天更新）
+// 数据源：XVideos 公开站页面与详情页 HLS/MP4。列表每次打开实时拉取（缓存最多 10 分钟，失败回退旧缓存）。
+// 只播公开内容，不绕登录、不破解付费/VIP/DRM/签名。播放内核保持「自动」。
+// 详情线路名带 v1.0.0 才是新版。
+const NAME = 'XVideos';
+const VER = 'v1.0.0';
+const UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1';
+const SITE = 'https://www.xvideos.com';
+const TTL = 10 * 60 * 1000;
+function clean(s) {
+  return String(s === undefined || s === null ? '' : s)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"')
+    .replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+    .replace(/&#(\d+);/g, function (_, n) { return String.fromCharCode(Number(n)); })
+    .replace(/\\u0026/g, '&').replace(/\\\//g, '/')
+    .replace(/\s+/g, ' ').trim();
+}
+function qs(obj) {
+  const parts = [];
+  Object.keys(obj).forEach(function (k) {
+    if (obj[k] !== undefined && obj[k] !== null && obj[k] !== '')
+      parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(obj[k]));
+  });
+  return parts.join('&');
+}
+function abs(u) {
+  u = clean(u);
+  if (!u) return '';
+  if (/^https?:\/\//i.test(u)) return u;
+  if (u.indexOf('//') === 0) return 'https:' + u;
+  if (u.charAt(0) === '/') return SITE + u;
+  return SITE + '/' + u;
+}
+function badPort(u) {
+  const m = String(u || '').match(/^https?:\/\/[^/:]+:(\d+)(\/|$)/i);
+  return !!(m && m[1] !== '443' && m[1] !== '80');
+}
+function cacheKey(s) {
+  let h = 5381; const str = 'xvideos:' + String(s);
+  for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) >>> 0;
+  return 'xvideos_c1_' + h.toString(36) + '_' + str.length;
+}
+function cacheRead(key) {
+  try {
+    const c = host.storage.get(cacheKey(key));
+    if (!c) return null;
+    const o = typeof c === 'string' ? JSON.parse(c) : c;
+    return (o && o.data !== undefined) ? o : null;
+  } catch (e) { return null; }
+}
+function cacheWrite(key, data) {
+  try { host.storage.set(cacheKey(key), JSON.stringify({ t: Date.now(), data: data })); } catch (e) {}
+}
+async function cached(key, loader) {
+  const hit = cacheRead(key);
+  if (hit && Date.now() - hit.t < TTL) return hit.data;
+  try {
+    const data = await loader();
+    cacheWrite(key, data);
+    return data;
+  } catch (e) {
+    if (hit) return hit.data;
+    throw e;
+  }
+}
+async function req(url, opts) {
+  opts = opts || {};
+  const r = await host.http.request({
+    url: url,
+    method: opts.method || 'GET',
+    timeout: opts.timeout || 20000,
+    headers: Object.assign({ 'User-Agent': UA, 'Accept': '*/*', 'Referer': SITE + '/' }, opts.headers || {}),
+    body: opts.body,
+    cookies: opts.cookies
+  });
+  const status = Number(r && r.status) || 0;
+  const body = (r && (r.body !== undefined ? r.body : (r.text !== undefined ? r.text : r.data))) || '';
+  return { status: status, body: typeof body === 'string' ? body : JSON.stringify(body) };
+}
+async function getText(url) {
+  const r = await req(url);
+  if (r.status === 429 || r.status === 403)
+    throw host.error('E_NETWORK', NAME + ' 站点限流/拦截（HTTP ' + r.status + '），稍后再试');
+  if (r.status < 200 || r.status >= 300)
+    throw host.error('E_NETWORK', NAME + ' 请求失败（HTTP ' + r.status + '），稍后再试');
+  return r.body;
+}
+async function getJson(url) {
+  for (let i = 0; i < 2; i++) {
+    const t = await getText(url);
+    try { return JSON.parse(t); } catch (e) { if (i === 1) break; }
+  }
+  throw host.error('E_PARSE', NAME + ' 接口返回异常，稍后再试');
+}
+function streamHeaders(extra) {
+  return Object.assign({ 'User-Agent': UA, 'Referer': SITE + '/', 'Accept': '*/*' }, extra || {});
+}
+function absolutize(uri, baseUrl) {
+  uri = String(uri || '').trim();
+  if (/^https?:\/\//i.test(uri)) return uri;
+  const m = String(baseUrl).match(/^(https?:\/\/[^/]+)(\/[^?#]*)?/i);
+  if (!m) return uri;
+  if (uri.indexOf('//') === 0) return m[1].split(':')[0] + ':' + uri;
+  if (uri.charAt(0) === '/') return m[1] + uri;
+  const dir = (m[2] || '/').replace(/[^/]*$/, '');
+  const out = [];
+  (dir + uri).split('/').forEach(function (seg) {
+    if (seg === '..') out.pop();
+    else if (seg !== '.') out.push(seg);
+  });
+  return m[1] + out.join('/');
+}
+async function inlinePlaylist(url, headers) {
+  const r = await req(url, { headers: headers || streamHeaders() });
+  const text = r.body || '';
+  if (r.status < 200 || r.status >= 300 || text.indexOf('#EXTM3U') !== 0)
+    throw new Error('清单拉取失败 HTTP ' + r.status);
+  let segs = 0;
+  const out = text.replace(/\r/g, '').split('\n').map(function (line) {
+    const t = line.trim();
+    if (!t) return line;
+    if (t.charAt(0) === '#')
+      return line.replace(/URI="([^"]+)"/g, function (_, u) { return 'URI="' + absolutize(u, url) + '"'; });
+    segs++;
+    return absolutize(t, url);
+  });
+  if (!segs) throw new Error('清单无分片');
+  return out.join('\n');
+}
+// 直连优先：https 直接给宿主；http m3u8 内联清单；http flv/mp4 内联单分片
+async function makeStream(name, url, headers) {
+  url = clean(url);
+  if (!url || badPort(url)) throw new Error('播放地址不可用');
+  const hdrs = headers || streamHeaders();
+  if (/^https:\/\//i.test(url)) {
+    const format = /\.m3u8(\?|#|$)/i.test(url) ? 'hls'
+      : (/\.flv(\?|#|$)/i.test(url) ? 'video/x-flv' : 'mp4');
+    return { name: name, url: url, format: format, headers: hdrs };
+  }
+  if (/^http:\/\//i.test(url) && /\.m3u8(\?|#|$)/i.test(url)) {
+    return { name: name, url: SITE + '/', format: 'hls', hlsManifest: await inlinePlaylist(url, hdrs), headers: hdrs };
+  }
+  if (/^http:\/\//i.test(url)) {
+    return {
+      name: name, url: SITE + '/', format: 'hls',
+      hlsManifest: '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-TARGETDURATION:3600\n#EXT-X-MEDIA-SEQUENCE:0\n#EXTINF:3600.0,\n' + url + '\n',
+      headers: hdrs
+    };
+  }
+  throw new Error('播放地址格式异常');
+}
+function pageArg(arg) { return Math.max(1, Number(arg && arg.page) || 1); }
+function catArg(arg, cats, def) {
+  let cid = String((arg && arg.id) || def);
+  const f = (arg && Array.isArray(arg.filters)) ? arg.filters.map(String) : [];
+  if (cid === '__filter' || f.length) {
+    const hit = f.filter(function (x) {
+      return cats.some(function (c) { return c.id === x || ('cat:' + c.id) === x; });
+    })[0];
+    if (hit) cid = hit.replace(/^cat:/, '');
+    else if (cid === '__filter') cid = def;
+  }
+  return cid;
+}
+function detailOut(title, cover, desc, tags, lines) {
+  const first = lines[0] ? lines[0].episodes.length : 0;
+  return {
+    title: clean(title), cover: cover || '',
+    coverHeaders: cover ? { 'User-Agent': UA, 'Referer': SITE + '/' } : undefined,
+    author: '', description: String(desc || '').slice(0, 800), desc: String(desc || ''),
+    tags: (tags || []).slice(0, 8), totalEps: first,
+    episodeLabel: first > 1 ? ('共' + first + '集') : '长视频',
+    lines: lines
+  };
+}
+
+const CATS = [
+  { id: 'new', name: '最新', path: '/new/' },
+  { id: 'best', name: '热门', path: '/best/' }
+];
+function parseCards(html) {
+  const out = [], seen = {};
+  const re = /href="(\/video\.[a-z0-9]+\/[^"]+)"[\s\S]{0,400}?data-src="(https:\/\/thumb[^"]+)"/g;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    const path = m[1];
+    if (seen[path]) continue;
+    seen[path] = 1;
+    const slug = path.split('/').pop() || path;
+    const title = clean(slug.replace(/_/g, ' '));
+    out.push({
+      id: path, title: title, cover: clean(m[2]),
+      coverHeaders: { 'User-Agent': UA, 'Referer': SITE + '/' },
+      author: '', desc: '', tags: [], remarks: ''
+    });
+  }
+  return out;
+}
+async function listPath(path, page) {
+  const url = SITE + path + (path.slice(-1) === '/' ? page : ('?p=' + (page - 1)));
+  const items = await cached('list:' + url, async function () { return parseCards(await getText(url)); });
+  return { items: items, page: page, hasMore: items.length >= 10, nextOffset: page + 1 };
+}
+export default {
+  async home() {
+    const r = await listPath('/new/', 1);
+    return { categories: CATS.map(function (c) { return { id: c.id, name: c.name }; }), items: r.items, hasMore: r.hasMore };
+  },
+  async category(arg) {
+    const page = pageArg(arg);
+    const cid = catArg(arg, CATS, 'new');
+    const cat = CATS.filter(function (c) { return c.id === cid; })[0] || CATS[0];
+    try { return await listPath(cat.path, page); }
+    catch (e) { if (cat.id !== 'new') return listPath('/new/', page); throw e; }
+  },
+  async search(arg) {
+    const page = pageArg(arg);
+    const kw = String((arg && arg.keyword) || '').trim();
+    if (!kw) return { items: [], page: page, hasMore: false };
+    const url = SITE + '/?k=' + encodeURIComponent(kw) + '&p=' + (page - 1);
+    const items = await cached('search:' + url, async function () { return parseCards(await getText(url)); });
+    if (!items.length && page === 1) throw host.error('E_PARSE', NAME + ' 没搜到「' + kw + '」，换个关键词试试');
+    return { items: items, page: page, hasMore: items.length >= 10, nextOffset: page + 1 };
+  },
+  async detail(arg) {
+    const id = String((arg && arg.id) || '').trim();
+    if (id.indexOf('/video.') !== 0) throw host.error('E_PARSE', NAME + ' 详情参数无效');
+    const html = await cached('detail:' + id, async function () { return getText(SITE + id); });
+    const title = clean((html.match(/property="og:title" content="([^"]+)"/) || [])[1] || id);
+    const cover = clean((html.match(/property="og:image" content="([^"]+)"/) || [])[1] || '');
+    return detailOut(title, cover,
+      '线路名带 ' + VER + ' 才是新版；播放内核保持「自动」', [],
+      [{ name: '线路1·直连HLS ' + VER, episodes: [{ id: id, name: '正片' }] }]);
+  },
+  async play(arg) {
+    const id = String((arg && (arg.episodeId || arg.id)) || '').trim();
+    const html = await getText(SITE + id);
+    const streams = [];
+    const hls = (html.match(/setVideoHLS\('([^']+)'\)/) || [])[1];
+    const mp4 = (html.match(/setVideoUrlHigh\('([^']+)'\)/) || [])[1];
+    if (hls) { try { streams.push(await makeStream('线路1·HLS ' + VER, clean(hls))); } catch (e) {} }
+    if (mp4) { try { streams.push(await makeStream('线路2·MP4 ' + VER, clean(mp4))); } catch (e) {} }
+    if (!streams.length) throw host.error('E_NETWORK', NAME + ' 暂无公开播放地址，换一部试试');
+    return { streams: streams };
+  }
+};
