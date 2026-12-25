@@ -33,6 +33,3 @@ GitHub Actions 中手动运行 `Sync 9889680 upstream`。
 - 本仓库为公开仓库，订阅链接无需登录即可访问。
 - 插件为第三方作品，仅作自用备份；上游更新后需重新同步。
 
-## zhangxiansheng9531 upstream mirror
-
-`zhangxiansheng9531/` mirrors [`zhangxiansheng9531/iduanju-plugins`](https://github.com/zhangxiansheng9531/iduanju-plugins) each day at 03:00 China Standard Time. Changes are automatically committed to `main`; the workflow can also be started manually from GitHub Actions.
