@@ -1,0 +1,55 @@
+name: Sync zhangxiansheng9531 upstream
+
+on:
+  schedule:
+    # GitHub Actions uses UTC; 19:00 UTC is 03:00 China Standard Time.
+    - cron: "0 19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-zhangxiansheng9531-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out destination
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Check out upstream
+        uses: actions/checkout@v4
+        with:
+          repository: zhangxiansheng9531/iduanju-plugins
+          ref: main
+          path: upstream
+          persist-credentials: false
+
+      - name: Mirror upstream into zhangxiansheng9531
+        run: |
+          mkdir -p zhangxiansheng9531
+          rsync -a --delete --exclude='/.git/' upstream/ zhangxiansheng9531/
+
+      - name: Commit and push changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- zhangxiansheng9531/
+          if git diff --cached --quiet -- zhangxiansheng9531/; then
+            echo "Upstream is unchanged."
+            exit 0
+          fi
+          git commit -m "Sync zhangxiansheng9531/iduanju-plugins upstream"
+          for attempt in 1 2 3; do
+            git pull --rebase origin main
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+          done
+          echo "Push failed after 3 attempts." >&2
+          exit 1
