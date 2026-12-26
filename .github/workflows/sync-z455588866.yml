@@ -23,7 +23,7 @@ jobs:
       - name: Check out upstream
         uses: actions/checkout@v4
         with:
-          repository: Z455588866/A123456
+          repository: https://github.com/zhusuner/A123456.git
           ref: main
           path: upstream
           persist-credentials: false
