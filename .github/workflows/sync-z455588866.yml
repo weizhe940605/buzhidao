@@ -23,7 +23,7 @@ jobs:
       - name: Check out upstream
         uses: actions/checkout@v4
         with:
-          repository: https://github.com/zhusuner/A123456.git
+          repository: zhusuner/A123456
           ref: main
           path: upstream
           persist-credentials: false
@@ -42,5 +42,5 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Sync Z455588866/A123456 upstream"
+          git commit -m "Sync zhusuner/A123456 upstream"
           git push origin HEAD:main
