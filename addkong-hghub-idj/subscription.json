@@ -1,0 +1,302 @@
+{
+ "name": "HGhub 转换版",
+ "plugins": [
+  {
+   "id": "com.hghub.tangxin.vlog",
+   "name": "糖心Vlog",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/tangxin.vlog.idjplugin?v=1.0.4",
+   "type": "shortdrama",
+   "adult": true,
+   "version": "1.0.4",
+   "description": "糖心Vlog：首页分区、演员/标签、全量索引搜索、m3u8 直连（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.av321.source",
+   "name": "321AV",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/av321.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.4",
+   "description": "321AV：首页分区、三分类、搜索、详情与 HLS 多线路直连（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.hanime16.source",
+   "name": "H動漫 hanime16",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/hanime16.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.4",
+   "description": "hanime16：首页分区、类型与排序、搜索、详情，直连 1080P/720P/480P（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.juzong.source",
+   "name": "剧踪影院",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/juzong.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.4",
+   "description": "剧踪影院（juzong01.me）：首页分区、四分类分页、搜索、详情与「剧踪独家」加密线路解析（经 wgart 接口换取直链）；封面读卡片懒加载属性与内联背景图，无图条目自动过滤（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.hlws.source",
+   "name": "51黑料",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/hlws.source.idjplugin?v=1.0.3",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.3",
+   "description": "51黑料网（51hlws.com）：首页分区、十四分类分页、搜索、详情与 HLS 直连；封面自动切到明文图源（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.chengguo.source",
+   "name": "橙果短剧",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/chengguo.source.idjplugin?v=1.0.6",
+   "type": "shortdrama",
+   "adult": true,
+   "version": "1.0.6",
+   "description": "橙果短剧（chengguodj.com）：首页六个分区、分类分页、搜索、详情与 HLS 播放；加密图床封面自动切同路径明文镜像（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.jisu.source",
+   "name": "极速追剧",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/jisu.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.4",
+   "description": "极速追剧（jisuzhuiju.com）：首页五个分区、四个频道分页、搜索、详情与多线路 HLS 直连；短剧频道源头单线且 CDN 已停用，暂不提供（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.dhvideo.source",
+   "name": "豆花电影网",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/dhvideo.source.idjplugin?v=1.0.3",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.3",
+   "description": "豆花电影网（dhvideo.cc）：五个频道分页、搜索、多线路详情；播放经 /api/m3u8 跳转 HLS，遇到 sha1 工作量校验插件内自行求解（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.auete.source",
+   "name": "Auete影视",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/auete.source.idjplugin?v=1.0.3",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.3",
+   "description": "Auete影视网（aeete.com）：首页五组热映分区、九个频道分页、详情多线路；播放地址 base64 内联，取流失败自动换线路。站内搜索需图形验证码，故不提供搜索（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.netflixgc.source",
+   "name": "奈飞工厂",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/netflixgc.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.4",
+   "description": "奈飞工厂（netflixgc.com）：首页五个分区、五个分类分页、搜索、详情与多线路 HLS 直连；封面解开百度图片代理取真实图床，移除直播分类（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.cg91.source",
+   "name": "91吃瓜",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/cg91.source.idjplugin?v=1.0.7",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.7",
+   "description": "91吃瓜网（91cg1.com）：二十五分类分页、搜索、详情多段视频；封面用 ResourceRef + 原生 aes-cbc transform 解密，播放走 DPlayer 配置里的 HLS 直链（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.av591.source",
+   "name": "591AV",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/av591.source.idjplugin?v=1.0.3",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.3",
+   "description": "591AV / PPP.Porn（591av.ws）：首页五个分区、三十三个分类的 from 翻页、搜索、详情与 HLS 直链；取流带 Referer，按地址时间戳声明有效期（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.huangguo.source",
+   "name": "黄果短剧",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/huangguo.source.idjplugin?v=1.0.5",
+   "type": "shortdrama",
+   "adult": true,
+   "version": "1.0.5",
+   "description": "黄果短剧（huangguoai.com）：首页分区、分类与榜单、搜索、详情、HLS 播放与图文。封面走站点 AES-CBC 图床协议并剥掉会过期的 auth_key；取流按签名真实到期时间声明 expiresAt；空分类自动探测隐藏（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.dbku.source",
+   "name": "独播库",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/dbku.source.idjplugin?v=1.0.5",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.5",
+   "description": "独播库采集单文件数据源：八个频道（地区/年代/类型/语言/排序筛选）、搜索、详情与 HLS 直连；播放页 player_data 的 Base64 + URL 编码自行还原（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.yingxi.source",
+   "name": "影夕视频",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/yingxi.source.idjplugin?v=1.0.5",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.5",
+   "description": "影夕视频采集单文件数据源：电影、电视剧（含子类）、综艺、动画片、纪录片五个频道，支持地区、首字母与排序筛选，搜索、详情与直连播放；播放页 player_aaaa 明文给地址，站内 m3u8proxy 的真实 CDN 地址自行还原（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.hhkan.source",
+   "name": "好好看",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/hhkan.source.idjplugin?v=1.0.6",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.6",
+   "description": "好好看采集单文件数据源：首页分区、五个频道、关键词搜索、详情与多线路 HLS；站点用 cdndefend 的 SHA1 工作量证明挡爬虫，插件用纯 JS 单块哈希本地算出 cookie，不消耗宿主原生调用（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.heiliao.source",
+   "name": "黑料网",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/heiliao.source.idjplugin?v=1.0.6",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.6",
+   "description": "黑料网采集单文件数据源：首页最新、三十个吃瓜分区、关键词搜索、详情与多线路 HLS；视频地址由服务端渲染进播放器配置，带 auth_key 直连（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.hl365.source",
+   "name": "黑料不打烊",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/hl365.source.idjplugin?v=1.1.3",
+   "type": "video",
+   "adult": true,
+   "version": "1.1.3",
+   "description": "黑料不打烊采集单文件数据源：首页最新流、二十个吃瓜分区、关键词搜索、详情与分集 HLS；播放地址在播放器 data-config 里带 auth_key 直连，该签名里的时间位只参与校验、不随时间失效，详情页按 90 秒复用；封面走加密图床由宿主解密（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.pianku.source",
+   "name": "片库",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/pianku.source.idjplugin?v=1.2.3",
+   "type": "video",
+   "adult": false,
+   "version": "1.2.3",
+   "description": "片库（4k01.pianku.online）单文件数据源：首页分区、四个主分类、关键词搜索、详情与分集 HLS。自有 m3u8 线路排在最前并作为默认线路；腾讯/优酷/B站/爱奇艺那几条正版页排在末尾，先按 page 交给解析器插件、再留一条 external 交系统浏览器。首页按详情页线路抽查过滤，正版平台专区与纯正版页的条目不再出现在首页（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.dpw.source",
+   "name": "66大片网",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/dpw.source.idjplugin?v=1.1.3",
+   "type": "video",
+   "adult": false,
+   "version": "1.1.3",
+   "description": "66大片网（77dpw.vip）单文件数据源：首页六区、五个频道分页、详情与分集 HLS；播放页片源是 base64+urlencode 密文，极速线路直接播，腾讯/爱奇艺/芒果/B站那几条以 external 交给系统打开；站内搜索要图形验证码，未提供（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.lovebox.source",
+   "name": "18PORNY",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/lovebox.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.4",
+   "description": "18PORNY（lovebox.xm0108.lol / 18porny.cloud）：新版 Nuxt 模板，首页走 /index/home.html，分类树运行时从 /label/cat.html 解析并按数字分类分页，短剧集库、关键词搜索、单集详情与选集；播放页从 Nuxt 数据里取 m3u8 直链，AES-128 密钥与切片都是绝对地址（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.duanju55.source",
+   "name": "五五短剧",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/duanju55.source.idjplugin?v=1.0.3",
+   "type": "shortdrama",
+   "adult": false,
+   "version": "1.0.3",
+   "description": "五五短剧（duanju55.com）单文件数据源：苹果CMS + shoutu39 模板，首页轮播与三个推荐栏、六个剧情分类加四十余个题材标签分页、关键词搜索、详情与直连 HLS；每部只有一个整片片源，播放地址写在播放页的 player_aaaa 里，m3u8 与切片都是明文（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.mfdmgw.source",
+   "name": "免费动漫",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/mfdmgw.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.4",
+   "description": "免费动漫（mfdmgw.com）单文件数据源：苹果CMS + mxpro 模板，首页轮播与五个语言分区、热榜与追剧周表，全站列表走站内 ajax 接口分页（分类页本身不翻页），搜索改用 ajax 建议接口绕开图形验证码；详情含分集，播放页从 player_aaaa 取直连 m3u8，非凡与暴风两路来源同时存在时都会给出；封面取 data-original，站点 src 是同一张占位图（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.zy155.source",
+   "name": "155资源站",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/zy155.source.idjplugin?v=1.0.3",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.3",
+   "description": "155资源站（155zy2.com）单文件数据源：主站已关闭 /api.php 采集入口，改走配套采集接口 155api.com（含等价备用域名），ac=list 一次拿到 24 个栏目表与分页列表、ac=detail 带 vod_play_url 直连 m3u8；19 万条片库全站可翻页，关键词搜索与 h=24 今日更新可用；8 个数字子域互为镜像，取流探不通自动换线（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.iqiyizy.source",
+   "name": "爱奇艺资源站",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/iqiyizy.source.idjplugin?v=1.0.5",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.5",
+   "description": "爱奇艺资源站（iqiyizy.com）采集接口单文件数据源：三个域名挂同一份接口，ac=detail 一次带全量字段与 vod_play_url 直连 m3u8，7 万条片库、3588 页可翻；分类树照接口返回的 class 建父子两级，父栏目（电影/连续剧/综艺/动漫）本身几乎不挂条目，列表按子栏目顺序接续翻页直到走完；首页给今日更新与四个大栏目；只藏体育（含唯一子栏目足球），其余栏目含站点自己的成人栏目照原样给出，故声明 mature；分片是「假 JPEG 头 + MPEG-TS」的伪装流，hls.js 能自己对齐同步字节直接播（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.ikunzy.source",
+   "name": "ikun资源站",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/ikunzy.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.4",
+   "description": "ikun资源站（ikunzy.com）采集接口单文件数据源：ikunzyapi.com 与 www 备用域名同一份接口，ac=detail 一次带全量字段与 vod_play_url 直连 m3u8，6.7 万条片库、3395 页可翻；分类树照接口返回的 class 建父子两级，父栏目（电影/连续剧/综艺/动漫）本身一条不挂，列表按子栏目顺序接续翻页直到走完；接口里有几个空壳栏目（内地明星/港台明星）先探一页，空的不展示；首页给今日更新与五个大栏目；只藏体育（40 连同 11 个子栏目），其余栏目含站点自己的成人栏目照原样给出，故声明 mature；分片是标准 MPEG-TS（明文、video/mp2t），清单与分片分属两个 CDN 域名（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.lz.source",
+   "name": "量子资源网",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/lz.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.4",
+   "description": "量子资源网（lzcaiji.com）采集接口单文件数据源：lzzyapi.com 主接口 + cj.lziapi.com 备用，ac=list 已带封面与备注（一页 13KB），详情走 ac=detail，16.6 万条片库、8327 页可翻；分类树照 class 建父子两级，父栏目自身几乎不挂条目，列表按子栏目顺序接续翻页；首页给今日更新与五个大栏目；每条作品两组地址——lzm3u8 直连清单排第一，liangzi 的 /share/<hash> 分享页在无直连时改走 external 交给浏览器；分片是明文 MPEG-TS（无 EXT-X-KEY），18 个分流域名实测 17 个正常；不提供体育（36 及足球/篮球/网球/斯诺克 37-40），分类树不出现、条目在全站列表与搜索里一并过滤；其余栏目含伦理片照原样给出，故声明 mature（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.zy360.source",
+   "name": "360资源站",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/zy360.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.4",
+   "description": "360资源站（360zy.com）采集接口单文件数据源：首页 6 个分区（今日更新 + 电影/连续剧/综艺/动漫/伦理片/爽文短剧）、47 个栏目两级分类树、关键词搜索、详情与 m3u8 直连播放，7.6 万条片库 3814 页可翻；不提供体育（17 及 NBA/足球/篮球 18、41、42），分类树不出现、分类与首页分区直接 INVALID_ARGUMENT、列表与搜索过滤、详情与取流对上游存量条目也抛 NOT_FOUND；父栏目自身不挂条目，按子栏目顺序接续翻页；主接口 360zy.com 外加 7 个逐个实测过同库镜像（同 id 同片），失败自动换线；列表走 ac=detail 才有封面；分片是明文 MPEG-TS、部分集数用 EXT-X-KEY 的 AES-128，宿主与播放器直取；豆瓣图床封面按域名挂 Referer；主站公布的 360zyzz.com 与主站不是同一套编号，故不入镜像名单；含伦理片栏目，故声明 mature（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.fhapi.source",
+   "name": "番号资源站",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/fhapi.source.idjplugin?v=1.1.3",
+   "type": "video",
+   "adult": true,
+   "version": "1.1.3",
+   "description": "番号资源站（fhapi9.com）单文件数据源：苹果CMS 采集接口直连 /api.php/provide/vod/，24 万条、32 个分类，首页/分类/搜索/详情全部走 JSON，不解析页面；空目录按接口返回的条数自动剔除（不写死分类名），播放地址为 *.fhv2026.com 上的直连 HLS，清单 METHOD=NONE、明文 TS，无需请求头（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.zuida.source",
+   "name": "最大资源",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/zuida.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": true,
+   "version": "1.0.4",
+   "description": "最大资源（zuida.xyz）单文件数据源：苹果CMS 采集接口直连 /api.php/provide/vod/，12.7 万条；首页、大栏分类、搜索、详情全走 JSON，不解析页面。接口的分类表是扁平的、没有父级字段，所以按站点栏目结构分成电影/剧集/综艺/动漫/短剧/伦理六个大栏，分类名仍每次从接口现取，大栏内按子栏目顺序接续翻页（分类页因此只拉 6 个预览而不是五十多个，站点对连续请求很敏感）；搜索走站内 ajax/suggest 取 id 再用 ids 回填，避开会弹验证码的网页搜索；播放是 v*.zuidazym3u8.com 上的直连 HLS、明文 TS 落在 snv*.tscjzy.com、无需请求头；不提供体育（48 及篮球足球斯诺克 49/50/52）；主站被 Cloudflare 限流时切同库镜像 www.zuidazy.co；含伦理栏目，故声明 mature（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.vivy.source",
+   "name": "vivyTV",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/vivy.source.idjplugin?v=1.0.4",
+   "type": "video",
+   "adult": false,
+   "version": "1.0.4",
+   "description": "vivyTV（vivyv.com）单文件数据源：动漫站；数据来自 cycani.org 的 JSON 接口（要带 X-App-Name / X-App-Version / X-Time-Zone 三个头）。首页给最近更新、今日更新、榜单与剧场版并带题材分区；分类分番剧（全部 + 11 个题材标签）、剧场版、新番表（周一到周日）、排行榜（TV番组 / 剧场番组）四栏；搜索、详情全走 JSON，长番分集每页 50 集并用 listEpisodes 续读；播放地址先从 vivyv.com/cyc-token 取 JWT，再调 /api/v2/sections/{id}/play-url 换 *.cycstream.com 的 MP4 直链（约 5 小时有效，按 expiresAt 自动重新解析）；封面走百度图床直链；无需登录，播放不带请求头（HGhub HPP 转换版）"
+  },
+  {
+   "id": "com.hghub.yeguo.source",
+   "name": "野果短剧",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/yeguo.source.idjplugin?v=1.0.4",
+   "type": "shortdrama",
+   "adult": true,
+   "version": "1.0.4",
+   "description": "野果短剧（yeguodj.com）单文件数据源：Nuxt 站，数据走 /api.php 的 POST JSON 接口；响应是 AES-128-CBC 加密的 JSON，插件用宿主原生 crypto 解密并校验 md5(sha256()) 签名；封面同样 AES 密文，交给宿主原生 transform 解密；首页给推荐轮播与 7 个推荐模块；分类包括探索（主题 / 设定 / 背景 / 时间 / 推荐 五个多维筛选）、排行榜（周榜 / 月榜）与原创；搜索、详情（全部分集与锁定状态）齐全；播放为 HLS，分片 AES-128，播放地址需 /api/playlet/play 换 auth_key（约 30 分钟有效）；主域名 yeguodj.com，备用 ygdj39.com；含成人内容，声明 mature（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  },
+  {
+   "id": "com.hghub.youzi.source",
+   "name": "柚子短剧",
+   "manifest": "https://cdn.jsdelivr.net/gh/Addkong/hghub-iduanju@main/plugins/youzi.source.idjplugin?v=1.0.5",
+   "type": "shortdrama",
+   "adult": true,
+   "version": "1.0.5",
+   "description": "柚子短剧（youzidj.com）单文件数据源：首页五个分区、短剧/AI成人/AI魔改/AI换脸分类分页、搜索、详情；多季作品按标题第N季拆成独立条目并直取对应季页面，无季号的总览也自动聚合并支持整季 42 集；播放为 fMP4 HLS，需先 POST /api/account/bootstrap 建访客账户，再 POST /api/playback/{video}?mode=native 取 900 秒播放凭证；媒体经 youzidj.com 代理后 307 到 hls-pilot.youzidj.com；含成人内容，声明 mature（HGhub HPP 转换版；成人内容需在片源管理打开）"
+  }
+ ]
+}
