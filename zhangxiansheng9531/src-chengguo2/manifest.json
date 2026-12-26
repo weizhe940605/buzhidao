@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "com.idj.chengguo2",
+  "name": "橙果短剧",
+  "version": "1.0.0",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "橙果短剧（love-with-regret.duibai.xin 公开站，与 chengguodj.com 的橙果是不同站）：全部/橙果原创/AI短剧/真人短剧/AI魔改/AI漫剧、搜索、选集 HLS，列表实时拉取天天更新。超前点播集需站点会员，不破解。播放内核保持自动；详情线路名带 v1.0.0 才是新版。",
+  "type": "video",
+  "adult": false,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "*.duibai.xin",
+      "*.utukdp.cn",
+      "*.wobiuy.cn",
+      "hls.wobiuy.cn",
+      "love-with-regret.duibai.xin",
+      "pic.utukdp.cn"
+    ],
+    "media": [
+      "*.duibai.xin",
+      "*.utukdp.cn",
+      "*.wobiuy.cn",
+      "hls.wobiuy.cn",
+      "love-with-regret.duibai.xin",
+      "pic.utukdp.cn"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-r7VTorWkP7b+ghapIJv3DR5u3FiQTnZua9w5mbaVDJg="
+    }
+  }
+}
