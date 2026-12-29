@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "com.idj.hsckfree",
+  "name": "黄色仓库免翻墙",
+  "version": "1.0.2",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "黄色仓库免翻墙（m0m4m1.mnmnmnmnmnmn.com 公开站，成人源，临时域名可能随时失效）：10 个频道分类、搜索、单集 HLS，列表实时拉取天天更新。只播公开内容，不登录不破解。播放内核保持自动；详情线路名带 v1.0.2 才是新版。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "m0m4m1.mnmnmnmnmnmn.com",
+      "*.mnmnmnmnmnmn.com",
+      "*.cctv05.com",
+      "*.97img.com",
+      "corsproxy.link",
+      "api.corsproxy.link",
+      "*.cdn2020.com"
+    ],
+    "media": [
+      "m0m4m1.mnmnmnmnmnmn.com",
+      "*.mnmnmnmnmnmn.com",
+      "*.cctv05.com",
+      "*.97img.com",
+      "*.cdn2020.com"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-sQDzs2TnAsTLcHsRBTDWABxUaovwdFpUEgmIyGYb6ck="
+    }
+  }
+}
