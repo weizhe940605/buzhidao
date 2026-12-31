@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "id": "com.idj.fourinone2",
+  "name": "国外四合一手动版",
+  "version": "1.0.0",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "国外四合一手动版（Pornhub/YouPorn/XVideos/XNXX，成人源，可能需代理）：分类里手动切换源站（每站热门/最新/亚洲等）、四站搜索、HLS/MP4 多画质，列表实时拉取天天更新。只播公开内容。详情线路名带 v1.0.0 才是新版；播放内核保持自动。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "*.pornhub.com",
+      "*.phncdn.com",
+      "www.youporn.com",
+      "*.youporn.com",
+      "*.ypncdn.com",
+      "www.xvideos.com",
+      "*.xvideos.com",
+      "*.xvideos-cdn.com",
+      "www.xnxx.com",
+      "*.xnxx.com",
+      "*.xnxx-cdn.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
+    ],
+    "media": [
+      "*.pornhub.com",
+      "*.phncdn.com",
+      "www.youporn.com",
+      "*.youporn.com",
+      "*.ypncdn.com",
+      "www.xvideos.com",
+      "*.xvideos.com",
+      "*.xvideos-cdn.com",
+      "www.xnxx.com",
+      "*.xnxx.com",
+      "*.xnxx-cdn.com"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-uMYfEmvJlWIbsgI3ClsZypTQImdieQIdaKqKO8Yq0bQ="
+    }
+  }
+}
