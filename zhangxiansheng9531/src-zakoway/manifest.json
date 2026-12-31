@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "com.idj.zakoway",
+  "name": "扎口动漫",
+  "version": "1.0.1",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "扎口动漫（Bangumi 公开目录 + girigiri 公开线路）：最新更新/日番/本周新番/Bangumi排行榜、搜索、多线路选集 HLS，列表实时拉取天天更新。R-18 条目已过滤；girigiri 站内搜索需验证未绕。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "type": "video",
+  "adult": false,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "*.girigirilove.com",
+      "*.anibt.net",
+      "corsproxy.link",
+      "api.corsproxy.link"
+    ],
+    "media": [
+      "*.girigirilove.com",
+      "*.anibt.net"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-Txp977n8jEy4twgHW3uLods5A7CHhYoXsjGAMp8170E="
+    }
+  }
+}

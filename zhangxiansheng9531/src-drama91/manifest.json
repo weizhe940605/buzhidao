@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "id": "com.idj.drama91",
+  "name": "91短劇",
+  "version": "1.0.0",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "91成人短剧（91crdjai.com 公开站，成人源）：AI短剧/成人漫剧/真人剧/成人视频/排行榜、搜索、多集 HLS（经站内 playback 接口现取）。列表实时拉取天天更新，站方单页样本无分页。详情线路名带 v1.0.0 才是新版；播放内核保持自动。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "91crdjai.com",
+      "*.91crdjai.com",
+      "pic.efzstic.cn",
+      "*.efzstic.cn",
+      "*.bustvg.cn",
+      "corsproxy.link",
+      "api.corsproxy.link"
+    ],
+    "media": [
+      "91crdjai.com",
+      "*.91crdjai.com",
+      "pic.efzstic.cn",
+      "*.efzstic.cn",
+      "*.bustvg.cn"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-b72c1ljfsW8jg0L+MFUz4vuxcSsufhHZGmRulzUR2zw="
+    }
+  }
+}

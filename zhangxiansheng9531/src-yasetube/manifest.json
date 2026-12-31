@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "com.idj.yasetube",
+  "name": "亚色影库",
+  "version": "1.0.0",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "亚色影库（www.yasetube.com 公开站）：最新/偷拍自拍/女厕偷拍/品牌传媒/MILF人妻无码/FC2 PPV/Mesubuta系列、关键词搜索、单集 MP4 直链，列表实时拉取天天更新。详情线路名带 v1.0.0 才是新版；播放内核保持自动。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "yasetube.com",
+      "*.yasetube.com",
+      "jhyfcdcjugdell.cfd",
+      "*.jhyfcdcjugdell.cfd",
+      "corsproxy.link",
+      "api.corsproxy.link"
+    ],
+    "media": [
+      "yasetube.com",
+      "*.yasetube.com",
+      "jhyfcdcjugdell.cfd",
+      "*.jhyfcdcjugdell.cfd"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-z8xyIxX0TpovuB5NnVxSxXCXDMbq+GaeXF/asFQmwWg="
+    }
+  }
+}
