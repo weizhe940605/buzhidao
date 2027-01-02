@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "id": "com.idj.adultdeepfakes",
+  "name": "AdultDeepFakes",
+  "version": "1.0.0",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "AdultDeepFakes（adultdeepfakes.com 公开站）：最新/最多观看/最高评分/Asian/Japanese/Korean、站内搜索、MP4 播放。列表实时拉取天天更新；播放直链按站点播放器公开算法还原后现取 CDN 地址。全站公开免费无需登录。详情线路名带 v1.0.0 才是新版；播放内核保持自动。",
+  "type": "video",
+  "adult": true,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "adultdeepfakes.com",
+      "*.adultdeepfakes.com",
+      "corsproxy.link",
+      "api.corsproxy.link"
+    ],
+    "media": [
+      "adultdeepfakes.com",
+      "*.adultdeepfakes.com"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-34dtT1gfzZqUaO5EUxhBL7evzU4PE3E458QCkgbAOfY="
+    }
+  }
+}

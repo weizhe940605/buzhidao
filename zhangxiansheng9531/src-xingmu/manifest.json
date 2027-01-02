@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "id": "com.idj.xingmu",
+  "name": "星幕短片馆 · 深空漫游",
+  "version": "1.0.1",
+  "author": {
+    "name": "Muse"
+  },
+  "description": "星幕短片馆 · 深空漫游（ESO 欧洲南方天文台公开视频档案 www.eso.org）：最新发布及星系/星云/恒星/黑洞与类星体/系外行星/太阳系等 24 个分类，列表实时拉取天天更新，支持英文关键词与影片编号检索，默认 1080p、有 4K 的另设 4K 线路，标题为 ESO 英文原题，原片及封面来自 ESO 公开档案逐片署名。v1.0.1 代理优先直连兜底、老片下载链接修复。只播公开内容。播放内核保持自动；详情线路名带 v1.0.1 才是新版。",
+  "type": "video",
+  "adult": false,
+  "language": [
+    "zh"
+  ],
+  "minAppVersion": "1.5",
+  "entry": "main.js",
+  "capabilities": [
+    "home",
+    "category",
+    "search",
+    "detail",
+    "play"
+  ],
+  "permissions": {
+    "http": [
+      "eso.org",
+      "www.eso.org",
+      "cdn.eso.org",
+      "*.eso.org",
+      "corsproxy.link",
+      "api.corsproxy.link"
+    ],
+    "media": [
+      "eso.org",
+      "www.eso.org",
+      "cdn.eso.org",
+      "*.eso.org"
+    ],
+    "cloudflare": false,
+    "storage": true,
+    "login": false
+  },
+  "integrity": {
+    "files": {
+      "main.js": "sha256-AKOHnzBLGX08oqdqDIztAuTefkZWMEpJua87B7aaOVM="
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+ "schema": 1,
+ "id": "com.idj.jxx",
+ "name": "JXX 视频源",
+ "version": "1.0.1",
+ "author": {
+  "name": "Muse"
+ },
+ "description": "JXX（jxx.cc 发布页线路，成人源）：网爆黑料/国产传媒/偷拍自拍/绿帽偷情/日韩无码/中文字幕/日韩杂类/欧美无码/黑白专区/少女动漫/其他综艺、关键词搜索、单集 HLS 播放。站点页面只在非标准端口 :8888，列表/详情/搜索经三 https 中继兜底实时拉取天天更新（缓存≤10分钟，单请求≤10秒），线路失效自动从发布页直连发现新线路；播放为 res.wtycms.com https HLS，播放时现取签名地址。只播公开内容，不绕登录/人机验证。详情线路名带 v1.0.1 才是新版；播放内核保持自动。",
+ "type": "video",
+ "adult": true,
+ "language": [
+  "zh"
+ ],
+ "minAppVersion": "1.5",
+ "entry": "main.js",
+ "capabilities": [
+  "home",
+  "category",
+  "search",
+  "detail",
+  "play"
+ ],
+ "permissions": {
+  "http": [
+   "corsproxy.link",
+   "api.corsproxy.link",
+   "*.j8151xxx.cc",
+   "1.j8151xxx.cc",
+   "*.j8150xxx.cc",
+   "1.j8150xxx.cc",
+   "*.j8149xxx.cc",
+   "1.j8149xxx.cc",
+   "api.allorigins.win",
+   "res.wtycms.com",
+   "*.wtycms.com",
+   "1.j8051xxx.cc",
+   "*.j8051xxx.cc",
+   "1.j8052xxx.cc",
+   "*.j8052xxx.cc",
+   "1.j8053xxx.cc",
+   "*.j8053xxx.cc"
+  ],
+  "media": [
+   "corsproxy.link",
+   "api.corsproxy.link",
+   "*.j8151xxx.cc",
+   "1.j8151xxx.cc",
+   "*.j8150xxx.cc",
+   "1.j8150xxx.cc",
+   "*.j8149xxx.cc",
+   "1.j8149xxx.cc",
+   "api.allorigins.win",
+   "res.wtycms.com",
+   "*.wtycms.com",
+   "1.j8051xxx.cc",
+   "*.j8051xxx.cc",
+   "1.j8052xxx.cc",
+   "*.j8052xxx.cc",
+   "1.j8053xxx.cc",
+   "*.j8053xxx.cc"
+  ]
+ },
+ "integrity": {
+  "files": {
+   "main.js": "sha256-3W/OKubsXaUAPFtCMBSF/mRBpiKe76hCQKmRZCPFS/U="
+  }
+ }
+}
