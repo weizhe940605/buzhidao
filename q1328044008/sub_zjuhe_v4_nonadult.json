@@ -1,0 +1,2030 @@
+{
+  "name": "插件订阅源 · 非 18+",
+  "_count": 100,
+  "plugins": [
+    {
+      "id": "com.eric.idj.4kvm",
+      "manifest": "v4/com.eric.idj.4kvm/com.eric.idj.4kvm.idjplugin",
+      "name": "4KVM",
+      "version": "1.0.19",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 4KVM 影视站：剧名去除多余的“第1集”后缀，支持榜单（热播/评分/新片），轮播取最新上映，详情显示上映日期",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "play",
+        "filterPanel",
+        "detail",
+        "category",
+        "home",
+        "search"
+      ]
+    },
+    {
+      "id": "com.idj.bundled.duanju84",
+      "manifest": "v4/com.idj.bundled.duanju84/com.idj.bundled.duanju84.idjplugin",
+      "name": "短剧巴士",
+      "version": "1.0.18",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 短剧巴士：最新/推荐/男频/女频；详情 /duanju/{id}.html；播放页 player_aaaa 取 m3u8（流 CDN 只认中国 IP，须挂回国梯子）",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.bundled.duodu",
+      "manifest": "v4/com.idj.bundled.duodu/com.idj.bundled.duodu.idjplugin",
+      "name": "多读短剧",
+      "version": "1.0.17",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 多读短剧（duodutek 接口）：甜宠/逆袭/热血/现代/古代五个分类，列表与分集走接口，播放取直链 m3u8；站内没有搜索",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.bundled.hanxiaoquan",
+      "manifest": "v4/com.idj.bundled.hanxiaoquan/com.idj.bundled.hanxiaoquan.idjplugin",
+      "name": "韩小圈",
+      "version": "1.0.18",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 韩小圈：韩剧/韩国电影/韩国综艺/韩国动漫，走 www.jennyhow.com 纯 HTML 抓取，分类、搜索、详情分集、播放",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.bundled.hema",
+      "manifest": "v4/com.idj.bundled.hema/com.idj.bundled.hema.idjplugin",
+      "name": "河马剧场",
+      "version": "1.0.5",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 河马剧场：点众免费短剧，分类浏览、关键词搜索、详情选集；官网仅开放前5集试看，720p直链播放",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "detail",
+        "play",
+        "search",
+        "home",
+        "category"
+      ]
+    },
+    {
+      "id": "com.idj.bundled.hongguo",
+      "manifest": "v4/com.idj.bundled.hongguo/com.idj.bundled.hongguo.idjplugin",
+      "name": "多多红果",
+      "version": "1.1.33",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 多多红果 · 榜单 / 真人剧 / 漫剧 / AI剧 / 搜索 / 多画质播放（含 CENC 解密密钥解析）",
+      "type": "shortdrama",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "danmaku",
+        "filterPanel",
+        "peopleRank",
+        "person",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountLogout",
+        "accountHistory",
+        "accountReportProgress",
+        "accountFavorites",
+        "accountSetFavorite"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.bundled.hudie",
+      "manifest": "v4/com.idj.bundled.hudie/com.idj.bundled.hudie.idjplugin",
+      "name": "南瓜影视",
+      "version": "1.0.17",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 南瓜影视（nangua1.tv）：电影/电视剧/综艺/动漫/短剧/纪录片/体育/华人/音乐/游戏",
+      "type": "video",
+      "adult": false,
+      "capabilities": [
+        "home",
+        "category",
+        "detail",
+        "play",
+        "search"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.bundled.weiguan",
+      "manifest": "v4/com.idj.bundled.weiguan/com.idj.bundled.weiguan.idjplugin",
+      "name": "围观短剧",
+      "version": "1.0.4",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 围观短剧（小米旗下）：无广告免费短剧，全部/男频/女频 + 32 个题材分类，搜索、详情分集，播放 MP4 直链三档清晰度",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "category",
+        "detail",
+        "search",
+        "play",
+        "home"
+      ]
+    },
+    {
+      "id": "com.idj.bundled.xiaotang",
+      "manifest": "v4/com.idj.bundled.xiaotang/com.idj.bundled.xiaotang.idjplugin",
+      "name": "云播短剧",
+      "version": "1.0.7",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 原插件已失效，改用可用插件 云播短剧 改装。云播短剧：云播（yunbo123.com）短剧专区，短剧列表、关键词搜索、选集与直链播放。v1.0.3 修播放 403：主线清单验流不通时自动切如意/天堂备用线路多线返回",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "play",
+        "home",
+        "category",
+        "detail"
+      ]
+    },
+    {
+      "id": "com.idj.ext.6789ysw",
+      "manifest": "v4/com.idj.ext.6789ysw/com.idj.ext.6789ysw.idjplugin",
+      "name": "6789影视",
+      "version": "1.0.5",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 6789影视（www.6789ysw.com）。分类与原 py 1:1 写死 5 个：电视剧(2)、电影(1)、综艺(3)、动漫(4)、短剧(5)。HTML 正则解析列表/详情/搜索，详情按 h3 线路名分组（过滤网盘与合集项，照搬原 py），播放页 player_aaaa 等多路现取 m3u8 直链、主列表预解析到子列表。由内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.anet88",
+      "manifest": "v4/com.idj.ext.anet88/com.idj.ext.anet88.idjplugin",
+      "name": "咕咚影院",
+      "version": "1.0.5",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 咕咚影院（anet88.com）。6 个分类（与原 py 完全一致：电影/电视剧/综艺/动漫/短剧/预告），HTML 列表/详情/搜索解析，播放页提取 m3u8/mp4 直链播放。由内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.baofengzy",
+      "manifest": "v4/com.idj.ext.baofengzy/com.idj.ext.baofengzy.idjplugin",
+      "name": "暴风影视资源",
+      "version": "1.0.7",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 暴风影视资源（bfzyapi.com）。macCMS API 直连，按站点真实接口重写。【需要可访问该站的网络环境】",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.dengtayouqi",
+      "manifest": "v4/com.idj.ext.dengtayouqi/com.idj.ext.dengtayouqi.idjplugin",
+      "name": "dengtayouqi",
+      "version": "1.0.8",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 dengtayouqi（www.dengtayouqi.com）。由魔蚁内置 py 蜘蛛改写。【已按站点真实页面结构重写解析】",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.duanjuhe",
+      "manifest": "v4/com.idj.ext.duanjuhe/com.idj.ext.duanjuhe.idjplugin",
+      "name": "短剧合集",
+      "version": "1.0.17",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "play",
+        "category",
+        "detail",
+        "home"
+      ]
+    },
+    {
+      "id": "com.idj.ext.dyttzy",
+      "manifest": "v4/com.idj.ext.dyttzy/com.idj.ext.dyttzy.idjplugin",
+      "name": "电影天堂资源",
+      "version": "1.0.7",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 电影天堂资源。MacCMS 资源接口直连，按站点真实API重写。【该站需可访问外网/代理环境】",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.feifanzy",
+      "manifest": "v4/com.idj.ext.feifanzy/com.idj.ext.feifanzy.idjplugin",
+      "name": "非凡资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 feifanzy（api.ffzyapi.com）；分类：电影片/连续剧/综艺片/动漫片/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.feikuai",
+      "manifest": "v4/com.idj.ext.feikuai/com.idj.ext.feikuai.idjplugin",
+      "name": "飞快TV",
+      "version": "1.0.5",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 飞快TV（feikuai.in）。分类与原 py 1:1：写死电影/剧集/综艺/动漫 4 个分类，HTML 正则解析列表/详情/搜索，播放页按原 py 多路顺序现取 m3u8/mp4 直链。由内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.ffv1",
+      "manifest": "v4/com.idj.ext.ffv1/com.idj.ext.ffv1.idjplugin",
+      "name": "星空影院",
+      "version": "1.0.5",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 星空影院（www.ffv1.com）。分类与原 py 1:1：电视剧、电影、综艺、动漫。HTML 正则解析列表/详情/搜索，播放页现取 m3u8/mp4 直链。由内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.guangsuzy",
+      "manifest": "v4/com.idj.ext.guangsuzy/com.idj.ext.guangsuzy.idjplugin",
+      "name": "光速资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 guangsuzy（api.guangsuapi.com）；分类：电影/电视剧/综艺/动漫/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.haohuazy",
+      "manifest": "v4/com.idj.ext.haohuazy/com.idj.ext.haohuazy.idjplugin",
+      "name": "豪华资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 haohuazy（hhzyapi.com）。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.jisuzy",
+      "manifest": "v4/com.idj.ext.jisuzy/com.idj.ext.jisuzy.idjplugin",
+      "name": "极速资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 jisuzy（jszyapi.com）。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.kuaichezy",
+      "manifest": "v4/com.idj.ext.kuaichezy/com.idj.ext.kuaichezy.idjplugin",
+      "name": "快车资源网",
+      "version": "1.0.7",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 快车资源网。MacCMS 资源接口直连，按站点真实API重写。【该站需可访问外网/代理环境】",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.xixizb",
+      "manifest": "v4/com.idj.ext.xixizb/com.idj.ext.xixizb.idjplugin",
+      "name": "西西直播",
+      "version": "1.0.9",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 西西直播（xixizb.com）：体育赛事直播 / 录像聚合。正在直播、今日赛程、即将开赛、录像回放，NBA、CBA、英超、西甲、意甲、德甲、法甲、欧冠等主要联赛；球队 / 联赛搜索。取流走站方 API 直链（/play/lines），绕开网页嵌套播放器。 1.0.0：首版，Zaka 原版改写为 iDuanJu 格式",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.mangguozy",
+      "manifest": "v4/com.idj.ext.mangguozy/com.idj.ext.mangguozy.idjplugin",
+      "name": "芒果资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 mangguozy（caiji.mgzyapi.com）；分类：电影片/连续剧/综艺片/动漫片/短剧/动作片。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.niuniuzy",
+      "manifest": "v4/com.idj.ext.niuniuzy/com.idj.ext.niuniuzy.idjplugin",
+      "name": "牛牛资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 niuniuzy（api.niuniuzy.me）；分类：电影/电视剧/综艺/动漫/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.okzy",
+      "manifest": "v4/com.idj.ext.okzy/com.idj.ext.okzy.idjplugin",
+      "name": "ok资源站",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 okzy（api.okzyw.net）；分类：电影/电视剧/综艺/动漫/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.qikantoukan",
+      "manifest": "v4/com.idj.ext.qikantoukan/com.idj.ext.qikantoukan.idjplugin",
+      "name": "qikantoukan",
+      "version": "1.0.7",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 qikantoukan（www.qikantoukan.com）。由魔蚁内置 py 蜘蛛改写。【已按站点真实页面结构重写解析】",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.subozy",
+      "manifest": "v4/com.idj.ext.subozy/com.idj.ext.subozy.idjplugin",
+      "name": "速播资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 subozy（subocj.com）；分类：电影/电视剧/动漫/综艺/纪录片/动作片。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.suonizy",
+      "manifest": "v4/com.idj.ext.suonizy/com.idj.ext.suonizy.idjplugin",
+      "name": "索尼资源",
+      "version": "1.0.7",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 索尼资源。MacCMS 资源接口直连，按站点真实API重写。【该站需可访问外网/代理环境】",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.tianyazy",
+      "manifest": "v4/com.idj.ext.tianyazy/com.idj.ext.tianyazy.idjplugin",
+      "name": "天涯资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 tianyazy（tyyszyapi.com）。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.wujinzy",
+      "manifest": "v4/com.idj.ext.wujinzy/com.idj.ext.wujinzy.idjplugin",
+      "name": "无尽资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 wujinzy（api.wujinapi.me）。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.xiguazy",
+      "manifest": "v4/com.idj.ext.xiguazy/com.idj.ext.xiguazy.idjplugin",
+      "name": "西瓜资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 xiguazy（caiji.xgzyapi.com）。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.xingya",
+      "manifest": "v4/com.idj.ext.xingya/com.idj.ext.xingya.idjplugin",
+      "name": "星芽",
+      "version": "1.0.4",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 星芽短剧：剧场列表分页、关键词搜索、详情选集，播放为带签名 MP4 直链（游客登录自动换 token）",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "play",
+        "category",
+        "home",
+        "search",
+        "detail"
+      ]
+    },
+    {
+      "id": "com.idj.ext.yayazy",
+      "manifest": "v4/com.idj.ext.yayazy/com.idj.ext.yayazy.idjplugin",
+      "name": "鸭鸭资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 yayazy（cj.yayazy.net）；分类：电影/电视剧/综艺/动漫/动作片/喜剧片。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.zjld",
+      "manifest": "v4/com.idj.ext.zjld/com.idj.ext.zjld.idjplugin",
+      "name": "zjld",
+      "version": "1.0.7",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 zjld（zjldpest.com）。由魔蚁内置 py 蜘蛛改写。【已按站点真实页面结构重写解析】",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.zmw",
+      "manifest": "v4/com.idj.ext.zmw/com.idj.ext.zmw.idjplugin",
+      "name": "zmw",
+      "version": "1.0.7",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 zmw（zmwgy.net）。由魔蚁内置 py 蜘蛛改写。【已按站点真实页面结构重写解析】",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.ext.zuidazy",
+      "manifest": "v4/com.idj.ext.zuidazy/com.idj.ext.zuidazy.idjplugin",
+      "name": "最大资源",
+      "version": "1.0.6",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 魔蚁内置站点 zuidazy（api.zuidapi.com）。由魔蚁内置 py 蜘蛛改写",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.iduanju.comic.baozimh",
+      "manifest": "v4/com.iduanju.comic.baozimh/com.iduanju.comic.baozimh.idjplugin",
+      "name": "包子漫画",
+      "version": "1.0.3",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 国漫 / 日漫 / 韩漫中文漫画源（多镜像自动回退）",
+      "type": "comic",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.iduanju.comic.mangadex",
+      "manifest": "v4/com.iduanju.comic.mangadex/com.iduanju.comic.mangadex.idjplugin",
+      "name": "MangaDex",
+      "version": "1.0.3",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 MangaDex 官方公开 API · 仅全年龄/轻度分级 · 中文与英文章节",
+      "type": "comic",
+      "adult": false,
+      "language": [
+        "zh",
+        "en"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.iduanju.music.catalog",
+      "manifest": "v4/com.iduanju.music.catalog/com.iduanju.music.catalog.idjplugin",
+      "name": "全平台音乐目录（洛雪伴侣）",
+      "version": "1.0.17",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 免登录聚合网易云/QQ/酷狗/汽水四平台搜歌、热榜、推荐歌单与歌词，专为搭配洛雪自定义音源（.js）播放无损直链而设计",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "lyrics",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.iduanju.music.kugou",
+      "manifest": "v4/com.iduanju.music.kugou/com.iduanju.music.kugou.idjplugin",
+      "name": "酷狗音乐",
+      "version": "1.0.17",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 酷狗音乐外部插件：搜歌、官方榜单、精准歌词、网页登录与音频解析",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "lyrics",
+        "accountProfile",
+        "accountPlaylists",
+        "accountLogout",
+        "authQrStart",
+        "authQrPoll",
+        "playlistDetail"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.iduanju.music.netease",
+      "manifest": "v4/com.iduanju.music.netease/com.iduanju.music.netease.idjplugin",
+      "name": "网易云音乐",
+      "version": "1.0.17",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 网易云音乐外部插件：搜歌、官方榜单、推荐歌单、日推与私人 FM、歌手/专辑、歌词翻译、扫码/网页登录与云歌单同步",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "daily",
+        "fm",
+        "lyrics",
+        "artist",
+        "album",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountPlaylists",
+        "accountLogout"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.iduanju.music.qishui",
+      "manifest": "v4/com.iduanju.music.qishui/com.iduanju.music.qishui.idjplugin",
+      "name": "汽水音乐",
+      "version": "1.0.26",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 汽水音乐外部插件：官方热榜与歌单、扫码登录、云歌单同步(1.0.24 账号/歌单改走 beta-luna.douyin.com 原生多路径兜底，与已验证成功的 playlist/detail 同域同机制)、歌词与高清音频直连解析",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "lyrics",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountPlaylists",
+        "accountLogout",
+        "authPhoneSend",
+        "authPhoneLogin"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.iduanju.music.qq",
+      "manifest": "v4/com.iduanju.music.qq/com.iduanju.music.qq.idjplugin",
+      "name": "QQ 音乐",
+      "version": "1.0.18",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 QQ 音乐外部插件：搜歌、官方榜单、推荐歌单、歌词翻译、网页登录与音频解析",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "play",
+        "search",
+        "charts",
+        "playlists",
+        "playlistDetail",
+        "lyrics",
+        "accountProfile",
+        "accountPlaylists",
+        "accountLogout"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.iduanju.novel.fanqie",
+      "manifest": "v4/com.iduanju.novel.fanqie/com.iduanju.novel.fanqie.idjplugin",
+      "name": "番茄小说",
+      "version": "1.0.17",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 番茄小说官网（fanqienovel.com）只读源：书城推荐、排行榜、详情、目录与正文；正文的字体混淆在插件内解码",
+      "type": "novel",
+      "adult": false,
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "suggestions",
+        "detail",
+        "chapters",
+        "content"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.jifengvpn.hongguo",
+      "manifest": "v4/com.jifengvpn.hongguo/com.jifengvpn.hongguo.idjplugin",
+      "name": "红果短剧",
+      "version": "1.1.33",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 红果短剧 · 榜单 / 真人剧 / 漫剧 / AI剧 / 搜索 / 多画质播放（含 CENC 解密密钥解析）",
+      "type": "shortdrama",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "danmaku",
+        "filterPanel",
+        "peopleRank",
+        "person",
+        "authQrStart",
+        "authQrPoll",
+        "accountProfile",
+        "accountLogout",
+        "accountHistory",
+        "accountReportProgress",
+        "accountFavorites",
+        "accountSetFavorite"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.pojiaai.duanjutv",
+      "manifest": "v4/com.pojiaai.duanjutv/com.pojiaai.duanjutv.idjplugin",
+      "name": "短剧TV",
+      "version": "1.0.3",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 短剧聚合站：分类/搜索/详情/播放",
+      "type": "shortdrama",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.zaka.qqmanju",
+      "manifest": "v4/com.zaka.qqmanju/com.zaka.qqmanju.idjplugin",
+      "name": "火龙漫剧",
+      "version": "1.0.20",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 火龙漫剧（com.tencent.kairos）：短剧频道瀑布流、多关键词聚合剧库、题材分类、全站搜索、整剧分集、腾讯视频 HLS 直出播放",
+      "type": "shortdrama",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "danmaku"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.zjuhe.video.dbku",
+      "manifest": "v4/com.zjuhe.video.dbku/com.zjuhe.video.dbku.idjplugin",
+      "name": "独播库",
+      "version": "1.0.3",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 dbku.tv：电影 / 连续剧 / 综艺 / 动漫 / 陆剧 / 日韩剧 / 短剧，播放直取 m3u8",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.zjuhe.video.jisu",
+      "manifest": "v4/com.zjuhe.video.jisu/com.zjuhe.video.jisu.idjplugin",
+      "name": "极速追剧",
+      "version": "1.0.3",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 jisuzhuiju.com：电视剧 / 电影 / 动漫 / 综艺，1080P 秒播，无广告，播放走服务端解析直出 m3u8",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.zjuhe.video.jtgflix",
+      "manifest": "v4/com.zjuhe.video.jtgflix/com.zjuhe.video.jtgflix.idjplugin",
+      "name": "JtgFlix",
+      "version": "1.0.4",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 JtgFlix：TMDB 热门电影 / 剧集 / 高分榜与分类，关键词搜索，详情分季选集，Cinezo 线路 HLS 播放",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh",
+        "en"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.zjuhe.video.xianyu",
+      "manifest": "v4/com.zjuhe.video.xianyu/com.zjuhe.video.xianyu.idjplugin",
+      "name": "咸鱼影视",
+      "version": "1.0.3",
+      "description": "【本插件由 Z聚合 提供，频道号@yudu20】 jxw888.cn：电影 / 连续剧 / 综艺 / 动漫 / 短剧，保留原版弹幕，播放直取 m3u8",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play"
+      ],
+      "_patched": true
+    },
+    {
+      "id": "com.idj.hope.69shuba",
+      "manifest": "v4/com.idj.hope.69shuba/com.idj.hope.69shuba.idjplugin",
+      "name": "69書吧",
+      "version": "1.0.424",
+      "description": "",
+      "type": "novel",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content",
+        "suggestions",
+        "filterPanel",
+        "accountProfile",
+        "accountLogout"
+      ]
+    },
+    {
+      "id": "com.idj.hope.czzy",
+      "manifest": "v4/com.idj.hope.czzy/com.idj.hope.czzy.idjplugin",
+      "name": "廠長資源",
+      "version": "1.0.416",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "suggestions",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.emby",
+      "manifest": "v4/com.idj.hope.emby/com.idj.hope.emby.idjplugin",
+      "name": "Emby/Jellyfin",
+      "version": "1.0.289",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "suggestions",
+        "filterPanel",
+        "accountProfile",
+        "accountLogout"
+      ]
+    },
+    {
+      "id": "com.idj.hope.fourkvm",
+      "manifest": "v4/com.idj.hope.fourkvm/com.idj.hope.fourkvm.idjplugin",
+      "name": "4k影视",
+      "version": "1.1.6",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "suggestions",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.girigirilove",
+      "manifest": "v4/com.idj.hope.girigirilove/com.idj.hope.girigirilove.idjplugin",
+      "name": "GiriGiri愛動漫",
+      "version": "1.0.413",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "suggestions",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.guipian",
+      "manifest": "v4/com.idj.hope.guipian/com.idj.hope.guipian.idjplugin",
+      "name": "鬼片",
+      "version": "1.0.270",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.ikanbot",
+      "manifest": "v4/com.idj.hope.ikanbot/com.idj.hope.ikanbot.idjplugin",
+      "name": "爱看机器人",
+      "version": "1.0.249",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "suggestions",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.kkys",
+      "manifest": "v4/com.idj.hope.kkys/com.idj.hope.kkys.idjplugin",
+      "name": "KKYS",
+      "version": "1.0.284",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.libvio",
+      "manifest": "v4/com.idj.hope.libvio/com.idj.hope.libvio.idjplugin",
+      "name": "LIBVIO",
+      "version": "1.0.299",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "suggestions",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.mangabz",
+      "manifest": "v4/com.idj.hope.mangabz/com.idj.hope.mangabz.idjplugin",
+      "name": "MangaBz",
+      "version": "1.0.433",
+      "description": "",
+      "type": "comic",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages",
+        "suggestions",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.manhuagui",
+      "manifest": "v4/com.idj.hope.manhuagui/com.idj.hope.manhuagui.idjplugin",
+      "name": "漫畫櫃",
+      "version": "1.0.163",
+      "description": "",
+      "type": "comic",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.manhuaren",
+      "manifest": "v4/com.idj.hope.manhuaren/com.idj.hope.manhuaren.idjplugin",
+      "name": "漫畫人",
+      "version": "1.0.441",
+      "description": "",
+      "type": "comic",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages",
+        "suggestions",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.mutefun",
+      "manifest": "v4/com.idj.hope.mutefun/com.idj.hope.mutefun.idjplugin",
+      "name": "MuteFun動漫",
+      "version": "1.0.426",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "suggestions",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.mycomic",
+      "manifest": "v4/com.idj.hope.mycomic/com.idj.hope.mycomic.idjplugin",
+      "name": "MyComic",
+      "version": "1.0.292",
+      "description": "",
+      "type": "comic",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.nunuyy",
+      "manifest": "v4/com.idj.hope.nunuyy/com.idj.hope.nunuyy.idjplugin",
+      "name": "努努影院",
+      "version": "1.0.427",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "suggestions",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.plex",
+      "manifest": "v4/com.idj.hope.plex/com.idj.hope.plex.idjplugin",
+      "name": "Plex",
+      "version": "1.0.288",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "suggestions",
+        "filterPanel",
+        "accountProfile",
+        "accountLogout"
+      ]
+    },
+    {
+      "id": "com.idj.hope.ptwxz",
+      "manifest": "v4/com.idj.hope.ptwxz/com.idj.hope.ptwxz.idjplugin",
+      "name": "飄天文學",
+      "version": "1.0.423",
+      "description": "",
+      "type": "novel",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content",
+        "suggestions",
+        "filterPanel",
+        "accountProfile",
+        "accountLogout"
+      ]
+    },
+    {
+      "id": "com.idj.hope.sorani",
+      "manifest": "v4/com.idj.hope.sorani/com.idj.hope.sorani.idjplugin",
+      "name": "青空",
+      "version": "1.0.266",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "suggestions",
+        "filterPanel",
+        "accountProfile",
+        "accountLogout"
+      ]
+    },
+    {
+      "id": "com.idj.hope.tvlive",
+      "manifest": "v4/com.idj.hope.tvlive/com.idj.hope.tvlive.idjplugin",
+      "name": "自訂 m3u 電視直播",
+      "version": "1.0.356",
+      "description": "",
+      "type": "live",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.webdav",
+      "manifest": "v4/com.idj.hope.webdav/com.idj.hope.webdav.idjplugin",
+      "name": "WebDAV",
+      "version": "1.0.438",
+      "description": "",
+      "type": "video",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "play",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.hope.wenku8",
+      "manifest": "v4/com.idj.hope.wenku8/com.idj.hope.wenku8.idjplugin",
+      "name": "輕小說文庫",
+      "version": "1.0.425",
+      "description": "",
+      "type": "novel",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "chapters",
+        "content",
+        "suggestions",
+        "filterPanel",
+        "accountProfile",
+        "accountLogout"
+      ]
+    },
+    {
+      "id": "com.idj.hope.zaimanhua",
+      "manifest": "v4/com.idj.hope.zaimanhua/com.idj.hope.zaimanhua.idjplugin",
+      "name": "再漫畫",
+      "version": "1.0.125",
+      "description": "",
+      "type": "comic",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "home",
+        "category",
+        "search",
+        "detail",
+        "pages",
+        "filterPanel"
+      ]
+    },
+    {
+      "id": "com.idj.lx.57d5aad1f1",
+      "manifest": "v4/com.idj.lx.57d5aad1f1/com.idj.lx.57d5aad1f1.idjplugin",
+      "name": "屿溪-终章（修复版）",
+      "version": "0.1.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.b93fdb915f",
+      "manifest": "v4/com.idj.lx.b93fdb915f/com.idj.lx.b93fdb915f.idjplugin",
+      "name": "幻音音源",
+      "version": "3.0.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.7d723f07b1",
+      "manifest": "v4/com.idj.lx.7d723f07b1/com.idj.lx.7d723f07b1.idjplugin",
+      "name": "念心音源",
+      "version": "1.0.2",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.094d9957c5",
+      "manifest": "v4/com.idj.lx.094d9957c5/com.idj.lx.094d9957c5.idjplugin",
+      "name": "溯音音源",
+      "version": "1.0.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.4e0334cf08",
+      "manifest": "v4/com.idj.lx.4e0334cf08/com.idj.lx.4e0334cf08.idjplugin",
+      "name": "轻量音源（四平台多源并行）",
+      "version": "2.1.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.d3d8f7cd8b",
+      "manifest": "v4/com.idj.lx.d3d8f7cd8b/com.idj.lx.d3d8f7cd8b.idjplugin",
+      "name": "非常刀",
+      "version": "5.0.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.8d71a38269",
+      "manifest": "v4/com.idj.lx.8d71a38269/com.idj.lx.8d71a38269.idjplugin",
+      "name": "HYWmusic_公益版",
+      "version": "1.3.2",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.cd341494c4",
+      "manifest": "v4/com.idj.lx.cd341494c4/com.idj.lx.cd341494c4.idjplugin",
+      "name": "Huibq_lxmusic源",
+      "version": "1.2.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.1839458f0c",
+      "manifest": "v4/com.idj.lx.1839458f0c/com.idj.lx.1839458f0c.idjplugin",
+      "name": "aya",
+      "version": "1.0.2",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.69e9f779c5",
+      "manifest": "v4/com.idj.lx.69e9f779c5/com.idj.lx.69e9f779c5.idjplugin",
+      "name": "fish_music",
+      "version": "1.9.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.ad754fe5b2",
+      "manifest": "v4/com.idj.lx.ad754fe5b2/com.idj.lx.ad754fe5b2.idjplugin",
+      "name": "gdstudio音乐源",
+      "version": "1.0.1",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.4851268ec5",
+      "manifest": "v4/com.idj.lx.4851268ec5/com.idj.lx.4851268ec5.idjplugin",
+      "name": "lx-玉宁熙-Pro",
+      "version": "1.2.5",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.6c36394488",
+      "manifest": "v4/com.idj.lx.6c36394488/com.idj.lx.6c36394488.idjplugin",
+      "name": "新星澜音乐源",
+      "version": "0.0.14",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.c07fe46ed9",
+      "manifest": "v4/com.idj.lx.c07fe46ed9/com.idj.lx.c07fe46ed9.idjplugin",
+      "name": "星澜聚合音源 (StellarWave)",
+      "version": "4.0.2",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.1673d7ccc3",
+      "manifest": "v4/com.idj.lx.1673d7ccc3/com.idj.lx.1673d7ccc3.idjplugin",
+      "name": "三音源融合",
+      "version": "9.9.9",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.0de0d60caf",
+      "manifest": "v4/com.idj.lx.0de0d60caf/com.idj.lx.0de0d60caf.idjplugin",
+      "name": "回避聚合 (HuiBi Aggregate)",
+      "version": "0.0.1",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.c02b0943ce",
+      "manifest": "v4/com.idj.lx.c02b0943ce/com.idj.lx.c02b0943ce.idjplugin",
+      "name": "墨澜聚合音源",
+      "version": "2.4.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.211ce2e2b1",
+      "manifest": "v4/com.idj.lx.211ce2e2b1/com.idj.lx.211ce2e2b1.idjplugin",
+      "name": "安妮独家音源 v7 洛雪版（QQ 修复）",
+      "version": "7.0.1",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.cef9f36118",
+      "manifest": "v4/com.idj.lx.cef9f36118/com.idj.lx.cef9f36118.idjplugin",
+      "name": "星尘音乐源",
+      "version": "1.1.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.5de6514ed5",
+      "manifest": "v4/com.idj.lx.5de6514ed5/com.idj.lx.5de6514ed5.idjplugin",
+      "name": "星海音乐源",
+      "version": "3.2.23",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.b07f47cb4c",
+      "manifest": "v4/com.idj.lx.b07f47cb4c/com.idj.lx.b07f47cb4c.idjplugin",
+      "name": "杰翔聚合音源",
+      "version": "2.3.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.8a277af69c",
+      "manifest": "v4/com.idj.lx.8a277af69c/com.idj.lx.8a277af69c.idjplugin",
+      "name": "栖弦Dev1.1.2蛊",
+      "version": "1.0.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.5bb1a5261a",
+      "manifest": "v4/com.idj.lx.5bb1a5261a/com.idj.lx.5bb1a5261a.idjplugin",
+      "name": "椰子音源",
+      "version": "1.0.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.df155c1b92",
+      "manifest": "v4/com.idj.lx.df155c1b92/com.idj.lx.df155c1b92.idjplugin",
+      "name": "独家音源",
+      "version": "9.0.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.6379763905",
+      "manifest": "v4/com.idj.lx.6379763905/com.idj.lx.6379763905.idjplugin",
+      "name": "裤佬SVIP音源(二改整合版)",
+      "version": "3.1.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    },
+    {
+      "id": "com.idj.lx.c2ff2b20be",
+      "manifest": "v4/com.idj.lx.c2ff2b20be/com.idj.lx.c2ff2b20be.idjplugin",
+      "name": "𝖧౿ᥣᥣ𝗈 Ԝ𝗈𝗋ᥣᑯ",
+      "version": "1.0.0",
+      "description": "",
+      "type": "music",
+      "adult": false,
+      "language": [
+        "zh"
+      ],
+      "capabilities": [
+        "search",
+        "charts",
+        "play",
+        "lyrics"
+      ]
+    }
+  ],
+  "_note": "只含经复核的非成人插件（100 个，同名去重后）"
+}
